@@ -247,21 +247,33 @@ const threatFeed = document.getElementById("threatFeed");
 const homeScanHistory = document.getElementById("homeScanHistory");
 let scanIndex = 0;
 let feedIndex = 0;
+let scannerBusy = false;
+
+let typeTimer = null;
+
+function stopTypeText() {
+  if (typeTimer) {
+    clearInterval(typeTimer);
+    typeTimer = null;
+  }
+}
 
 function typeText(element, text) {
   if (!element) {
     return;
   }
 
+  stopTypeText();
   element.textContent = "";
   let index = 0;
 
-  const timer = setInterval(() => {
+  typeTimer = setInterval(() => {
     element.textContent += text.charAt(index);
     index++;
 
     if (index >= text.length) {
-      clearInterval(timer);
+      clearInterval(typeTimer);
+      typeTimer = null;
     }
   }, 22);
 }
@@ -275,6 +287,7 @@ function runHomeScanner() {
   const copy = runtimeText[activeLanguage] || runtimeText.uk;
   let progress = 0;
 
+  scannerBusy = true;
   scanTarget.textContent = scan.url;
   scanStatus.textContent = copy.scannerStates[scanIndex % copy.scannerStates.length];
   scanStatus.className = "";
@@ -287,8 +300,12 @@ function runHomeScanner() {
 
     if (progress >= 100) {
       clearInterval(timer);
-      scanStatus.textContent = copy.risk[scan.status];
+      // Read the active language at completion time so a mid-scan switch
+      // never writes the previous language's status.
+      const finalCopy = runtimeText[activeLanguage] || runtimeText.uk;
+      scanStatus.textContent = finalCopy.risk[scan.status];
       scanStatus.className = scan.tone === "safe" ? "" : scan.tone;
+      scannerBusy = false;
       addHistoryRow(scan);
       scanIndex++;
     }
@@ -302,9 +319,12 @@ function addThreatFeedItem() {
 
   const item = feedMessages[feedIndex % feedMessages.length];
   const copy = runtimeText[activeLanguage] || runtimeText.uk;
+  const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const row = document.createElement("div");
   row.className = `feed-item ${item.type}`;
-  row.textContent = `[${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}] ${copy.feed[item.key]}`;
+  row.dataset.feedKey = item.key;
+  row.dataset.feedTime = time;
+  row.textContent = `[${time}] ${copy.feed[item.key]}`;
   threatFeed.prepend(row);
 
   while (threatFeed.children.length > 5) {
@@ -319,8 +339,9 @@ function addHistoryRow(scan) {
     return;
   }
 
+  const copy = runtimeText[activeLanguage] || runtimeText.uk;
+
   if (!homeScanHistory.children.length) {
-    const copy = runtimeText[activeLanguage] || runtimeText.uk;
     const head = document.createElement("div");
     head.className = "history-row history-head";
     head.innerHTML = `<span>URL</span><span>${copy.table.time}</span><span>${copy.table.risk}</span><span>${copy.table.status}</span>`;
@@ -328,14 +349,18 @@ function addHistoryRow(scan) {
   }
 
   const row = document.createElement("div");
-  const copy = runtimeText[activeLanguage] || runtimeText.uk;
   const riskClass = scan.level === "high" ? "risk-high" : scan.level === "medium" ? "risk-medium" : "risk-low";
   const badgeClass = scan.status === "dangerous" ? "alert" : scan.status === "suspicious" ? "review" : "done";
+  const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
   row.className = "history-row";
+  row.dataset.url = scan.url;
+  row.dataset.level = scan.level;
+  row.dataset.status = scan.status;
+  row.dataset.time = time;
   row.innerHTML = `
     <span>${scan.url}</span>
-    <span>${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>
+    <span>${time}</span>
     <span class="${riskClass}">${copy.riskLevel[scan.level]}</span>
     <span class="status-badge ${badgeClass}">${copy.risk[scan.status]}</span>
   `;
@@ -530,83 +555,63 @@ const staticTranslations = [
   [".footer-inner > div:first-child", "© 2026 CYBERSEC. Усі права захищені.", "© 2026 CYBERSEC. All rights reserved.", "© 2026 CYBERSEC. Alle Rechte vorbehalten."],
   [".footer-links a:nth-child(1)", "Політика конфіденційності", "Privacy Policy", "Datenschutz"],
   [".footer-links a:nth-child(2)", "Умови використання", "Terms of Use", "Nutzungsbedingungen"],
-  [".hero .eyebrow", "// КІБЕРБЕЗПЕКА", "// CYBER SECURITY", "// CYBERSECURITY"],
-  [".hero h1", "Захищаємо твоє цифрове майбутнє", "Protecting Your Digital Future", "Wir schützen Ihre digitale Zukunft"],
-  [".hero .lead", "Кібербезпека, тестування на проникнення, аналіз загроз і захист даних для компаній, які не можуть дозволити собі мовчання після атаки.", "Cybersecurity, penetration testing, threat analysis and data protection for companies that cannot afford silence after an attack.", "Cybersecurity, Penetration Testing, Bedrohungsanalyse und Datenschutz für Unternehmen, die sich nach einem Angriff kein Schweigen leisten können."],
-  [".hero .btn-primary", "Наші послуги", "Our Services", "Unsere Services"],
-  [".hero .buttons .btn:not(.btn-primary)", "Дізнатись більше", "Learn More", "Mehr erfahren"],
+  // Shared fallbacks for scanner.html. On index.html these elements carry inline
+  // data-uk/data-en/data-de, so the fill-missing logic keeps the inline text.
   [".scanner-main .panel-title", "// AI сканер загроз", "// AI Threat Scanner", "// KI-Bedrohungsscanner"],
   [".detection-labels .detect-safe", "БЕЗПЕЧНО", "SAFE", "SICHER"],
   [".detection-labels .detect-suspicious", "ПІДОЗРІЛИЙ", "SUSPICIOUS", "VERDÄCHTIG"],
   [".detection-labels .detect-dangerous", "НЕБЕЗПЕЧНИЙ", "DANGEROUS", "GEFÄHRLICH"],
   [".cyber-globe-panel .panel-title", "// Глобальний трафік", "// Global Traffic", "// Globaler Traffic"],
   [".threat-feed-panel .panel-title", "// Live стрічка загроз", "// Live Threat Feed", "// Live-Bedrohungsfeed"],
-  [".live-metrics .stat:nth-child(1) span", "Сканувань сьогодні", "Today's Scans", "Scans heute"],
-  [".live-metrics .stat:nth-child(2) span", "Загроз заблоковано", "Threats Blocked", "Blockierte Bedrohungen"],
-  [".live-metrics .stat:nth-child(3) span", "Середній ризик", "Average Risk", "Durchschnittliches Risiko"],
-  [".live-metrics .stat:nth-child(4) span", "Захищені користувачі", "Protected Users", "Geschützte Nutzer"],
   [".live-history .panel-title", "// Live історія сканувань", "// Live Scan History", "// Live-Scanverlauf"],
-  [".dashboard .news .panel-title", "// Останні новини", "// Latest News", "// Neueste Meldungen"],
-  [".dashboard .panel:nth-child(2) .panel-title", "// Статистика загроз, 24h", "// Threat Statistics, 24h", "// Bedrohungsstatistik, 24h"],
-  [".terminal .panel-title", "// Термінал", "// Terminal", "// Terminal"],
-  ["body[data-page='home'] .service-card:nth-child(1) h3", "Тестування на проникнення", "Penetration Testing", "Penetration Testing"],
-  ["body[data-page='home'] .service-card:nth-child(1) p", "Знаходимо критичні вразливості до того, як ними скористаються атакувальники.", "We find critical vulnerabilities before attackers use them.", "Wir finden kritische Schwachstellen, bevor Angreifer sie nutzen."],
-  ["body[data-page='home'] .service-card:nth-child(2) h3", "Захист мережі", "Network Protection", "Netzwerkschutz"],
-  ["body[data-page='home'] .service-card:nth-child(2) p", "Захищаємо мережі, сервери та інфраструктуру від реальних кіберзагроз.", "We protect networks, servers and infrastructure from real cyber threats.", "Wir schützen Netzwerke, Server und Infrastruktur vor realen Cyberbedrohungen."],
-  ["body[data-page='home'] .service-card:nth-child(3) h3", "Аналіз загроз", "Threat Analysis", "Bedrohungsanalyse"],
-  ["body[data-page='home'] .service-card:nth-child(3) p", "Моніторимо, аналізуємо й пріоритезуємо ризики у режимі 24/7.", "We monitor, analyze and prioritize risks 24/7.", "Wir überwachen, analysieren und priorisieren Risiken rund um die Uhr."],
-  ["body[data-page='home'] .service-card:nth-child(4) h3", "Security Consulting", "Security Consulting", "Security Consulting"],
-  ["body[data-page='home'] .service-card:nth-child(4) p", "Будуємо зрозумілу cyber strategy для бізнесу, команд і продуктів.", "We build clear cyber strategy for businesses, teams and products.", "Wir entwickeln klare Cyber-Strategien für Unternehmen, Teams und Produkte."],
-  ["body[data-page='home'] .service-card .more", "ДЕТАЛЬНІШЕ →", "READ MORE →", "MEHR LESEN →"],
-  ["body[data-page='about'] .page-hero .eyebrow", "// ПРО НАС", "// ABOUT", "// ÜBER UNS"],
-  ["body[data-page='about'] .page-hero h1", "Ми будуємо захист, який витримує реальні атаки", "We build protection that withstands real attacks", "Wir bauen Schutz, der echten Angriffen standhält"],
-  ["body[data-page='about'] .page-hero .lead", "CYBERSEC об'єднує offensive security, SOC monitoring і стратегічний консалтинг, щоб бізнес міг рости без цифрової паніки.", "CYBERSEC combines offensive security, SOC monitoring and strategic consulting so business can grow without digital panic.", "CYBERSEC verbindet Offensive Security, SOC-Monitoring und strategische Beratung, damit Unternehmen ohne digitale Panik wachsen können."],
-  ["body[data-page='about'] .split-section article:nth-child(1) .panel-title", "// Місія", "// Mission", "// Mission"],
-  ["body[data-page='about'] .split-section article:nth-child(1) p", "Наша місія - зробити кібербезпеку зрозумілою, вимірюваною та дієвою.", "Our mission is to make cybersecurity clear, measurable and actionable.", "Unsere Mission ist es, Cybersecurity klar, messbar und umsetzbar zu machen."],
-  ["body[data-page='about'] .split-section article:nth-child(2) .panel-title", "// Досвід", "// Experience", "// Erfahrung"],
-  ["body[data-page='about'] .split-section article:nth-child(2) p", "Команда працювала з фінтехом, SaaS, e-commerce та enterprise системами.", "The team has worked with fintech, SaaS, e-commerce and enterprise systems.", "Das Team arbeitete mit Fintech, SaaS, E-Commerce und Enterprise-Systemen."],
-  ["body[data-page='services'] .page-hero .eyebrow", "// ПОСЛУГИ", "// SERVICES", "// SERVICES"],
-  ["body[data-page='services'] .page-hero h1", "Cyber defense services для критичних систем", "Cyber defense services for critical systems", "Cyber-Defense-Services für kritische Systeme"],
-  ["body[data-page='services'] .page-hero .lead", "Від першого аудиту до постійного моніторингу - ми закриваємо повний цикл захисту.", "From the first audit to continuous monitoring, we cover the full protection cycle.", "Vom ersten Audit bis zum kontinuierlichen Monitoring decken wir den gesamten Schutzzyklus ab."],
-  ["body[data-page='services'] .feature-card:nth-child(1) p", "Web, API, mobile та infrastructure testing з пріоритетами remediation.", "Web, API, mobile and infrastructure testing with remediation priorities.", "Web-, API-, Mobile- und Infrastrukturtests mit Remediation-Prioritäten."],
-  ["body[data-page='services'] .feature-card:nth-child(2) p", "Segmentation, firewall rules, secure remote access, hardening і traffic analysis.", "Segmentation, firewall rules, secure remote access, hardening and traffic analysis.", "Segmentierung, Firewall-Regeln, sicherer Remote-Zugriff, Hardening und Traffic-Analyse."],
-  ["body[data-page='services'] .feature-card:nth-child(3) p", "Cloud posture review, IAM hardening, secrets hygiene і workload protection.", "Cloud posture review, IAM hardening, secrets hygiene and workload protection.", "Cloud-Posture-Review, IAM-Hardening, Secrets-Hygiene und Workload-Schutz."],
-  ["body[data-page='services'] .feature-card:nth-child(4) p", "Alert triage, SIEM tuning, playbooks і incident response readiness.", "Alert triage, SIEM tuning, playbooks and incident response readiness.", "Alert-Triage, SIEM-Tuning, Playbooks und Incident-Response-Bereitschaft."],
-  ["body[data-page='services'] .feature-card:nth-child(5) p", "Static/dynamic analysis, IOC extraction, sandbox reports і containment guidance.", "Static/dynamic analysis, IOC extraction, sandbox reports and containment guidance.", "Statische/dynamische Analyse, IOC-Extraktion, Sandbox-Berichte und Eindämmung."],
-  ["body[data-page='services'] .feature-card:nth-child(6) p", "Security roadmap, policies, awareness, vendor review та executive risk reporting.", "Security roadmap, policies, awareness, vendor review and executive risk reporting.", "Security-Roadmap, Policies, Awareness, Vendor Review und Executive Reporting."],
-  ["body[data-page='services'] .cta-band .eyebrow", "// ЗАПИТ ASSESSMENT", "// REQUEST ASSESSMENT", "// ASSESSMENT ANFRAGEN"],
-  ["body[data-page='services'] .cta-band h2", "Потрібен security audit цього тижня?", "Need a security audit this week?", "Brauchen Sie diese Woche ein Security Audit?"],
-  ["body[data-page='services'] .cta-band .btn", "Запитати консультацію", "Request consultation", "Beratung anfragen"],
-  ["body[data-page='blog'] .page-hero .eyebrow", "// БЛОГ", "// BLOG", "// BLOG"],
-  ["body[data-page='blog'] .page-hero h1", "Cyber security articles, briefings, field notes", "Cyber security articles, briefings, field notes", "Cybersecurity-Artikel, Briefings und Notizen"],
-  ["body[data-page='blog'] .page-hero .lead", "Практичні матеріали про атаки, захист, інструменти й рішення для команд.", "Practical materials about attacks, defense, tools and decisions for teams.", "Praktische Inhalte zu Angriffen, Schutz, Tools und Entscheidungen für Teams."],
-  ["body[data-page='blog'] .article-card .more", "ЧИТАТИ ДАЛІ →", "READ MORE →", "WEITERLESEN →"],
-  ["body[data-page='blog'] .featured-article h2", "AI-powered phishing: як перевірити readiness команди", "AI-powered phishing: how to test team readiness", "KI-Phishing: Team-Bereitschaft prüfen"],
-  ["body[data-page='blog'] .featured-article p", "Deepfake voice, персоналізовані листи та автоматизована social engineering кампанія змінюють правила defense training.", "Deepfake voice, personalized emails and automated social engineering are changing defense training.", "Deepfake-Stimmen, personalisierte E-Mails und automatisiertes Social Engineering verändern Defense-Training."],
-  ["body[data-page='resources'] .page-hero .eyebrow", "// РЕСУРСИ", "// RESOURCES", "// RESSOURCEN"],
-  ["body[data-page='resources'] .page-hero h1", "Tools, guides, checklists для практичного захисту", "Tools, guides and checklists for practical defense", "Tools, Guides und Checklisten für praktischen Schutz"],
-  ["body[data-page='resources'] .page-hero .lead", "Матеріали, які допомагають швидко оцінити стан безпеки і закрити типові прогалини.", "Resources that help quickly assess security posture and close common gaps.", "Ressourcen, die Sicherheitslage schnell bewerten und typische Lücken schließen."],
-  ["body[data-page='resources'] .resource-card .more", "ВІДКРИТИ →", "OPEN →", "ÖFFNEN →"],
-  ["body[data-page='resources'] .resource-card:nth-child(1) p", "Базовий набір інструментів для inventory, scanning і швидкої перевірки exposed assets.", "Starter toolkit for inventory, scanning and quick exposed asset checks.", "Starter-Toolkit für Inventar, Scans und schnelle Prüfung exponierter Assets."],
-  ["body[data-page='resources'] .resource-card:nth-child(2) p", "PDF playbook для перших кроків після підозри на breach або malware infection.", "PDF playbook for first steps after suspected breach or malware infection.", "PDF-Playbook für erste Schritte nach Breach- oder Malware-Verdacht."],
-  ["body[data-page='resources'] .resource-card:nth-child(3) p", "IAM, logging, storage, network exposure, secrets і backup hygiene для cloud команд.", "IAM, logging, storage, network exposure, secrets and backup hygiene for cloud teams.", "IAM, Logging, Storage, Netzwerk-Exposure, Secrets und Backup-Hygiene für Cloud-Teams."],
-  ["body[data-page='contacts'] .page-hero .eyebrow", "// КОНТАКТИ", "// CONTACTS", "// KONTAKT"],
-  ["body[data-page='contacts'] .page-hero h1", "Розкажи, що потрібно захистити", "Tell us what needs protection", "Sagen Sie uns, was geschützt werden muss"],
-  ["body[data-page='contacts'] .page-hero .lead", "Опиши задачу, а ми повернемось з коротким планом assessment, ризиками й наступними кроками.", "Describe the task and we will return with an assessment plan, risks and next steps.", "Beschreiben Sie die Aufgabe und wir melden uns mit Assessment-Plan, Risiken und nächsten Schritten."],
-  ["body[data-page='contacts'] .contact-form .panel-title", "// Захищена контактна форма", "// Secure Contact Form", "// Sicheres Kontaktformular"],
-  ["body[data-page='contacts'] .contact-form .btn", "Надіслати", "Send", "Senden"],
-  ["body[data-page='contacts'] .contact-stack .panel:nth-child(1) .panel-title", "// Прямі канали", "// Direct Channels", "// Direkte Kanäle"],
-  ["body[data-page='contacts'] .contact-stack .panel:nth-child(2) .panel-title", "// Соціальні мережі", "// Social Links", "// Social Links"],
 ];
 
-let activeLanguage = localStorage.getItem("cybersec-language") || "uk";
+function safeStorageGet(key, fallback = null) {
+  try {
+    const value = window.localStorage.getItem(key);
+    return value === null ? fallback : value;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function safeStorageSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+function safeStorageRemove(key) {
+  try {
+    window.localStorage.removeItem(key);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+function safeJsonParse(value, fallback) {
+  try {
+    return JSON.parse(value);
+  } catch (error) {
+    return fallback;
+  }
+}
+
+const storedLanguage = safeStorageGet("cybersec-language");
+let activeLanguage = translations[storedLanguage] ? storedLanguage : "uk";
 
 function hydrateStaticTranslations() {
   staticTranslations.forEach(([selector, uk, en, de]) => {
     document.querySelectorAll(selector).forEach(element => {
-      element.dataset.uk = uk;
-      element.dataset.en = en;
-      element.dataset.de = de;
+      // Inline data-uk/data-en/data-de attributes in HTML are the source of truth.
+      // Legacy rules only fill missing keys, so they can never overwrite a page's own text.
+      if (!element.dataset.uk) element.dataset.uk = uk;
+      if (!element.dataset.en) element.dataset.en = en;
+      if (!element.dataset.de) element.dataset.de = de;
     });
   });
 
@@ -652,9 +657,10 @@ function hydrateStaticTranslations() {
     const row = optionTranslations[index];
 
     if (row) {
-      option.dataset.uk = row[0];
-      option.dataset.en = row[1];
-      option.dataset.de = row[2];
+      // Inline data-uk/data-en/data-de on <option> elements win over these fallbacks.
+      if (!option.dataset.uk) option.dataset.uk = row[0];
+      if (!option.dataset.en) option.dataset.en = row[1];
+      if (!option.dataset.de) option.dataset.de = row[2];
     }
   });
 }
@@ -683,27 +689,60 @@ function renderTerminal() {
 function refreshDynamicLanguage() {
   const copy = runtimeText[activeLanguage] || runtimeText.uk;
 
-  document.querySelectorAll(".feed-item").forEach(item => item.remove());
-  document.querySelectorAll("#homeScanHistory .history-row").forEach(item => item.remove());
+  // Re-localize the existing threat feed in place instead of dropping it.
+  document.querySelectorAll(".feed-item").forEach(item => {
+    const key = item.dataset.feedKey;
+    if (!key || !copy.feed[key]) {
+      return;
+    }
+    const time = item.dataset.feedTime;
+    item.textContent = time ? `[${time}] ${copy.feed[key]}` : copy.feed[key];
+  });
+
+  // Re-localize the history table (header + rows) while keeping all entries.
+  const historyHead = homeScanHistory?.querySelector(".history-head");
+  if (historyHead) {
+    historyHead.innerHTML = `<span>URL</span><span>${copy.table.time}</span><span>${copy.table.risk}</span><span>${copy.table.status}</span>`;
+  }
+
+  homeScanHistory?.querySelectorAll(".history-row:not(.history-head)").forEach(row => {
+    const level = row.dataset.level;
+    const status = row.dataset.status;
+    if (!level || !status) {
+      return;
+    }
+    const riskClass = level === "high" ? "risk-high" : level === "medium" ? "risk-medium" : "risk-low";
+    const badgeClass = status === "dangerous" ? "alert" : status === "suspicious" ? "review" : "done";
+    row.innerHTML = `
+      <span>${row.dataset.url || ""}</span>
+      <span>${row.dataset.time || ""}</span>
+      <span class="${riskClass}">${copy.riskLevel[level]}</span>
+      <span class="status-badge ${badgeClass}">${copy.risk[status]}</span>
+    `;
+  });
 
   if (scanStatus && scanStatus.textContent) {
-    const current = scanTargets[Math.max(0, scanIndex - 1) % scanTargets.length] || scanTargets[0];
-    scanStatus.textContent = copy.risk[current.status] || copy.scannerStates[0];
+    if (scannerBusy) {
+      scanStatus.textContent = copy.scannerStates[scanIndex % copy.scannerStates.length];
+    } else {
+      const current = scanTargets[Math.max(0, scanIndex - 1) % scanTargets.length] || scanTargets[0];
+      scanStatus.textContent = copy.risk[current.status] || copy.scannerStates[0];
+    }
   }
 
   if (aiAnalysis) {
+    stopTypeText();
     aiAnalysis.textContent = copy.aiMessages[0];
   }
 
   renderTerminal();
-  addThreatFeedItem();
 }
 
 function applyLanguage(lang) {
   activeLanguage = translations[lang] ? lang : "uk";
   const language = translations[activeLanguage];
   document.documentElement.lang = activeLanguage;
-  localStorage.setItem("cybersec-language", activeLanguage);
+  safeStorageSet("cybersec-language", activeLanguage);
 
   document.body.classList.add("language-changing");
 
@@ -713,6 +752,18 @@ function applyLanguage(lang) {
 
   document.querySelectorAll("[data-uk-placeholder][data-en-placeholder][data-de-placeholder]").forEach(element => {
     element.placeholder = element.dataset[`${activeLanguage}Placeholder`];
+  });
+
+  document.querySelectorAll("[data-uk-aria-label][data-en-aria-label][data-de-aria-label]").forEach(element => {
+    element.setAttribute("aria-label", element.dataset[`${activeLanguage}AriaLabel`]);
+  });
+
+  document.querySelectorAll("[data-uk-title][data-en-title][data-de-title]").forEach(element => {
+    element.setAttribute("title", element.dataset[`${activeLanguage}Title`]);
+  });
+
+  document.querySelectorAll("[data-uk-content][data-en-content][data-de-content]").forEach(element => {
+    element.setAttribute("content", element.dataset[`${activeLanguage}Content`]);
   });
 
   updateImageAltText();
@@ -861,6 +912,7 @@ function updatePasswordAnalysis() {
 
   const password = passwordInput.value;
   const lower = password.toLowerCase();
+  const passwordTokens = lower.split(/[^a-z0-9]+/).filter(Boolean);
   const checks = {
     length: password.length >= 12,
     uppercase: /[A-Z]/.test(password),
@@ -869,7 +921,7 @@ function updatePasswordAnalysis() {
     special: /[^A-Za-z0-9]/.test(password),
     repeated: hasRepeatedPattern(password),
     sequential: hasSequentialCharacters(password),
-    common: commonPasswords.some(common => lower.includes(common))
+    common: commonPasswords.some(common => lower === common || passwordTokens.includes(common))
   };
   const entropy = calculateEntropy(password, checks);
   const strengthIndex = getStrengthIndex(password, checks, entropy);
@@ -983,7 +1035,12 @@ const toolCopy = {
     totalPoints: "Загальні бали",
     ctfCorrect: "Правильно. Бали зараховано.",
     ctfWrong: "Спробуйте ще раз.",
-    severityExplanation: "Оцінка базується на impact та exploitability згідно з FIRST CVSS v3.1."
+    severityExplanation: "Оцінка базується на impact та exploitability згідно з FIRST CVSS v3.1.",
+    headerLabel: "ЗАГОЛОВОК",
+    payloadLabel: "КОРИСНЕ НАВАНТАЖЕННЯ",
+    notBefore: "Не дійсний до",
+    copyEmpty: "Немає що копіювати",
+    copyFailed: "Не вдалося скопіювати"
   },
   en: {
     emptyInput: "Enter text or choose a file",
@@ -1022,7 +1079,12 @@ const toolCopy = {
     totalPoints: "Total points",
     ctfCorrect: "Correct. Points saved.",
     ctfWrong: "Try again.",
-    severityExplanation: "The score is based on impact and exploitability using the FIRST CVSS v3.1 formula."
+    severityExplanation: "The score is based on impact and exploitability using the FIRST CVSS v3.1 formula.",
+    headerLabel: "HEADER",
+    payloadLabel: "PAYLOAD",
+    notBefore: "Not before",
+    copyEmpty: "Nothing to copy",
+    copyFailed: "Copy failed"
   },
   de: {
     emptyInput: "Gib Text ein oder wähle eine Datei",
@@ -1061,7 +1123,12 @@ const toolCopy = {
     totalPoints: "Gesamtpunkte",
     ctfCorrect: "Richtig. Punkte gespeichert.",
     ctfWrong: "Versuche es erneut.",
-    severityExplanation: "Der Score basiert auf Impact und Exploitability nach der FIRST CVSS v3.1 Formel."
+    severityExplanation: "Der Score basiert auf Impact und Exploitability nach der FIRST CVSS v3.1 Formel.",
+    headerLabel: "HEADER",
+    payloadLabel: "NUTZDATEN",
+    notBefore: "Gültig ab",
+    copyEmpty: "Nichts zu kopieren",
+    copyFailed: "Kopieren fehlgeschlagen"
   }
 };
 
@@ -1070,29 +1137,54 @@ function tTool(key) {
 }
 
 function copyText(text, button) {
-  const write = navigator.clipboard?.writeText
-    ? navigator.clipboard.writeText(text)
-    : new Promise(resolve => {
+  const value = typeof text === "string" ? text : "";
+
+  const showState = key => {
+    if (!button) {
+      return;
+    }
+    const previous = button.textContent;
+    button.textContent = tTool(key);
+    setTimeout(() => {
+      button.textContent = previous;
+    }, 1200);
+  };
+
+  if (!value.trim()) {
+    showState("copyEmpty");
+    return Promise.resolve(false);
+  }
+
+  const fallbackCopy = () => {
+    let success = false;
+    try {
       const fallback = document.createElement("textarea");
-      fallback.value = text;
+      fallback.value = value;
       fallback.setAttribute("readonly", "");
       fallback.style.position = "fixed";
       fallback.style.opacity = "0";
       document.body.appendChild(fallback);
       fallback.select();
-      document.execCommand("copy");
+      success = document.execCommand("copy");
       fallback.remove();
-      resolve();
-    });
+    } catch (error) {
+      success = false;
+    }
+    return success;
+  };
 
-  write.then(() => {
-    if (!button) return;
-    const previous = button.textContent;
-    button.textContent = tTool("copied");
-    setTimeout(() => {
-      button.textContent = previous;
-    }, 1200);
-  });
+  const finish = success => {
+    showState(success ? "copied" : "copyFailed");
+    return success;
+  };
+
+  if (navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(value)
+      .then(() => finish(true))
+      .catch(() => finish(fallbackCopy()));
+  }
+
+  return Promise.resolve(finish(fallbackCopy()));
 }
 
 function bytesToHex(buffer) {
@@ -1125,9 +1217,13 @@ function initHashGenerator() {
   };
 
   const clearMessage = element => {
-    if (element) {
-      element.textContent = "";
+    if (!element) {
+      return;
     }
+    element.textContent = "";
+    delete element.dataset.uk;
+    delete element.dataset.en;
+    delete element.dataset.de;
   };
 
   const resetOutputs = () => {
@@ -1206,14 +1302,21 @@ function initHashGenerator() {
       const value = target?.textContent?.trim();
       const feedback = button.parentElement?.querySelector(".copy-feedback");
 
-      if (!value || value === "-") return;
+      if (!value || value === "-") {
+        if (feedback) {
+          feedback.textContent = tTool("copyEmpty");
+          feedback.classList.add("is-visible");
+          setTimeout(() => feedback.classList.remove("is-visible"), 1400);
+        }
+        return;
+      }
 
-      copyText(value, button);
-      if (feedback) {
-        feedback.textContent = tTool("copied");
+      copyText(value, button).then(success => {
+        if (!feedback) return;
+        feedback.textContent = tTool(success ? "copied" : "copyFailed");
         feedback.classList.add("is-visible");
         setTimeout(() => feedback.classList.remove("is-visible"), 1400);
-      }
+      });
     });
   });
 
@@ -1224,6 +1327,26 @@ function decodeBase64Url(value) {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
   const padded = normalized.padEnd(normalized.length + ((4 - normalized.length % 4) % 4), "=");
   return decodeURIComponent(escape(atob(padded)));
+}
+
+const jwtLocaleByLanguage = { uk: "uk-UA", en: "en-US", de: "de-DE" };
+
+function formatJwtTimestamp(value) {
+  if (value === undefined || value === null || value === "") {
+    return tTool("missing");
+  }
+
+  const seconds = Number(value);
+  if (!Number.isFinite(seconds)) {
+    return tTool("missing");
+  }
+
+  const date = new Date(seconds * 1000);
+  if (Number.isNaN(date.getTime())) {
+    return tTool("missing");
+  }
+
+  return date.toLocaleString(jwtLocaleByLanguage[activeLanguage] || "uk-UA");
 }
 
 function initJwtDecoder() {
@@ -1263,24 +1386,32 @@ function initJwtDecoder() {
       if (parts.length < 3) throw new Error("jwt");
       const header = JSON.parse(decodeBase64Url(parts[0]));
       const payload = JSON.parse(decodeBase64Url(parts[1]));
-      const issued = payload.iat ? new Date(payload.iat * 1000).toLocaleString() : tTool("missing");
-      const expires = payload.exp ? new Date(payload.exp * 1000).toLocaleString() : tTool("missing");
-      const expired = payload.exp ? payload.exp * 1000 < Date.now() : false;
-      result.textContent = [
+      const issued = formatJwtTimestamp(payload.iat);
+      const expires = formatJwtTimestamp(payload.exp);
+      const notBefore = payload.nbf !== undefined ? formatJwtTimestamp(payload.nbf) : null;
+      const expSeconds = Number(payload.exp);
+      const expired = Number.isFinite(expSeconds) ? expSeconds * 1000 < Date.now() : false;
+      const lines = [
         `${tTool("signatureWarning")}`,
         `${tTool("alg")}: ${header.alg || tTool("missing")}`,
         `${tTool("issuer")}: ${payload.iss || tTool("missing")}`,
         `${tTool("subject")}: ${payload.sub || tTool("missing")}`,
         `${tTool("issuedAt")}: ${issued}`,
-        `${tTool("expires")}: ${expires}`,
+        `${tTool("expires")}: ${expires}`
+      ];
+      if (notBefore) {
+        lines.push(`${tTool("notBefore")}: ${notBefore}`);
+      }
+      lines.push(
         expired ? tTool("expired") : tTool("active"),
         "",
-        "HEADER",
+        tTool("headerLabel"),
         JSON.stringify(header, null, 2),
         "",
-        "PAYLOAD",
+        tTool("payloadLabel"),
         JSON.stringify(payload, null, 2)
-      ].join("\n");
+      );
+      result.textContent = lines.join("\n");
     } catch (decodeError) {
       error.textContent = mode === "jwt" ? tTool("invalidJwt") : tTool("invalidBase64");
     }
@@ -1352,7 +1483,7 @@ function renderQuiz() {
   const best = document.getElementById("quizBestScore");
   const current = quizState.questions[quizState.index];
 
-  best.textContent = `${localStorage.getItem("cybersec-quiz-best") || 0}/10`;
+  best.textContent = `${safeStorageGet("cybersec-quiz-best") || 0}/10`;
   progress.style.width = `${(quizState.index / 10) * 100}%`;
   meta.textContent = `${tTool("question")} ${Math.min(quizState.index + 1, 10)}/10 · ${(quizCategoryLabels[current[0]] || {})[activeLanguage] || current[0]}`;
   feedback.textContent = "";
@@ -1402,8 +1533,8 @@ function nextQuizStep() {
   quizState.answered = false;
 
   if (quizState.index >= 10) {
-    const best = Math.max(Number(localStorage.getItem("cybersec-quiz-best") || 0), quizState.score);
-    localStorage.setItem("cybersec-quiz-best", String(best));
+    const best = Math.max(Number(safeStorageGet("cybersec-quiz-best") || 0), quizState.score);
+    safeStorageSet("cybersec-quiz-best", String(best));
     document.getElementById("quizProgress").style.width = "100%";
     document.getElementById("quizQuestion").textContent = `${tTool("final")}: ${quizState.score}/10`;
     document.getElementById("quizOptions").textContent = "";
@@ -1417,6 +1548,16 @@ function nextQuizStep() {
 
 let cveItems = [];
 let cveFilter = "all";
+let cveStatusKey = null;
+
+function setCveStatus(key) {
+  cveStatusKey = key;
+  const status = document.getElementById("cveStatus");
+  if (!status) {
+    return;
+  }
+  status.textContent = key ? tTool(key) : "";
+}
 
 const mockCves = [
   { id: "CVE-2026-10001", published: "2026-05-28", severity: "critical", score: "9.8", description: "Demo critical vulnerability in an exposed management interface." },
@@ -1440,8 +1581,7 @@ function initCveFeed() {
 }
 
 async function loadCves() {
-  const status = document.getElementById("cveStatus");
-  status.textContent = tTool("loading");
+  setCveStatus("loading");
   try {
     const response = await fetch("https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=12");
     if (!response.ok) throw new Error("nvd");
@@ -1458,10 +1598,10 @@ async function loadCves() {
         link: `https://nvd.nist.gov/vuln/detail/${cve.id}`
       };
     });
-    status.textContent = "";
+    setCveStatus(null);
   } catch (error) {
     cveItems = mockCves.map(item => ({ ...item, link: `https://nvd.nist.gov/vuln/detail/${item.id}` }));
-    status.textContent = tTool("fallback");
+    setCveStatus("fallback");
   }
   renderCves();
 }
@@ -1478,9 +1618,46 @@ function renderCves() {
   };
   list.textContent = "";
   cveItems.filter(item => cveFilter === "all" || item.severity === cveFilter).forEach(item => {
+    const severity = cveSeverity[item.severity] ? item.severity : "unknown";
+
     const card = document.createElement("article");
     card.className = "cve-card";
-    card.innerHTML = `<h3>${item.id}</h3><div class="cve-meta"><span>${item.published}</span><span class="severity-${item.severity}">${(cveSeverity[item.severity] || cveSeverity.unknown)[activeLanguage]}</span><span>CVSS ${item.score}</span></div><p>${item.description.slice(0, 220)}${item.description.length > 220 ? "..." : ""}</p><a class="more" href="${item.link}" target="_blank" rel="noopener">${tTool("openNvd")} →</a>`;
+
+    const title = document.createElement("h3");
+    title.textContent = item.id || "";
+    card.appendChild(title);
+
+    const meta = document.createElement("div");
+    meta.className = "cve-meta";
+
+    const published = document.createElement("span");
+    published.textContent = item.published || "";
+    meta.appendChild(published);
+
+    const severityEl = document.createElement("span");
+    severityEl.className = `severity-${severity}`;
+    severityEl.textContent = cveSeverity[severity][activeLanguage] || cveSeverity[severity].en;
+    meta.appendChild(severityEl);
+
+    const score = document.createElement("span");
+    score.textContent = `CVSS ${item.score}`;
+    meta.appendChild(score);
+
+    card.appendChild(meta);
+
+    const description = String(item.description || "");
+    const desc = document.createElement("p");
+    desc.textContent = description.length > 220 ? `${description.slice(0, 220)}...` : description;
+    card.appendChild(desc);
+
+    const link = document.createElement("a");
+    link.className = "more";
+    link.href = item.link || "#";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = `${tTool("openNvd")} →`;
+    card.appendChild(link);
+
     list.appendChild(card);
   });
 }
@@ -1584,11 +1761,12 @@ function initCtfChallenges() {
 }
 
 function getSolvedCtf() {
-  return JSON.parse(localStorage.getItem("cybersec-ctf-solved") || "[]");
+  const parsed = safeJsonParse(safeStorageGet("cybersec-ctf-solved", "[]"), []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 function setSolvedCtf(items) {
-  localStorage.setItem("cybersec-ctf-solved", JSON.stringify(items));
+  safeStorageSet("cybersec-ctf-solved", JSON.stringify(items));
 }
 
 function renderCtf() {
@@ -1624,6 +1802,9 @@ function renderCtf() {
 
 function refreshToolLanguage() {
   renderCves();
+  if (document.getElementById("cveStatus")) {
+    setCveStatus(cveStatusKey);
+  }
   const hashFileInfo = document.getElementById("hashFileInfo");
   if (hashFileInfo?.dataset.fileName) {
     hashFileInfo.textContent = `${tTool("fileSelected")} ${hashFileInfo.dataset.fileName} (${hashFileInfo.dataset.fileSize})`;
