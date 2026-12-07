@@ -86,20 +86,88 @@ if (navToggle && menu) {
   });
 }
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+function getHashTarget(hash) {
+  if (!hash || hash === "#") {
+    return null;
+  }
+
+  let id = hash.slice(1);
+
+  try {
+    id = decodeURIComponent(id);
+  } catch (error) {
+    // Keep the raw hash if it is not valid percent-encoding.
+  }
+
+  if (!id) {
+    return null;
+  }
+
+  return document.getElementById(id) || document.getElementsByName(id)[0] || null;
+}
+
+function scrollToHash(hash) {
+  const target = getHashTarget(hash);
+
+  if (!target) {
+    return false;
+  }
+
+  if (!target.hasAttribute("tabindex")) {
+    target.setAttribute("tabindex", "-1");
+  }
+
+  // The reveal animation starts hidden, so a jumped-to section must be shown
+  // at once instead of fading in from an empty viewport.
+  if (target.classList.contains("reveal")) {
+    target.style.transition = "none";
+    target.classList.add("is-visible");
+
+    requestAnimationFrame(() => {
+      target.style.transition = "";
+    });
+  }
+
+  const scrollMargin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+  const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - scrollMargin);
+
+  // Use an instant scroll: a smooth animation is cancelled when focus moves
+  // immediately afterwards, which left the viewport at the top of the page.
+  // scrollIntoView is also unreliable with body overflow-x: hidden.
+  window.scrollTo({ top, behavior: "instant" });
+  target.focus({ preventScroll: true });
+  return true;
+}
+
+document.querySelectorAll('a[href*="#"]').forEach(anchor => {
   anchor.addEventListener("click", event => {
     const href = anchor.getAttribute("href");
 
     if (!href || href === "#") {
+      event.preventDefault();
       return;
     }
 
-    const target = document.querySelector(href);
+    let url;
 
-    if (target) {
-      event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    try {
+      url = new URL(href, window.location.href);
+    } catch (error) {
+      return;
     }
+
+    // Cross-page links must keep their normal navigation behaviour.
+    if (url.pathname !== window.location.pathname || url.search !== window.location.search) {
+      return;
+    }
+
+    if (!getHashTarget(url.hash)) {
+      return;
+    }
+
+    event.preventDefault();
+    history.pushState(null, "", url.hash);
+    scrollToHash(url.hash);
   });
 });
 
@@ -2224,9 +2292,232 @@ function refreshToolLanguage() {
   if (document.getElementById("ctfList")) renderCtf();
   if (quizState && document.getElementById("quizQuestion") && quizState.index < 10) renderQuiz();
   if (document.getElementById("headerResults")) renderHeaderAnalysis();
+  const resourceStatus = document.getElementById("resourceStatus");
+  if (resourceStatus) resourceStatus.textContent = "";
   document.querySelectorAll(".copy-btn").forEach(button => {
     if (!button.id || button.id !== "copyDecoderResult") button.textContent = tTool("copy");
   });
+}
+
+const resourceRuntimeText = {
+  uk: {
+    downloaded: "Файл завантажено: {name}",
+    printed: "Відкрито діалог друку. Оберіть «Зберегти як PDF», щоб отримати копію.",
+    source: "Джерело",
+    generated: "Згенеровано локально CYBERSEC {date}."
+  },
+  en: {
+    downloaded: "File downloaded: {name}",
+    printed: "Print dialog opened. Choose “Save as PDF” to keep a copy.",
+    source: "Source",
+    generated: "Generated locally by CYBERSEC on {date}."
+  },
+  de: {
+    downloaded: "Datei heruntergeladen: {name}",
+    printed: "Druckdialog geöffnet. Wählen Sie „Als PDF speichern“, um eine Kopie zu behalten.",
+    source: "Quelle",
+    generated: "Lokal von CYBERSEC erzeugt am {date}."
+  }
+};
+
+function resourcePhrase(key, replacement = "") {
+  const copy = resourceRuntimeText[activeLanguage] || resourceRuntimeText.uk;
+  return (copy[key] || key).replace("{name}", replacement).replace("{date}", replacement);
+}
+
+function setResourceStatus(key, replacement = "") {
+  const status = document.getElementById("resourceStatus");
+
+  if (!status) {
+    return;
+  }
+
+  status.textContent = resourcePhrase(key, replacement);
+}
+
+function resourceText(value) {
+  return String(value || "").replace(/\s+/g, " ").trim();
+}
+
+function resourceTableToMarkdown(table) {
+  const rows = [...table.querySelectorAll("tr")]
+    .map(row => [...row.children].map(cell => resourceText(cell.textContent).replace(/\|/g, "\\|")))
+    .filter(row => row.length);
+
+  if (!rows.length) {
+    return "";
+  }
+
+  const width = rows[0].length;
+  const lines = [
+    `| ${rows[0].join(" | ")} |`,
+    `| ${rows[0].map(() => "---").join(" | ")} |`
+  ];
+
+  rows.slice(1).forEach(row => {
+    const cells = row.slice(0, width);
+    while (cells.length < width) {
+      cells.push("");
+    }
+    lines.push(`| ${cells.join(" | ")} |`);
+  });
+
+  return lines.join("\n");
+}
+
+function resourceListItemToMarkdown(item, ordered, index, checklist) {
+  const prefix = ordered ? `${index + 1}.` : checklist ? "- [ ]" : "-";
+  const link = item.querySelector('a[href]');
+  const href = link ? link.getAttribute("href") : "";
+
+  if (link && href && !href.startsWith("#")) {
+    const label = resourceText(link.textContent);
+    const rest = resourceText(item.textContent.replace(link.textContent, ""));
+    return `${prefix} [${label}](${href})${rest ? ` — ${rest}` : ""}`;
+  }
+
+  const strong = item.querySelector("strong");
+  let text = resourceText(item.textContent);
+
+  if (strong) {
+    const title = resourceText(strong.textContent);
+    text = resourceText(text.replace(title, ""));
+    return `${prefix} **${title}**${text ? ` — ${text}` : ""}`;
+  }
+
+  return `${prefix} ${text}`;
+}
+
+function resourceNodeToMarkdown(node) {
+  if (node.nodeType === Node.TEXT_NODE) {
+    return node.textContent;
+  }
+
+  if (node.nodeType !== Node.ELEMENT_NODE) {
+    return "";
+  }
+
+  if (node.matches("script, style, button, input, .resource-actions, .visually-hidden")) {
+    return "";
+  }
+
+  const tag = node.tagName.toLowerCase();
+
+  if (tag === "h2") {
+    return `\n## ${resourceText(node.textContent)}\n`;
+  }
+
+  if (tag === "h3") {
+    return `\n## ${resourceText(node.textContent)}\n`;
+  }
+
+  if (tag === "p" || tag === "caption") {
+    return `\n${resourceText(node.textContent)}\n`;
+  }
+
+  if (tag === "table") {
+    return `\n${resourceTableToMarkdown(node)}\n`;
+  }
+
+  if (tag === "ul" || tag === "ol") {
+    const items = [...node.children].filter(child => child.tagName === "LI");
+    const checklist = node.classList.contains("resource-checklist");
+    return `\n${items.map((item, index) => resourceListItemToMarkdown(item, tag === "ol", index, checklist)).join("\n")}\n`;
+  }
+
+  if (tag === "a") {
+    const href = node.getAttribute("href") || "";
+    const label = resourceText(node.textContent);
+
+    if (!label) {
+      return "";
+    }
+
+    return href && !href.startsWith("#") ? `[${label}](${href})` : label;
+  }
+
+  if (tag === "br") {
+    return "\n";
+  }
+
+  return [...node.childNodes].map(resourceNodeToMarkdown).join("");
+}
+
+function buildResourceMarkdown(section) {
+  const title = resourceText(section.querySelector("h2")?.textContent || section.id);
+  const body = [...section.children]
+    .filter(child => !child.matches(".resource-actions") && child.tagName !== "H2")
+    .map(resourceNodeToMarkdown)
+    .join("\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  const source = `${window.location.origin}${window.location.pathname}#${section.id}`;
+  const date = new Date().toISOString().slice(0, 10);
+
+  return `# ${title}\n\n${body}\n\n---\n${resourcePhrase("source")}: ${source}\n${resourcePhrase("generated", date)}\n`;
+}
+
+function downloadResourceSection(section) {
+  const filename = `cybersec-${section.id}-${activeLanguage}.md`;
+  const blob = new Blob([buildResourceMarkdown(section)], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.style.display = "none";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setResourceStatus("downloaded", filename);
+}
+
+function printResourceSection(section) {
+  const cleanup = () => {
+    section.classList.remove("print-target");
+    document.body.classList.remove("printing-resource");
+    window.removeEventListener("afterprint", cleanup);
+  };
+
+  document.body.classList.add("printing-resource");
+  section.classList.add("print-target");
+  window.addEventListener("afterprint", cleanup);
+  setTimeout(cleanup, 60000);
+  setResourceStatus("printed");
+  window.print();
+}
+
+function initResourcesPage() {
+  if (!document.querySelector(".resource-detail")) {
+    return;
+  }
+
+  document.querySelectorAll("[data-download-resource]").forEach(button => {
+    button.addEventListener("click", () => {
+      const section = document.getElementById(button.dataset.downloadResource);
+
+      if (section) {
+        downloadResourceSection(section);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-print-resource]").forEach(button => {
+    button.addEventListener("click", () => {
+      const section = document.getElementById(button.dataset.printResource);
+
+      if (section) {
+        printResourceSection(section);
+      }
+    });
+  });
+
+  if (window.location.hash) {
+    requestAnimationFrame(() => scrollToHash(window.location.hash));
+  }
 }
 
 function initBlogSearch() {
@@ -2418,3 +2709,4 @@ initBlogSearch();
 initReadingProgress();
 initArticleSharing();
 initBlogImages();
+initResourcesPage();

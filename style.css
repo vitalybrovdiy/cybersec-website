@@ -2612,6 +2612,310 @@ footer {
   }
 }
 
+/* Resources page */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.resources-catalog-heading {
+  margin: 46px 0 0;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.resource-detail {
+  scroll-margin-top: 96px;
+  margin-top: 28px;
+  border: 1px solid var(--green-border);
+  background: var(--panel-bg);
+  box-shadow: 0 0 30px rgba(57, 255, 74, 0.08);
+  padding: 28px;
+}
+
+.resource-detail:focus {
+  outline: 2px solid var(--green-border);
+  outline-offset: 4px;
+}
+
+/* Deep links must stay visible even if the reveal animation is throttled. */
+.resource-detail:target {
+  opacity: 1;
+  transform: none;
+}
+
+.resource-detail h2 {
+  margin-bottom: 14px;
+  color: var(--text);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  line-height: 1.25;
+}
+
+.resource-detail h3 {
+  margin: 24px 0 10px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resource-detail p,
+.resource-detail li {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.resource-detail p + p {
+  margin-top: 10px;
+}
+
+.resource-detail ul,
+.resource-detail ol {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0 20px;
+}
+
+.resource-detail li::marker {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.resource-steps li strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.resource-list,
+.resource-checklist,
+.resource-links {
+  list-style: none;
+  margin-left: 0 !important;
+}
+
+.resource-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.resource-checklist input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  accent-color: var(--green);
+}
+
+.resource-checklist label:hover span {
+  color: var(--text);
+}
+
+.resource-links li {
+  border-left: 2px solid var(--green-border);
+  padding: 8px 0 8px 12px;
+}
+
+.resource-links a {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.resource-links a:hover,
+.resource-links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.resource-links span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.resource-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.resource-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.resource-table th {
+  border-bottom: 1px solid var(--green-border);
+  padding: 10px 12px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.resource-table td {
+  border-bottom: 1px solid rgba(57, 255, 74, 0.12);
+  padding: 10px 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+.resource-table tbody tr:nth-child(even) {
+  background: rgba(57, 255, 74, 0.03);
+}
+
+.resource-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.resource-note {
+  margin-top: 18px;
+  border-left: 2px solid var(--yellow);
+  background: rgba(245, 255, 57, 0.04);
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.resource-updated {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+.resource-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.resource-actions .btn {
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 18px;
+  font-size: 12px;
+}
+
+.resource-status {
+  min-height: 24px;
+  margin-top: 18px;
+}
+
+.resource-legal {
+  border-color: rgba(57, 255, 74, 0.22);
+}
+
+@media (max-width: 720px) {
+  .resource-detail {
+    padding: 20px;
+  }
+
+  .resource-table {
+    min-width: 560px;
+  }
+
+  .resource-actions .btn {
+    width: 100%;
+  }
+}
+
+@media print {
+  body.printing-resource {
+    background: #fff;
+    color: #000;
+  }
+
+  body.printing-resource::before,
+  body.printing-resource #matrix,
+  body.printing-resource .site-header,
+  body.printing-resource footer,
+  body.printing-resource .page-hero,
+  body.printing-resource .resources-catalog,
+  body.printing-resource .resource-status,
+  body.printing-resource .resource-actions,
+  body.printing-resource .resource-detail:not(.print-target) {
+    display: none !important;
+  }
+
+  body.printing-resource .page,
+  body.printing-resource .resource-detail.print-target {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  /* Print must not depend on the reveal animation or a focus ring. */
+  body.printing-resource .resource-detail.print-target {
+    opacity: 1;
+    transform: none;
+    outline: none;
+    transition: none !important;
+  }
+
+  body.printing-resource .resource-detail.print-target h2,
+  body.printing-resource .resource-detail.print-target h3,
+  body.printing-resource .resource-detail.print-target strong,
+  body.printing-resource .resource-detail.print-target th {
+    color: #000;
+  }
+
+  body.printing-resource .resource-detail.print-target p,
+  body.printing-resource .resource-detail.print-target li,
+  body.printing-resource .resource-detail.print-target td {
+    color: #111;
+  }
+
+  body.printing-resource .resource-table {
+    min-width: 0;
+  }
+
+  body.printing-resource .resource-table th,
+  body.printing-resource .resource-table td {
+    border-color: #999;
+  }
+
+  body.printing-resource .resource-table tbody tr:nth-child(even) {
+    background: #f3f3f3;
+  }
+
+  body.printing-resource canvas,
+  body.printing-resource .resource-note {
+    background: #fff;
+    border-color: #999;
+    box-shadow: none;
+  }
+
+  body.printing-resource canvas {
+    display: none !important;
+  }
+}
+
 /* HTTP Header Analyzer */
 .header-analyzer-panel .tool-input {
   min-height: 300px;
@@ -2701,5 +3005,62 @@ footer {
   .header-summary {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* About page: practical content and clickable cards */
+.about-content {
+  margin-top: 10px;
+  padding: 28px;
+  border: 1px solid var(--green-border);
+  background: var(--panel-bg);
+  box-shadow: 0 0 30px rgba(57, 255, 74, 0.08);
+}
+
+.about-content h2 {
+  margin-bottom: 16px;
+  font-size: clamp(22px, 2.4vw, 32px);
+}
+
+.about-content p {
+  max-width: 820px;
+  margin-bottom: 18px;
+}
+
+.about-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.about-list li {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.about-list li::marker {
+  color: var(--green);
+  font-weight: 800;
+}
+
+a.profile-card {
+  display: block;
+  color: inherit;
+}
+
+a.profile-card .more {
+  color: var(--green);
+}
+
+a.profile-card:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .about-content {
+    padding: 20px;
   }
 }
