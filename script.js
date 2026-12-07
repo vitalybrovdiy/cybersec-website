@@ -2274,6 +2274,556 @@ function renderCtf() {
   document.getElementById("ctfProgress").style.width = `${total}%`;
 }
 
+const subnetCopy = {
+  uk: {
+    emptyHint: "Введи IPv4-адресу та префікс, щоб побачити розрахунок.",
+    invalidIp: "Некоректна IPv4-адреса. Використовуй формат 192.168.40.0 або 192.168.40.0/28.",
+    invalidPrefix: "Префікс має бути цілим числом від 0 до 32.",
+    network: "Мережева адреса",
+    mask: "Маска підмережі",
+    wildcard: "Wildcard-маска",
+    cidr: "CIDR",
+    hosts: "Доступні хости",
+    hostRange: "Діапазон хостів",
+    broadcast: "Broadcast",
+    scope: "Тип адреси",
+    pointToPoint: "Префікс /31 — point-to-point: обидві адреси вважаються доступними.",
+    singleHost: "Префікс /32 — окремий хост: доступна одна адреса.",
+    scopePrivate: "Приватна мережа (RFC 1918)",
+    scopePublic: "Публічна адреса",
+    scopeLoopback: "Loopback",
+    scopeLinkLocal: "Link-local",
+    scopeMulticast: "Multicast",
+    scopeReserved: "Зарезервована або службова",
+    scopeCgnat: "CGNAT (100.64.0.0/10)",
+    scopeThisNetwork: "Ця мережа (0.0.0.0/8)",
+    scopeBenchmark: "Тестова мережа (198.18.0.0/15)",
+    portsShown: "Показано {shown} із {total} портів.",
+    portsEmpty: "Нічого не знайдено. Зміни запит або фільтри.",
+    riskHigh: "Високий",
+    riskMedium: "Середній",
+    riskLow: "Низький"
+  },
+  en: {
+    emptyHint: "Enter an IPv4 address and prefix to see the calculation.",
+    invalidIp: "Invalid IPv4 address. Use the format 192.168.40.0 or 192.168.40.0/28.",
+    invalidPrefix: "The prefix must be an integer from 0 to 32.",
+    network: "Network address",
+    mask: "Subnet mask",
+    wildcard: "Wildcard mask",
+    cidr: "CIDR",
+    hosts: "Usable hosts",
+    hostRange: "Host range",
+    broadcast: "Broadcast",
+    scope: "Address type",
+    pointToPoint: "Prefix /31 is point-to-point: both addresses are treated as usable.",
+    singleHost: "Prefix /32 is a single host: one address is available.",
+    scopePrivate: "Private network (RFC 1918)",
+    scopePublic: "Public address",
+    scopeLoopback: "Loopback",
+    scopeLinkLocal: "Link-local",
+    scopeMulticast: "Multicast",
+    scopeReserved: "Reserved or special purpose",
+    scopeCgnat: "CGNAT (100.64.0.0/10)",
+    scopeThisNetwork: "This network (0.0.0.0/8)",
+    scopeBenchmark: "Benchmark network (198.18.0.0/15)",
+    portsShown: "Showing {shown} of {total} ports.",
+    portsEmpty: "Nothing found. Change the query or filters.",
+    riskHigh: "High",
+    riskMedium: "Medium",
+    riskLow: "Low"
+  },
+  de: {
+    emptyHint: "Gib eine IPv4-Adresse und ein Präfix ein, um die Berechnung zu sehen.",
+    invalidIp: "Ungültige IPv4-Adresse. Verwende das Format 192.168.40.0 oder 192.168.40.0/28.",
+    invalidPrefix: "Das Präfix muss eine ganze Zahl von 0 bis 32 sein.",
+    network: "Netzwerkadresse",
+    mask: "Subnetzmaske",
+    wildcard: "Wildcard-Maske",
+    cidr: "CIDR",
+    hosts: "Nutzbare Hosts",
+    hostRange: "Hostbereich",
+    broadcast: "Broadcast",
+    scope: "Adresstyp",
+    pointToPoint: "Präfix /31 ist Point-to-Point: beide Adressen gelten als nutzbar.",
+    singleHost: "Präfix /32 ist ein einzelner Host: eine Adresse ist verfügbar.",
+    scopePrivate: "Privates Netz (RFC 1918)",
+    scopePublic: "Öffentliche Adresse",
+    scopeLoopback: "Loopback",
+    scopeLinkLocal: "Link-local",
+    scopeMulticast: "Multicast",
+    scopeReserved: "Reserviert oder Sonderzweck",
+    scopeCgnat: "CGNAT (100.64.0.0/10)",
+    scopeThisNetwork: "Dieses Netz (0.0.0.0/8)",
+    scopeBenchmark: "Testnetz (198.18.0.0/15)",
+    portsShown: "{shown} von {total} Ports werden angezeigt.",
+    portsEmpty: "Nichts gefunden. Ändere die Suche oder die Filter.",
+    riskHigh: "Hoch",
+    riskMedium: "Mittel",
+    riskLow: "Niedrig"
+  }
+};
+
+function tSubnet(key) {
+  return (subnetCopy[activeLanguage] || subnetCopy.uk)[key] || key;
+}
+
+const subnetPortReference = [
+  { port: 21, service: "FTP", protocol: "TCP", risk: "high",
+    purpose: { uk: "Передача файлів у відкритому вигляді.", en: "File transfer in plain text.", de: "Dateiübertragung im Klartext." },
+    riskNote: { uk: "Логіни й дані можна перехопити.", en: "Credentials and data can be intercepted.", de: "Zugangsdaten und Daten können abgefangen werden." },
+    rec: { uk: "Заміни на SFTP/FTPS або закрий порт для інтернету.", en: "Replace it with SFTP/FTPS or block the port from the internet.", de: "Durch SFTP/FTPS ersetzen oder den Port aus dem Internet sperren." } },
+  { port: 22, service: "SSH", protocol: "TCP", risk: "medium",
+    purpose: { uk: "Віддалене адміністрування та передача файлів.", en: "Remote administration and file transfer.", de: "Remote-Administration und Dateiübertragung." },
+    riskNote: { uk: "Постійні спроби підбору паролів і атак на ключі.", en: "Constant password guessing and key attacks.", de: "Ständige Passwort- und Schlüsselangriffe." },
+    rec: { uk: "Ключі замість паролів, fail2ban, обмеження за IP.", en: "Use keys instead of passwords, fail2ban and IP allowlists.", de: "Schlüssel statt Passwörter, fail2ban und IP-Allowlists." } },
+  { port: 23, service: "Telnet", protocol: "TCP", risk: "high",
+    purpose: { uk: "Класичне віддалене керування без шифрування.", en: "Legacy remote control without encryption.", de: "Klassische Fernsteuerung ohne Verschlüsselung." },
+    riskNote: { uk: "Пароль і сесія передаються відкритим текстом.", en: "Passwords and the session travel in clear text.", de: "Passwörter und Sitzung werden im Klartext übertragen." },
+    rec: { uk: "Вимкни Telnet і переходь на SSH.", en: "Disable Telnet and move to SSH.", de: "Telnet deaktivieren und auf SSH wechseln." } },
+  { port: 25, service: "SMTP", protocol: "TCP", risk: "medium",
+    purpose: { uk: "Приймання та пересилання пошти між серверами.", en: "Receiving and relaying mail between servers.", de: "Empfang und Weiterleitung von Mail zwischen Servern." },
+    riskNote: { uk: "Відкритий relay і спам, якщо немає автентифікації.", en: "Open relay and spam without authentication.", de: "Offenes Relay und Spam ohne Authentifizierung." },
+    rec: { uk: "Закрий relay, увімкни автентифікацію та rate limit.", en: "Disable open relay, require authentication and rate limits.", de: "Offenes Relay deaktivieren, Authentifizierung und Rate-Limits aktivieren." } },
+  { port: 53, service: "DNS", protocol: "TCP/UDP", risk: "medium",
+    purpose: { uk: "Перетворення доменних імен в IP-адреси.", en: "Resolving domain names to IP addresses.", de: "Auflösen von Domainnamen in IP-Adressen." },
+    riskNote: { uk: "Відкритий resolver використовують для amplification-атак.", en: "An open resolver is abused for amplification attacks.", de: "Ein offener Resolver wird für Amplification-Angriffe missbraucht." },
+    rec: { uk: "Дозволь рекурсію лише своїм клієнтам, решту — закрий.", en: "Allow recursion only for your clients and block the rest.", de: "Rekursion nur für eigene Clients erlauben, Rest sperren." } },
+  { port: 69, service: "TFTP", protocol: "UDP", risk: "high",
+    purpose: { uk: "Спрощена передача файлів, часто для мережевого обладнання.", en: "Simplified file transfer, often for network devices.", de: "Vereinfachte Dateiübertragung, oft für Netzwerkgeräte." },
+    riskNote: { uk: "Немає автентифікації та шифрування.", en: "No authentication or encryption.", de: "Keine Authentifizierung oder Verschlüsselung." },
+    rec: { uk: "Використовуй лише в ізольованому сегменті й тимчасово.", en: "Use only in an isolated segment and temporarily.", de: "Nur in einem isolierten Segment und temporär verwenden." } },
+  { port: 80, service: "HTTP", protocol: "TCP", risk: "medium",
+    purpose: { uk: "Вебтрафік без TLS.", en: "Web traffic without TLS.", de: "Webverkehr ohne TLS." },
+    riskNote: { uk: "Вміст і cookies можна прочитати або змінити.", en: "Content and cookies can be read or modified.", de: "Inhalte und Cookies können gelesen oder verändert werden." },
+    rec: { uk: "Перенаправляй на HTTPS і залишай лише для redirect.", en: "Redirect to HTTPS and keep it only for redirects.", de: "Auf HTTPS umleiten und nur für Redirects behalten." } },
+  { port: 110, service: "POP3", protocol: "TCP", risk: "medium",
+    purpose: { uk: "Завантаження пошти клієнтом.", en: "Mail retrieval by a client.", de: "Mailabruf durch einen Client." },
+    riskNote: { uk: "Старі конфігурації передають пароль відкрито.", en: "Legacy setups send the password in clear text.", de: "Alte Setups senden das Passwort im Klartext." },
+    rec: { uk: "Використовуй POP3S (995) або IMAPS (993).", en: "Use POP3S (995) or IMAPS (993).", de: "POP3S (995) oder IMAPS (993) verwenden." } },
+  { port: 123, service: "NTP", protocol: "UDP", risk: "medium",
+    purpose: { uk: "Синхронізація часу.", en: "Time synchronization.", de: "Zeitsynchronisierung." },
+    riskNote: { uk: "Відкритий NTP можна використати для amplification.", en: "Open NTP can be used for amplification.", de: "Offenes NTP kann für Amplification genutzt werden." },
+    rec: { uk: "Обмеж доступ до довірених джерел і вимкни monlist.", en: "Restrict access to trusted sources and disable monlist.", de: "Zugriff auf vertrauenswürdige Quellen beschränken und monlist deaktivieren." } },
+  { port: 135, service: "MS RPC", protocol: "TCP", risk: "high",
+    purpose: { uk: "Виклики RPC у Windows-мережах.", en: "RPC calls in Windows networks.", de: "RPC-Aufrufe in Windows-Netzen." },
+    riskNote: { uk: "Часта ціль для перебору й експлуатації RPC.", en: "A common target for RPC enumeration and exploitation.", de: "Häufiges Ziel für RPC-Enumeration und -Ausnutzung." },
+    rec: { uk: "Не публікуй в інтернет; фільтруй між сегментами.", en: "Do not expose it to the internet; filter between segments.", de: "Nicht ins Internet stellen; zwischen Segmenten filtern." } },
+  { port: 139, service: "NetBIOS", protocol: "TCP", risk: "high",
+    purpose: { uk: "Служби NetBIOS для спільних ресурсів Windows.", en: "NetBIOS services for Windows shares.", de: "NetBIOS-Dienste für Windows-Freigaben." },
+    riskNote: { uk: "Розкриває імена, ресурси й полегшує lateral movement.", en: "Leaks names and shares and aids lateral movement.", de: "Gibt Namen und Freigaben preis und erleichtert Lateral Movement." },
+    rec: { uk: "Вимкни NetBIOS і використовуй SMB через VPN/сегментацію.", en: "Disable NetBIOS and use SMB over VPN or segmentation.", de: "NetBIOS deaktivieren und SMB über VPN oder Segmentierung nutzen." } },
+  { port: 143, service: "IMAP", protocol: "TCP", risk: "medium",
+    purpose: { uk: "Доступ до поштових скриньок.", en: "Access to mailboxes.", de: "Zugriff auf Postfächer." },
+    riskNote: { uk: "Без TLS логін і листи передаються відкрито.", en: "Without TLS, credentials and mail are exposed.", de: "Ohne TLS werden Zugangsdaten und Mails offengelegt." },
+    rec: { uk: "Використовуй IMAPS (993) і сучасну автентифікацію.", en: "Use IMAPS (993) and modern authentication.", de: "IMAPS (993) und moderne Authentifizierung verwenden." } },
+  { port: 161, service: "SNMP", protocol: "UDP", risk: "high",
+    purpose: { uk: "Моніторинг і керування мережевими пристроями.", en: "Monitoring and managing network devices.", de: "Überwachung und Verwaltung von Netzwerkgeräten." },
+    riskNote: { uk: "Типові community-рядки розкривають конфігурацію.", en: "Default community strings expose configuration.", de: "Standard-Community-Strings legen die Konfiguration offen." },
+    rec: { uk: "SNMPv3, складні рядки або read-only, доступ лише з моніторингу.", en: "Use SNMPv3, strong or read-only strings, monitoring-only access.", de: "SNMPv3, starke oder Read-only-Strings, Zugriff nur vom Monitoring." } },
+  { port: 389, service: "LDAP", protocol: "TCP", risk: "medium",
+    purpose: { uk: "Каталог користувачів і груп.", en: "User and group directory.", de: "Benutzer- und Gruppenverzeichnis." },
+    riskNote: { uk: "Простий bind може передавати пароль відкрито.", en: "Simple bind can send passwords in clear text.", de: "Simple Bind kann Passwörter im Klartext senden." },
+    rec: { uk: "LDAPS (636) або StartTLS, доступ лише з application-серверів.", en: "Use LDAPS (636) or StartTLS and restrict to application servers.", de: "LDAPS (636) oder StartTLS und Zugriff nur von Anwendungsservern." } },
+  { port: 443, service: "HTTPS", protocol: "TCP", risk: "low",
+    purpose: { uk: "Захищений вебтрафік.", en: "Encrypted web traffic.", de: "Verschlüsselter Webverkehr." },
+    riskNote: { uk: "Сам по собі не гарантує безпеки застосунку.", en: "TLS alone does not make the application secure.", de: "TLS allein macht die Anwendung nicht sicher." },
+    rec: { uk: "Тримай TLS актуальним, приховуй версії та перевіряй заголовки.", en: "Keep TLS current, hide versions and check security headers.", de: "TLS aktuell halten, Versionen verbergen und Security-Header prüfen." } },
+  { port: 445, service: "SMB", protocol: "TCP", risk: "high",
+    purpose: { uk: "Спільні файли та принтери Windows.", en: "Windows file and printer sharing.", de: "Windows-Datei- und Druckerfreigaben." },
+    riskNote: { uk: "WannaCry-подібні атаки та несанкціонований доступ.", en: "Wormable attacks and unauthorized access.", de: "Wurmartige Angriffe und unbefugter Zugriff." },
+    rec: { uk: "Блокуй на периметрі, SMB3, підписування й сегментація.", en: "Block at the perimeter, use SMB3, signing and segmentation.", de: "An der Peripherie blockieren, SMB3, Signierung und Segmentierung." } },
+  { port: 465, service: "SMTPS", protocol: "TCP", risk: "low",
+    purpose: { uk: "SMTP через неявний TLS.", en: "SMTP over implicit TLS.", de: "SMTP über implizites TLS." },
+    riskNote: { uk: "Ризик зростає без автентифікації та rate limit.", en: "Risk grows without authentication and rate limits.", de: "Das Risiko steigt ohne Authentifizierung und Rate-Limits." },
+    rec: { uk: "Автентифікація, TLS-сертифікат і ліміти відправлення.", en: "Require authentication, a valid TLS certificate and sending limits.", de: "Authentifizierung, gültiges TLS-Zertifikat und Versandlimits." } },
+  { port: 514, service: "Syslog", protocol: "UDP", risk: "medium",
+    purpose: { uk: "Централізований збір системних логів.", en: "Centralized system log collection.", de: "Zentrale Sammlung von Systemprotokollen." },
+    riskNote: { uk: "UDP-логи можна підробити або загубити.", en: "UDP logs can be spoofed or lost.", de: "UDP-Logs können gefälscht oder verloren gehen." },
+    rec: { uk: "Обмеж доступ до log-сервера, розглянь TLS/TCP.", en: "Restrict access to the log server and consider TLS/TCP.", de: "Zugriff auf den Log-Server beschränken und TLS/TCP erwägen." } },
+  { port: 587, service: "Submission", protocol: "TCP", risk: "low",
+    purpose: { uk: "Відправлення пошти клієнтом через STARTTLS.", en: "Client mail submission over STARTTLS.", de: "Mailversand durch Clients über STARTTLS." },
+    riskNote: { uk: "Відкритий submission без auth стає spam-релеєм.", en: "Open submission without auth becomes a spam relay.", de: "Offene Submission ohne Auth wird zum Spam-Relay." },
+    rec: { uk: "Обов'язкова автентифікація, TLS і ліміти.", en: "Require authentication, TLS and rate limits.", de: "Authentifizierung, TLS und Rate-Limits erzwingen." } },
+  { port: 636, service: "LDAPS", protocol: "TCP", risk: "low",
+    purpose: { uk: "LDAP поверх TLS.", en: "LDAP over TLS.", de: "LDAP über TLS." },
+    riskNote: { uk: "Сертифікат і доступ треба перевіряти.", en: "Certificate and access still need verification.", de: "Zertifikat und Zugriff müssen weiter geprüft werden." },
+    rec: { uk: "Довірений сертифікат, доступ лише з потрібних хостів.", en: "Use a trusted certificate and restrict access to required hosts.", de: "Vertrauenswürdiges Zertifikat und Zugriff nur von benötigten Hosts." } },
+  { port: 993, service: "IMAPS", protocol: "TCP", risk: "low",
+    purpose: { uk: "IMAP поверх TLS.", en: "IMAP over TLS.", de: "IMAP über TLS." },
+    riskNote: { uk: "Слабкі паролі й застарілі клієнти.", en: "Weak passwords and legacy clients.", de: "Schwache Passwörter und alte Clients." },
+    rec: { uk: "MFA, сучасні клієнти й обмеження за IP за потреби.", en: "Use MFA, modern clients and IP restrictions where needed.", de: "MFA, moderne Clients und bei Bedarf IP-Beschränkungen." } },
+  { port: 1433, service: "MSSQL", protocol: "TCP", risk: "high",
+    purpose: { uk: "Microsoft SQL Server.", en: "Microsoft SQL Server.", de: "Microsoft SQL Server." },
+    riskNote: { uk: "Brute force, слабкий sa-пароль і публічний доступ.", en: "Brute force, weak sa passwords and public exposure.", de: "Brute Force, schwache sa-Passwörter und öffentliche Exposition." },
+    rec: { uk: "Не публікуй в інтернет; VPN, firewall і сильні паролі.", en: "Do not expose it publicly; use VPN, firewall and strong passwords.", de: "Nicht öffentlich exponieren; VPN, Firewall und starke Passwörter." } },
+  { port: 2049, service: "NFS", protocol: "TCP/UDP", risk: "high",
+    purpose: { uk: "Мережеві файлові системи Unix.", en: "Unix network file systems.", de: "Unix-Netzwerkdateisysteme." },
+    riskNote: { uk: "Неправильний export відкриває файли будь-кому.", en: "A misconfigured export exposes files to anyone.", de: "Ein falscher Export gibt Dateien für alle frei." },
+    rec: { uk: "Обмеж export за IP, використовуй Kerberos і приватну мережу.", en: "Restrict exports by IP, use Kerberos and a private network.", de: "Exports per IP beschränken, Kerberos und privates Netz nutzen." } },
+  { port: 3306, service: "MySQL", protocol: "TCP", risk: "high",
+    purpose: { uk: "База даних MySQL/MariaDB.", en: "MySQL/MariaDB database.", de: "MySQL/MariaDB-Datenbank." },
+    riskNote: { uk: "Публічний порт полегшує brute force й експлуатацію.", en: "A public port enables brute force and exploitation.", de: "Ein öffentlicher Port ermöglicht Brute Force und Ausnutzung." },
+    rec: { uk: "Слухай localhost або VPN, окремий користувач з мінімальними правами.", en: "Listen on localhost or VPN, use a least-privilege account.", de: "Nur localhost oder VPN, Least-Privilege-Konto nutzen." } },
+  { port: 3389, service: "RDP", protocol: "TCP", risk: "high",
+    purpose: { uk: "Віддалений робочий стіл Windows.", en: "Windows Remote Desktop.", de: "Windows-Remotedesktop." },
+    riskNote: { uk: "Постійні brute force та атаки на вразливості.", en: "Constant brute force and vulnerability attacks.", de: "Ständige Brute-Force- und Schwachstellenangriffe." },
+    rec: { uk: "VPN/шлюз, MFA, NLA, обмеження за IP.", en: "Use a VPN/gateway, MFA, NLA and IP restrictions.", de: "VPN/Gateway, MFA, NLA und IP-Beschränkungen." } },
+  { port: 5432, service: "PostgreSQL", protocol: "TCP", risk: "high",
+    purpose: { uk: "База даних PostgreSQL.", en: "PostgreSQL database.", de: "PostgreSQL-Datenbank." },
+    riskNote: { uk: "Публічний доступ і слабка автентифікація.", en: "Public exposure and weak authentication.", de: "Öffentliche Exposition und schwache Authentifizierung." },
+    rec: { uk: "Приватна мережа, pg_hba.conf, сильні паролі або mTLS.", en: "Private network, pg_hba.conf, strong passwords or mTLS.", de: "Privates Netz, pg_hba.conf, starke Passwörter oder mTLS." } },
+  { port: 5900, service: "VNC", protocol: "TCP", risk: "high",
+    purpose: { uk: "Віддалений графічний доступ.", en: "Remote graphical access.", de: "Remote-Grafikzugriff." },
+    riskNote: { uk: "Часто без пароля або зі слабким паролем.", en: "Often unauthenticated or weakly protected.", de: "Oft ohne oder mit schwacher Authentifizierung." },
+    rec: { uk: "Тунель через SSH/VPN, сильний пароль, доступ за IP.", en: "Tunnel over SSH/VPN, use a strong password and IP allowlists.", de: "Über SSH/VPN tunneln, starkes Passwort und IP-Allowlists." } },
+  { port: 6379, service: "Redis", protocol: "TCP", risk: "high",
+    purpose: { uk: "In-memory сховище та кеш.", en: "In-memory store and cache.", de: "In-Memory-Speicher und Cache." },
+    riskNote: { uk: "Без пароля дозволяє читати й змінювати дані.", en: "Without a password it allows reading and changing data.", de: "Ohne Passwort können Daten gelesen und geändert werden." },
+    rec: { uk: "Bind на localhost, requirepass/ACL, ніколи не публікуй.", en: "Bind to localhost, use requirepass/ACL and never expose it.", de: "An localhost binden, requirepass/ACL nutzen und nie exponieren." } },
+  { port: 8080, service: "HTTP-alt", protocol: "TCP", risk: "medium",
+    purpose: { uk: "Альтернативний HTTP, проксі та адмін-панелі.", en: "Alternative HTTP, proxies and admin panels.", de: "Alternatives HTTP, Proxys und Admin-Panels." },
+    riskNote: { uk: "Часто це забута адмінка без захисту.", en: "Often a forgotten, unprotected admin interface.", de: "Oft ein vergessenes, ungeschütztes Admin-Interface." },
+    rec: { uk: "Перевір, що це за сервіс, закрий або постав за auth/HTTPS.", en: "Identify the service, close it or put it behind auth/HTTPS.", de: "Dienst identifizieren, schließen oder hinter Auth/HTTPS legen." } },
+  { port: 9200, service: "Elasticsearch", protocol: "TCP", risk: "high",
+    purpose: { uk: "HTTP API Elasticsearch.", en: "Elasticsearch HTTP API.", de: "Elasticsearch-HTTP-API." },
+    riskNote: { uk: "Відкритий індекс часто віддає дані без автентифікації.", en: "An exposed index often serves data without authentication.", de: "Ein offener Index liefert Daten oft ohne Authentifizierung." },
+    rec: { uk: "Обмеж доступ, увімкни security, не публікуй назовні.", en: "Restrict access, enable security and do not expose it publicly.", de: "Zugriff beschränken, Security aktivieren und nicht öffentlich exponieren." } },
+  { port: 27017, service: "MongoDB", protocol: "TCP", risk: "high",
+    purpose: { uk: "База даних MongoDB.", en: "MongoDB database.", de: "MongoDB-Datenbank." },
+    riskNote: { uk: "Історично відкриті інсталяції без auth.", en: "Historically exposed without authentication.", de: "Historisch oft ohne Authentifizierung exponiert." },
+    rec: { uk: "Автентифікація, bind на приватну адресу, firewall.", en: "Enable authentication, bind to a private address and use a firewall.", de: "Authentifizierung, Bindung an private Adresse und Firewall." } }
+];
+
+let subnetIpInput = null;
+let subnetPrefixInput = null;
+let subnetSummary = "";
+
+function parseSubnetIpv4(value) {
+  const parts = value.split(".");
+  if (parts.length !== 4) return null;
+
+  let result = 0;
+  for (const part of parts) {
+    if (!/^\d{1,3}$/.test(part)) return null;
+    const octet = Number(part);
+    if (octet > 255) return null;
+    result = (result * 256) + octet;
+  }
+
+  return result >>> 0;
+}
+
+function subnetIpv4ToString(value) {
+  return [
+    (value >>> 24) & 255,
+    (value >>> 16) & 255,
+    (value >>> 8) & 255,
+    value & 255
+  ].join(".");
+}
+
+function subnetScopeKey(value) {
+  const first = (value >>> 24) & 255;
+  const second = (value >>> 16) & 255;
+
+  if (first === 0) return "scopeThisNetwork";
+  if (first === 10) return "scopePrivate";
+  if (first === 127) return "scopeLoopback";
+  if (first === 169 && second === 254) return "scopeLinkLocal";
+  if (first === 172 && second >= 16 && second <= 31) return "scopePrivate";
+  if (first === 192 && second === 168) return "scopePrivate";
+  if (first === 100 && second >= 64 && second <= 127) return "scopeCgnat";
+  if (first === 198 && (second === 18 || second === 19)) return "scopeBenchmark";
+  if (first >= 224 && first <= 239) return "scopeMulticast";
+  if (first >= 240) return "scopeReserved";
+  return "scopePublic";
+}
+
+function formatSubnetNumber(value) {
+  const locale = activeLanguage === "uk" ? "uk-UA" : activeLanguage === "de" ? "de-DE" : "en-US";
+  try {
+    return new Intl.NumberFormat(locale).format(value);
+  } catch (error) {
+    return String(value);
+  }
+}
+
+function renderSubnetCalculator() {
+  const container = document.getElementById("subnetResults");
+  if (!container) return;
+
+  const errorElement = document.getElementById("subnetError");
+  const copyButton = document.getElementById("subnetCopy");
+  container.textContent = "";
+  subnetSummary = "";
+  if (copyButton) copyButton.disabled = true;
+  if (errorElement) {
+    errorElement.textContent = "";
+    errorElement.hidden = true;
+  }
+
+  const showError = key => {
+    if (errorElement) {
+      errorElement.textContent = tSubnet(key);
+      errorElement.hidden = false;
+    }
+  };
+
+  const showHint = key => {
+    const hint = document.createElement("p");
+    hint.className = "tool-note";
+    hint.textContent = tSubnet(key);
+    container.appendChild(hint);
+  };
+
+  if (!subnetIpInput || !subnetPrefixInput) return;
+
+  const rawIp = subnetIpInput.value.trim();
+  const rawPrefix = subnetPrefixInput.value.trim();
+
+  if (!rawIp && !rawPrefix) {
+    showHint("emptyHint");
+    return;
+  }
+
+  let ipPart = rawIp;
+  let prefixPart = rawPrefix;
+
+  if (rawIp.includes("/")) {
+    const pieces = rawIp.split("/");
+    if (pieces.length !== 2) {
+      showError("invalidIp");
+      return;
+    }
+    ipPart = pieces[0].trim();
+    prefixPart = pieces[1].trim();
+    if (/^\d{1,2}$/.test(prefixPart)) {
+      subnetPrefixInput.value = prefixPart;
+    }
+  }
+
+  const ipNumber = parseSubnetIpv4(ipPart);
+  if (ipNumber === null) {
+    showError("invalidIp");
+    return;
+  }
+
+  if (!/^\d{1,2}$/.test(prefixPart)) {
+    showError("invalidPrefix");
+    return;
+  }
+
+  const prefix = Number(prefixPart);
+  if (!Number.isInteger(prefix) || prefix < 0 || prefix > 32) {
+    showError("invalidPrefix");
+    return;
+  }
+
+  const total = 2 ** (32 - prefix);
+  const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+  const network = (ipNumber & mask) >>> 0;
+  const wildcard = (~mask) >>> 0;
+  const broadcast = (network | wildcard) >>> 0;
+
+  let usable;
+  let firstHost;
+  let lastHost;
+  let extraNote = "";
+
+  if (prefix <= 30) {
+    usable = total - 2;
+    firstHost = network + 1;
+    lastHost = broadcast - 1;
+  } else if (prefix === 31) {
+    usable = 2;
+    firstHost = network;
+    lastHost = broadcast;
+    extraNote = tSubnet("pointToPoint");
+  } else {
+    usable = 1;
+    firstHost = network;
+    lastHost = network;
+    extraNote = tSubnet("singleHost");
+  }
+
+  const cidr = `${subnetIpv4ToString(network)}/${prefix}`;
+  const hostRange = `${subnetIpv4ToString(firstHost)} - ${subnetIpv4ToString(lastHost)}`;
+  const scope = tSubnet(subnetScopeKey(network));
+
+  const addResult = (label, value, wide = false) => {
+    const item = document.createElement("div");
+    item.className = `subnet-result${wide ? " is-wide" : ""}`;
+
+    const labelElement = document.createElement("span");
+    labelElement.textContent = label;
+
+    const valueElement = document.createElement("strong");
+    valueElement.textContent = value;
+
+    item.append(labelElement, valueElement);
+    container.appendChild(item);
+  };
+
+  addResult(tSubnet("network"), subnetIpv4ToString(network));
+  addResult(tSubnet("cidr"), cidr);
+  addResult(tSubnet("mask"), subnetIpv4ToString(mask));
+  addResult(tSubnet("wildcard"), subnetIpv4ToString(wildcard));
+  addResult(tSubnet("hosts"), formatSubnetNumber(usable));
+  addResult(tSubnet("broadcast"), subnetIpv4ToString(broadcast));
+  addResult(tSubnet("hostRange"), hostRange, true);
+  addResult(tSubnet("scope"), scope, true);
+
+  if (extraNote) {
+    const note = document.createElement("p");
+    note.className = "tool-note";
+    note.textContent = extraNote;
+    container.appendChild(note);
+  }
+
+  subnetSummary = [
+    `${tSubnet("network")}: ${subnetIpv4ToString(network)}`,
+    `${tSubnet("cidr")}: ${cidr}`,
+    `${tSubnet("mask")}: ${subnetIpv4ToString(mask)}`,
+    `${tSubnet("wildcard")}: ${subnetIpv4ToString(wildcard)}`,
+    `${tSubnet("hosts")}: ${formatSubnetNumber(usable)}`,
+    `${tSubnet("hostRange")}: ${hostRange}`,
+    `${tSubnet("broadcast")}: ${subnetIpv4ToString(broadcast)}`,
+    `${tSubnet("scope")}: ${scope}`
+  ].join("\n");
+
+  if (copyButton) copyButton.disabled = false;
+}
+
+function renderPortTable() {
+  const body = document.getElementById("portTableBody");
+  if (!body) return;
+
+  const searchInput = document.getElementById("portSearch");
+  const protocolFilter = document.getElementById("portProtocolFilter");
+  const riskFilter = document.getElementById("portRiskFilter");
+  const countElement = document.getElementById("portCount");
+  const emptyElement = document.getElementById("portEmpty");
+
+  const query = (searchInput?.value || "").trim().toLowerCase();
+  const protocol = protocolFilter?.value || "all";
+  const risk = riskFilter?.value || "all";
+  const language = subnetCopy[activeLanguage] ? activeLanguage : "uk";
+
+  const matches = subnetPortReference.filter(item => {
+    if (protocol !== "all" && item.protocol.toLowerCase() !== protocol) return false;
+    if (risk !== "all" && item.risk !== risk) return false;
+    if (!query) return true;
+
+    const searchable = [
+      item.port,
+      item.service,
+      item.purpose.uk,
+      item.purpose.en,
+      item.purpose.de
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(query);
+  });
+
+  body.textContent = "";
+
+  matches.forEach(item => {
+    const row = document.createElement("tr");
+
+    const portCell = document.createElement("td");
+    portCell.className = "port-number";
+    portCell.textContent = String(item.port);
+    row.appendChild(portCell);
+
+    const serviceCell = document.createElement("td");
+    serviceCell.className = "port-service";
+    serviceCell.textContent = item.service;
+    row.appendChild(serviceCell);
+
+    const protocolCell = document.createElement("td");
+    protocolCell.className = "port-proto";
+    protocolCell.textContent = item.protocol;
+    row.appendChild(protocolCell);
+
+    const purposeCell = document.createElement("td");
+    purposeCell.textContent = item.purpose[language] || item.purpose.uk;
+    row.appendChild(purposeCell);
+
+    const riskCell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = `risk-badge ${item.risk}`;
+    badge.textContent = tSubnet(item.risk === "high" ? "riskHigh" : item.risk === "medium" ? "riskMedium" : "riskLow");
+    const riskText = document.createElement("span");
+    riskText.className = "port-risk-text";
+    riskText.textContent = item.riskNote[language] || item.riskNote.uk;
+    riskCell.append(badge, document.createTextNode(" "), riskText);
+    row.appendChild(riskCell);
+
+    const recCell = document.createElement("td");
+    recCell.textContent = item.rec[language] || item.rec.uk;
+    row.appendChild(recCell);
+
+    body.appendChild(row);
+  });
+
+  if (countElement) {
+    countElement.textContent = tSubnet("portsShown")
+      .replace("{shown}", formatSubnetNumber(matches.length))
+      .replace("{total}", formatSubnetNumber(subnetPortReference.length));
+  }
+
+  if (emptyElement) {
+    emptyElement.hidden = matches.length > 0;
+    emptyElement.textContent = tSubnet("portsEmpty");
+  }
+}
+
+function initSubnetPortCalculator() {
+  subnetIpInput = document.getElementById("subnetIp");
+  subnetPrefixInput = document.getElementById("subnetPrefix");
+
+  if (subnetIpInput && subnetPrefixInput) {
+    const calculate = () => renderSubnetCalculator();
+    const copyButton = document.getElementById("subnetCopy");
+
+    subnetIpInput.addEventListener("input", calculate);
+    subnetPrefixInput.addEventListener("input", () => {
+      if (subnetIpInput.value.includes("/")) {
+        subnetIpInput.value = subnetIpInput.value.split("/")[0];
+      }
+      calculate();
+    });
+    document.getElementById("subnetCalcBtn")?.addEventListener("click", () => {
+      calculate();
+      subnetIpInput.focus();
+    });
+    document.getElementById("subnetSampleBtn")?.addEventListener("click", () => {
+      subnetIpInput.value = "192.168.40.0/28";
+      subnetPrefixInput.value = "28";
+      calculate();
+      subnetIpInput.focus();
+    });
+    document.getElementById("subnetClearBtn")?.addEventListener("click", () => {
+      subnetIpInput.value = "";
+      subnetPrefixInput.value = "";
+      calculate();
+      subnetIpInput.focus();
+    });
+    copyButton?.addEventListener("click", () => {
+      if (subnetSummary) copyText(subnetSummary, copyButton);
+    });
+
+    calculate();
+  }
+
+  document.getElementById("portSearch")?.addEventListener("input", renderPortTable);
+  document.getElementById("portProtocolFilter")?.addEventListener("change", renderPortTable);
+  document.getElementById("portRiskFilter")?.addEventListener("change", renderPortTable);
+
+  if (document.getElementById("portTableBody")) renderPortTable();
+}
+
 function refreshToolLanguage() {
   renderCves();
   if (document.getElementById("cveStatus")) {
@@ -2292,6 +2842,8 @@ function refreshToolLanguage() {
   if (document.getElementById("ctfList")) renderCtf();
   if (quizState && document.getElementById("quizQuestion") && quizState.index < 10) renderQuiz();
   if (document.getElementById("headerResults")) renderHeaderAnalysis();
+  if (document.getElementById("subnetResults")) renderSubnetCalculator();
+  if (document.getElementById("portTableBody")) renderPortTable();
   const resourceStatus = document.getElementById("resourceStatus");
   if (resourceStatus) resourceStatus.textContent = "";
   document.querySelectorAll(".copy-btn").forEach(button => {
@@ -2701,6 +3253,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 initJwtDecoder();
 initHeaderAnalyzer();
+initSubnetPortCalculator();
 initSecurityQuiz();
 initCveFeed();
 initCvssCalculator();

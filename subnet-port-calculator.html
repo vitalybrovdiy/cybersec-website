@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Калькулятор підмереж IPv4 та довідник портів: мережева адреса, маска, wildcard, діапазон хостів, broadcast і типові ризики портів." data-uk-content="Калькулятор підмереж IPv4 та довідник портів: мережева адреса, маска, wildcard, діапазон хостів, broadcast і типові ризики портів." data-en-content="IPv4 subnet calculator and port reference: network address, mask, wildcard, host range, broadcast and common port risks." data-de-content="IPv4-Subnetzrechner und Port-Referenz: Netzwerkadresse, Maske, Wildcard, Hostbereich, Broadcast und typische Portrisiken.">
+  <title data-uk="CYBERSEC | Калькулятор підмереж і портів" data-en="CYBERSEC | Subnet &amp; Port Calculator" data-de="CYBERSEC | Subnetz- und Port-Rechner">CYBERSEC | Калькулятор підмереж і портів</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="subnet-page" data-page="tools">
+  <canvas id="matrix"></canvas>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="CYBERSEC — головна" data-uk-aria-label="CYBERSEC — головна" data-en-aria-label="CYBERSEC home" data-de-aria-label="CYBERSEC — Startseite"><div class="logo-icon" data-uk="&#128274;" data-en="&#128274;" data-de="&#128274;">&#128274;</div><div><div class="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div><div class="logo-subtitle" data-uk="STAY SECURE" data-en="STAY SECURE" data-de="STAY SECURE">STAY SECURE</div></div></a>
+      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" data-uk="Про нас" data-en="About" data-de="Über uns">Про нас</a><a href="services.html" data-page-link="services" data-uk="Послуги" data-en="Services" data-de="Services">Послуги</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="tools.html" data-page-link="tools" data-uk="Інструменти" data-en="Tools" data-de="Tools">Інструменти</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contacts" data-de="Kontakt">Контакти</a></nav>
+      <div class="language-switcher" aria-label="Перемикач мови" data-uk-aria-label="Перемикач мови" data-en-aria-label="Language switcher" data-de-aria-label="Sprachumschalter"><button type="button" data-lang="uk" lang="uk" aria-label="Українська" data-uk-title="Українська" data-en-title="Ukrainian" data-de-title="Ukrainisch">UA</button><button type="button" data-lang="en" lang="en" aria-label="English" data-uk-title="Англійська" data-en-title="English" data-de-title="Englisch">EN</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch" data-uk-title="Німецька" data-en-title="German" data-de-title="Deutsch">DE</button></div>
+      <a href="contacts.html" class="login" data-uk="🔒 Зв&#x27;язатись" data-en="&#128274; Contact" data-de="&#128274; Kontakt">🔒 Зв&#x27;язатись</a>
+      <button class="nav-toggle" type="button" aria-label="Відкрити навігацію" data-uk-aria-label="Відкрити навігацію" data-en-aria-label="Open navigation" data-de-aria-label="Navigation öffnen" aria-expanded="false" data-uk="&#9776;" data-en="&#9776;" data-de="&#9776;">&#9776;</button>
+    </div>
+  </header>
+  <main class="container page tool-page">
+    <section class="page-hero reveal">
+      <div class="eyebrow" data-uk="// МЕРЕЖА ТА ПОРТИ" data-en="// NETWORK &amp; PORTS" data-de="// NETZWERK &amp; PORTS">// МЕРЕЖА ТА ПОРТИ</div>
+      <h1 data-uk="Калькулятор підмереж і довідник портів" data-en="Subnet calculator and port reference" data-de="Subnetzrechner und Port-Referenz">Калькулятор підмереж і довідник портів</h1>
+      <p class="lead" data-uk="Розрахуй IPv4-підмережу за адресою та префіксом, а потім перевір типові порти, їхнє призначення, ризик і базові рекомендації щодо обмеження доступу." data-en="Calculate an IPv4 subnet from an address and prefix, then review common ports, their purpose, risk and baseline access-restriction guidance." data-de="Berechne ein IPv4-Subnetz aus Adresse und Präfix und prüfe anschließend gängige Ports, ihren Zweck, ihr Risiko und grundlegende Empfehlungen zur Zugriffsbeschränkung.">Розрахуй IPv4-підмережу за адресою та префіксом, а потім перевір типові порти, їхнє призначення, ризик і базові рекомендації щодо обмеження доступу.</p>
+    </section>
+
+    <section class="tool-layout">
+      <article class="panel subnet-panel reveal">
+        <div class="panel-title" data-uk="// ПАРАМЕТРИ ПІДМЕРЕЖІ" data-en="// SUBNET PARAMETERS" data-de="// SUBNETZ-PARAMETER">// ПАРАМЕТРИ ПІДМЕРЕЖІ</div>
+        <div class="subnet-form-grid">
+          <label class="tool-field" for="subnetIp">
+            <span data-uk="IPv4-адреса" data-en="IPv4 address" data-de="IPv4-Adresse">IPv4-адреса</span>
+            <input id="subnetIp" class="tool-input" type="text" value="192.168.40.0/24" inputmode="decimal" autocomplete="off" spellcheck="false" data-uk-placeholder="192.168.40.0/24" data-en-placeholder="192.168.40.0/24" data-de-placeholder="192.168.40.0/24" placeholder="192.168.40.0/24" aria-label="IPv4-адреса або адреса з префіксом" data-uk-aria-label="IPv4-адреса або адреса з префіксом" data-en-aria-label="IPv4 address or address with prefix" data-de-aria-label="IPv4-Adresse oder Adresse mit Präfix">
+          </label>
+          <label class="tool-field" for="subnetPrefix">
+            <span data-uk="Префікс / CIDR" data-en="Prefix / CIDR" data-de="Präfix / CIDR">Префікс / CIDR</span>
+            <input id="subnetPrefix" class="tool-input" type="number" min="0" max="32" step="1" value="24" inputmode="numeric" aria-label="Довжина префікса від 0 до 32" data-uk-aria-label="Довжина префікса від 0 до 32" data-en-aria-label="Prefix length from 0 to 32" data-de-aria-label="Präfixlänge von 0 bis 32">
+          </label>
+        </div>
+        <div class="tool-actions">
+          <button id="subnetCalcBtn" class="btn btn-primary" type="button" data-uk="Розрахувати" data-en="Calculate" data-de="Berechnen">Розрахувати</button>
+          <button id="subnetSampleBtn" class="btn" type="button" data-uk="Приклад" data-en="Sample" data-de="Beispiel">Приклад</button>
+          <button id="subnetClearBtn" class="btn" type="button" data-uk="Очистити" data-en="Clear" data-de="Leeren">Очистити</button>
+        </div>
+        <p class="tool-note" data-uk="Можна ввести адресу з префіксом в одне поле, наприклад 192.168.40.0/28 — префікс підхопиться автоматично." data-en="You can enter a prefixed address in the first field, for example 192.168.40.0/28 — the prefix is picked up automatically." data-de="Du kannst eine Adresse mit Präfix im ersten Feld eingeben, zum Beispiel 192.168.40.0/28 — das Präfix wird automatisch übernommen.">Можна ввести адресу з префіксом в одне поле, наприклад 192.168.40.0/28 — префікс підхопиться автоматично.</p>
+        <p id="subnetError" class="tool-error" role="alert" hidden></p>
+      </article>
+      <aside class="panel result-panel reveal">
+        <div class="panel-title" data-uk="// РЕЗУЛЬТАТ" data-en="// RESULT" data-de="// ERGEBNIS">// РЕЗУЛЬТАТ</div>
+        <div id="subnetResults" class="subnet-results" aria-live="polite" aria-atomic="false"></div>
+        <div class="tool-actions subnet-copy-actions">
+          <button id="subnetCopy" class="btn btn-primary" type="button" disabled data-uk="Копіювати підсумок" data-en="Copy summary" data-de="Zusammenfassung kopieren">Копіювати підсумок</button>
+        </div>
+        <p class="tool-note" data-uk="Усе обчислюється локально у браузері. Дані не надсилаються на сервер." data-en="Everything is calculated locally in your browser. No data is sent to a server." data-de="Alles wird lokal im Browser berechnet. Es werden keine Daten an einen Server gesendet.">Усе обчислюється локально у браузері. Дані не надсилаються на сервер.</p>
+      </aside>
+    </section>
+
+    <section id="port-reference" class="panel port-reference-panel reveal">
+      <div class="panel-title" data-uk="// ДОВІДНИК ПОРТІВ" data-en="// PORT REFERENCE" data-de="// PORT-REFERENZ">// ДОВІДНИК ПОРТІВ</div>
+      <div class="port-toolbar">
+        <label class="tool-field" for="portSearch">
+          <span data-uk="Пошук за портом або службою" data-en="Search by port or service" data-de="Suche nach Port oder Dienst">Пошук за портом або службою</span>
+          <input id="portSearch" class="tool-input" type="search" autocomplete="off" spellcheck="false" data-uk-placeholder="22, ssh, dns, база..." data-en-placeholder="22, ssh, dns, database..." data-de-placeholder="22, ssh, dns, datenbank..." placeholder="22, ssh, dns, база..." aria-label="Пошук за номером порту або назвою служби" data-uk-aria-label="Пошук за номером порту або назвою служби" data-en-aria-label="Search by port number or service name" data-de-aria-label="Suche nach Portnummer oder Dienstname">
+        </label>
+        <label class="tool-field" for="portProtocolFilter">
+          <span data-uk="Протокол" data-en="Protocol" data-de="Protokoll">Протокол</span>
+          <select id="portProtocolFilter" class="cvss-select">
+            <option value="all" data-uk="Усі протоколи" data-en="All protocols" data-de="Alle Protokolle">Усі протоколи</option>
+            <option value="tcp" data-uk="TCP" data-en="TCP" data-de="TCP">TCP</option>
+            <option value="udp" data-uk="UDP" data-en="UDP" data-de="UDP">UDP</option>
+          </select>
+        </label>
+        <label class="tool-field" for="portRiskFilter">
+          <span data-uk="Рівень ризику" data-en="Risk level" data-de="Risikostufe">Рівень ризику</span>
+          <select id="portRiskFilter" class="cvss-select">
+            <option value="all" data-uk="Усі рівні" data-en="All levels" data-de="Alle Stufen">Усі рівні</option>
+            <option value="high" data-uk="Високий" data-en="High" data-de="Hoch">Високий</option>
+            <option value="medium" data-uk="Середній" data-en="Medium" data-de="Mittel">Середній</option>
+            <option value="low" data-uk="Низький" data-en="Low" data-de="Niedrig">Низький</option>
+          </select>
+        </label>
+      </div>
+      <p id="portCount" class="tool-note" aria-live="polite"></p>
+      <div class="port-table-wrap">
+        <table class="port-table">
+          <caption class="visually-hidden" data-uk="Довідник типових мережевих портів, їхнього призначення, ризику та рекомендацій" data-en="Reference of common network ports, their purpose, risk and recommendations" data-de="Referenz gängiger Netzwerkports, ihres Zwecks, Risikos und ihrer Empfehlungen">Довідник типових мережевих портів, їхнього призначення, ризику та рекомендацій</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-uk="Порт" data-en="Port" data-de="Port">Порт</th>
+              <th scope="col" data-uk="Служба" data-en="Service" data-de="Dienst">Служба</th>
+              <th scope="col" data-uk="Протокол" data-en="Protocol" data-de="Protokoll">Протокол</th>
+              <th scope="col" data-uk="Призначення" data-en="Purpose" data-de="Zweck">Призначення</th>
+              <th scope="col" data-uk="Ризик" data-en="Risk" data-de="Risiko">Ризик</th>
+              <th scope="col" data-uk="Як обмежити" data-en="How to restrict" data-de="Einschränkung">Як обмежити</th>
+            </tr>
+          </thead>
+          <tbody id="portTableBody"></tbody>
+        </table>
+      </div>
+      <p id="portEmpty" class="tool-note" hidden></p>
+      <p class="tool-note" data-uk="Довідник має навчальний характер і не замінює сканування чи аудит конфігурації. Закривай усе, що не потрібне для роботи сервісу, і обмежуй доступ за джерелом." data-en="This reference is educational and does not replace scanning or a configuration audit. Close everything the service does not need and restrict access by source." data-de="Diese Referenz ist lehrreich und ersetzt kein Scanning oder Konfigurationsaudit. Schließe alles, was der Dienst nicht benötigt, und beschränke den Zugriff nach Quelle.">Довідник має навчальний характер і не замінює сканування чи аудит конфігурації. Закривай усе, що не потрібне для роботи сервісу, і обмежуй доступ за джерелом.</p>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><div data-uk="© 2026 CYBERSEC. Навчальний проєкт про кібербезпеку." data-en="&copy; 2026 CYBERSEC. Educational cybersecurity project." data-de="&copy; 2026 CYBERSEC. Lernprojekt über Cybersicherheit.">© 2026 CYBERSEC. Навчальний проєкт про кібербезпеку.</div><div class="footer-links"><a href="resources.html" data-uk="Політика конфіденційності" data-en="Privacy Policy" data-de="Privacy Policy">Privacy Policy</a><a href="resources.html" data-uk="Умови використання" data-en="Terms of Use" data-de="Terms of Use">Terms of Use</a><a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Contact</a><a href="https://github.com/vitalybrovdiy/cybersec-website" target="_blank" rel="noopener noreferrer" data-uk="GitHub" data-en="GitHub" data-de="GitHub" aria-label="CYBERSEC на GitHub" data-uk-aria-label="CYBERSEC на GitHub" data-en-aria-label="CYBERSEC on GitHub" data-de-aria-label="CYBERSEC auf GitHub" data-uk-title="Репозиторій CYBERSEC на GitHub" data-en-title="CYBERSEC repository on GitHub" data-de-title="CYBERSEC-Repository auf GitHub">GitHub</a></div></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -3064,3 +3064,216 @@ a.profile-card:focus-visible {
     padding: 20px;
   }
 }
+
+/* Subnet & Port Reference Calculator */
+.subnet-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(120px, 0.6fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.subnet-form-grid .tool-field {
+  margin-bottom: 0;
+}
+
+.subnet-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 120px;
+}
+
+.subnet-result {
+  border: 1px solid rgba(57, 255, 74, 0.2);
+  background: rgba(57, 255, 74, 0.04);
+  padding: 14px;
+}
+
+.subnet-result span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.subnet-result strong {
+  color: var(--green);
+  font-size: 17px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.subnet-result.is-wide {
+  grid-column: 1 / -1;
+}
+
+.subnet-results .tool-note {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.subnet-copy-actions {
+  margin-bottom: 12px;
+}
+
+.port-reference-panel {
+  scroll-margin-top: 100px;
+  margin-top: 18px;
+}
+
+.port-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(150px, 1fr) minmax(150px, 1fr);
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+.port-toolbar .tool-field {
+  margin-bottom: 0;
+}
+
+.port-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 6px;
+  border: 1px solid var(--green-border);
+  overflow-x: auto;
+}
+
+.port-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.port-table th {
+  border-bottom: 1px solid var(--green-border);
+  background: rgba(57, 255, 74, 0.08);
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 12px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.port-table td {
+  border-bottom: 1px solid var(--green-line);
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 12px;
+  vertical-align: top;
+}
+
+.port-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.port-table tbody tr:hover td {
+  background: rgba(57, 255, 74, 0.04);
+}
+
+.port-table .port-number {
+  color: var(--green);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.port-table .port-service {
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.port-table .port-proto {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid currentColor;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.risk-badge.high {
+  color: var(--red);
+}
+
+.risk-badge.medium {
+  color: var(--orange);
+}
+
+.risk-badge.low {
+  color: var(--green);
+}
+
+.port-risk-text {
+  display: block;
+  margin-top: 7px;
+}
+
+@media (max-width: 720px) {
+  .subnet-page .nav {
+    gap: 8px;
+  }
+
+  .subnet-page .logo {
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .subnet-page .logo-icon {
+    width: 30px;
+    height: 38px;
+    border-width: 2px;
+  }
+
+  .subnet-page .logo-title {
+    font-size: 15px;
+  }
+
+  .subnet-page .logo-subtitle {
+    margin-top: 3px;
+    font-size: 9px;
+  }
+
+  .subnet-page .language-switcher {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .subnet-page .language-switcher button {
+    min-height: 34px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .subnet-page .nav-toggle {
+    width: 34px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .subnet-form-grid,
+  .subnet-results,
+  .port-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .port-table {
+    min-width: 760px;
+  }
+}
