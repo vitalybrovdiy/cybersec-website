@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="VISUDO AND LEAST PRIVILEGE POLICY VISUAL">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#010302"/><stop offset="0.45" stop-color="#05130c"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <radialGradient id="pulse" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#39ff4a" stop-opacity="0.18"/><stop offset="0.55" stop-color="#00f5ff" stop-opacity="0.08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" fill="none" stroke="#39ff4a" stroke-opacity="0.12"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#pulse)"/>
+  <g opacity="0.2" font-family="JetBrains Mono, monospace" font-size="17" fill="#39ff4a">
+    <text x="52" y="70">visudo -f /etc/sudoers.d/ops</text>
+    <text x="760" y="120">Defaults env_reset,secure_path=...</text>
+    <text x="68" y="624">CYBERSEC STATIC PORTAL // LOCAL-FIRST</text>
+  </g>
+  <text x="600" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="44" font-weight="800" fill="#39ff4a" filter="url(#glow)">VISUDO: LEAST PRIVILEGE</text>
+  <g filter="url(#glow)">
+    <rect x="126" y="220" width="948" height="286" rx="18" fill="#020a06" stroke="#39ff4a" stroke-width="6"/>
+    <text x="164" y="268" font-family="monospace" font-size="20" fill="#00f5ff">$ sudo visudo -f /etc/sudoers.d/deploy</text>
+    <text x="164" y="314" font-family="monospace" font-size="21" fill="#dfffe7">deploy ALL=(root) /bin/systemctl restart app.service</text>
+    <text x="164" y="354" font-family="monospace" font-size="21" fill="#dfffe7">%ops ALL=(ALL) /usr/bin/journalctl, /usr/bin/systemctl status</text>
+    <text x="164" y="394" font-family="monospace" font-size="21" fill="#dfffe7">Defaults:deploy !requiretty, timestamp_timeout=5</text>
+    <text x="164" y="446" font-family="monospace" font-size="20" fill="#39ff4a"># file mode 0440 root:root // validate with visudo -c</text>
+    <text x="164" y="480" font-family="monospace" font-size="18" fill="#dfffe7">allow the smallest command set // no NOPASSWD for everything</text>
+    <circle cx="1016" cy="264" r="26" fill="#06100b" stroke="#00f5ff" stroke-width="5"/>
+    <path d="M1004 264l9 9 17-20" fill="none" stroke="#39ff4a" stroke-width="5"/>
+  </g>
+  <text x="600" y="556" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" fill="#00f5ff">audit rules // test in a shell // keep a root session open</text>
+  <rect x="54" y="48" width="1092" height="579" rx="32" fill="none" stroke="#39ff4a" stroke-opacity="0.48" stroke-width="2"/>
+  <text x="600" y="646" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" fill="#dfffe7">sudo policy design // image 1</text>
+</svg>
