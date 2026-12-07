@@ -1046,7 +1046,60 @@ const toolCopy = {
     payloadLabel: "КОРИСНЕ НАВАНТАЖЕННЯ",
     notBefore: "Не дійсний до",
     copyEmpty: "Немає що копіювати",
-    copyFailed: "Не вдалося скопіювати"
+    copyFailed: "Не вдалося скопіювати",
+    haEmptyHint: "Вставте HTTP-заголовки відповіді, щоб почати аналіз.",
+    haParsed: "Розпізнано заголовків: {count}",
+    haSkipped: "Пропущено невалідних рядків: {count}",
+    haScoreLabel: "Оцінка захисту",
+    haSummaryExcellent: "Відмінний базовий захист",
+    haSummaryGood: "Добрий базовий захист",
+    haSummaryNeeds: "Потрібне доопрацювання",
+    haSummaryWeak: "Слабкий захист",
+    haStatusOk: "OK",
+    haStatusWarn: "Увага",
+    haStatusFail: "Відсутній",
+    haRecommendation: "Рекомендація:",
+    haLeaksTitle: "Витік інформації про стек",
+    haNoLeaks: "Витоку інформації про стек не виявлено.",
+    haAbsent: "Не виявлено",
+    haHstsName: "Strict-Transport-Security (HSTS)",
+    haHstsMissing: "HSTS не задано. Браузер може звертатися до сайту через незахищений HTTP.",
+    haHstsWeak: "HSTS присутній, але max-age відсутній або дорівнює 0.",
+    haHstsOk: "HSTS активний і примушує браузер використовувати HTTPS.",
+    haHstsRec: "Додайте: max-age=31536000; includeSubDomains.",
+    haCspName: "Content-Security-Policy (CSP)",
+    haCspMissing: "CSP не задано, тож браузер не обмежує джерела скриптів, стилів і фреймів.",
+    haCspUnsafe: "CSP містить unsafe-inline або unsafe-eval, що послаблює захист від XSS.",
+    haCspOk: "CSP задано й не містить небезпечних директив unsafe-inline/unsafe-eval.",
+    haCspRec: "Задайте CSP із default-src 'self' та уникайте unsafe-inline/unsafe-eval.",
+    haXctoName: "X-Content-Type-Options",
+    haXctoMissing: "Заголовок не задано. Браузер може неправильно визначати MIME-тип відповіді.",
+    haXctoWeak: "Значення не nosniff, тому захист від MIME-sniffing неповний.",
+    haXctoOk: "nosniff увімкнено — браузер не вгадуватиме MIME-тип.",
+    haXctoRec: "Встановіть X-Content-Type-Options: nosniff.",
+    haXfoName: "X-Frame-Options",
+    haXfoMissing: "Заголовок не задано, що підвищує ризик clickjacking.",
+    haXfoWeak: "Значення не DENY і не SAMEORIGIN, тому захист від clickjacking слабкий.",
+    haXfoOk: "Вбудовування сторінки у фрейми обмежено.",
+    haXfoRec: "Встановіть X-Frame-Options: DENY або SAMEORIGIN.",
+    haRpName: "Referrer-Policy",
+    haRpMissing: "Referrer-Policy не задано, тож URL може витікати у зовнішні запити.",
+    haRpUnsafe: "unsafe-url передає повний URL у Referer, що може розкрити чутливі дані.",
+    haRpOk: "Політика Referer обмежує передачу чутливих URL.",
+    haRpRec: "Встановіть Referrer-Policy: strict-origin-when-cross-origin.",
+    haPpName: "Permissions-Policy",
+    haPpMissing: "Permissions-Policy не задано, тож браузерні можливості не обмежені.",
+    haPpUnsafe: "Політика дозволяє всі джерела (wildcard), що послаблює контроль.",
+    haPpOk: "Чутливі браузерні API обмежено політикою дозволів.",
+    haPpRec: "Обмежте функції, наприклад: camera=(), microphone=(), geolocation=().",
+    haServerName: "Server",
+    haServerLeak: "Заголовок Server розкриває серверне ПЗ і версію.",
+    haServerOk: "Заголовок Server не розкрито.",
+    haServerRec: "Приховайте версію сервера або видаліть заголовок Server.",
+    haPoweredName: "X-Powered-By",
+    haPoweredLeak: "Заголовок X-Powered-By розкриває технологічний стек.",
+    haPoweredOk: "Заголовок X-Powered-By не розкрито.",
+    haPoweredRec: "Вимкніть X-Powered-By на сервері або reverse proxy."
   },
   en: {
     emptyInput: "Enter text or choose a file",
@@ -1090,7 +1143,60 @@ const toolCopy = {
     payloadLabel: "PAYLOAD",
     notBefore: "Not before",
     copyEmpty: "Nothing to copy",
-    copyFailed: "Copy failed"
+    copyFailed: "Copy failed",
+    haEmptyHint: "Paste response headers to start the analysis.",
+    haParsed: "Parsed headers: {count}",
+    haSkipped: "Skipped invalid lines: {count}",
+    haScoreLabel: "Protection score",
+    haSummaryExcellent: "Excellent baseline protection",
+    haSummaryGood: "Good baseline protection",
+    haSummaryNeeds: "Needs improvement",
+    haSummaryWeak: "Weak protection",
+    haStatusOk: "OK",
+    haStatusWarn: "Warning",
+    haStatusFail: "Missing",
+    haRecommendation: "Recommendation:",
+    haLeaksTitle: "Stack information leak",
+    haNoLeaks: "No stack information leaks detected.",
+    haAbsent: "Not found",
+    haHstsName: "Strict-Transport-Security (HSTS)",
+    haHstsMissing: "HSTS is not set. The browser may request the site over insecure HTTP.",
+    haHstsWeak: "HSTS is present, but max-age is missing or set to 0.",
+    haHstsOk: "HSTS is active and enforces HTTPS in the browser.",
+    haHstsRec: "Add: max-age=31536000; includeSubDomains.",
+    haCspName: "Content-Security-Policy (CSP)",
+    haCspMissing: "CSP is not set, so the browser does not restrict script, style or frame sources.",
+    haCspUnsafe: "CSP contains unsafe-inline or unsafe-eval, which weakens XSS protection.",
+    haCspOk: "CSP is set and does not contain unsafe-inline/unsafe-eval directives.",
+    haCspRec: "Define a CSP with default-src 'self' and avoid unsafe-inline/unsafe-eval.",
+    haXctoName: "X-Content-Type-Options",
+    haXctoMissing: "The header is not set. The browser may misinterpret the response MIME type.",
+    haXctoWeak: "The value is not nosniff, so MIME-sniffing protection is incomplete.",
+    haXctoOk: "nosniff is enabled — the browser will not guess the MIME type.",
+    haXctoRec: "Set X-Content-Type-Options: nosniff.",
+    haXfoName: "X-Frame-Options",
+    haXfoMissing: "The header is not set, which increases clickjacking risk.",
+    haXfoWeak: "The value is neither DENY nor SAMEORIGIN, so clickjacking protection is weak.",
+    haXfoOk: "Embedding the page in frames is restricted.",
+    haXfoRec: "Set X-Frame-Options: DENY or SAMEORIGIN.",
+    haRpName: "Referrer-Policy",
+    haRpMissing: "Referrer-Policy is not set, so the URL may leak to external requests.",
+    haRpUnsafe: "unsafe-url sends the full URL in the Referer header and may expose sensitive data.",
+    haRpOk: "The Referer policy limits exposure of sensitive URLs.",
+    haRpRec: "Set Referrer-Policy: strict-origin-when-cross-origin.",
+    haPpName: "Permissions-Policy",
+    haPpMissing: "Permissions-Policy is not set, so browser features are unrestricted.",
+    haPpUnsafe: "The policy allows all origins (wildcard), which weakens control.",
+    haPpOk: "Sensitive browser APIs are restricted by the permissions policy.",
+    haPpRec: "Restrict features, for example: camera=(), microphone=(), geolocation=().",
+    haServerName: "Server",
+    haServerLeak: "The Server header exposes server software and version.",
+    haServerOk: "The Server header is not exposed.",
+    haServerRec: "Hide the server version or remove the Server header.",
+    haPoweredName: "X-Powered-By",
+    haPoweredLeak: "The X-Powered-By header exposes the technology stack.",
+    haPoweredOk: "The X-Powered-By header is not exposed.",
+    haPoweredRec: "Disable X-Powered-By on the server or reverse proxy."
   },
   de: {
     emptyInput: "Gib Text ein oder wähle eine Datei",
@@ -1134,7 +1240,60 @@ const toolCopy = {
     payloadLabel: "NUTZDATEN",
     notBefore: "Gültig ab",
     copyEmpty: "Nichts zu kopieren",
-    copyFailed: "Kopieren fehlgeschlagen"
+    copyFailed: "Kopieren fehlgeschlagen",
+    haEmptyHint: "Füge Antwort-Header ein, um die Analyse zu starten.",
+    haParsed: "Erkannte Header: {count}",
+    haSkipped: "Übersprungene ungültige Zeilen: {count}",
+    haScoreLabel: "Schutzbewertung",
+    haSummaryExcellent: "Ausgezeichneter Basisschutz",
+    haSummaryGood: "Guter Basisschutz",
+    haSummaryNeeds: "Verbesserungsbedarf",
+    haSummaryWeak: "Schwacher Schutz",
+    haStatusOk: "OK",
+    haStatusWarn: "Warnung",
+    haStatusFail: "Fehlt",
+    haRecommendation: "Empfehlung:",
+    haLeaksTitle: "Stack-Informationsleck",
+    haNoLeaks: "Keine Stack-Informationslecks erkannt.",
+    haAbsent: "Nicht gefunden",
+    haHstsName: "Strict-Transport-Security (HSTS)",
+    haHstsMissing: "HSTS ist nicht gesetzt. Der Browser kann die Seite über unsicheres HTTP aufrufen.",
+    haHstsWeak: "HSTS ist vorhanden, aber max-age fehlt oder ist 0.",
+    haHstsOk: "HSTS ist aktiv und erzwingt HTTPS im Browser.",
+    haHstsRec: "Füge hinzu: max-age=31536000; includeSubDomains.",
+    haCspName: "Content-Security-Policy (CSP)",
+    haCspMissing: "CSP ist nicht gesetzt, daher schränkt der Browser die Quellen für Skripte, Styles und Frames nicht ein.",
+    haCspUnsafe: "CSP enthält unsafe-inline oder unsafe-eval, was den XSS-Schutz schwächt.",
+    haCspOk: "CSP ist gesetzt und enthält keine unsafe-inline/unsafe-eval-Direktiven.",
+    haCspRec: "Definiere eine CSP mit default-src 'self' und vermeide unsafe-inline/unsafe-eval.",
+    haXctoName: "X-Content-Type-Options",
+    haXctoMissing: "Der Header ist nicht gesetzt. Der Browser kann den MIME-Typ der Antwort falsch interpretieren.",
+    haXctoWeak: "Der Wert ist nicht nosniff, daher ist der MIME-Sniffing-Schutz unvollständig.",
+    haXctoOk: "nosniff ist aktiviert — der Browser rät den MIME-Typ nicht.",
+    haXctoRec: "Setze X-Content-Type-Options: nosniff.",
+    haXfoName: "X-Frame-Options",
+    haXfoMissing: "Der Header ist nicht gesetzt, was das Clickjacking-Risiko erhöht.",
+    haXfoWeak: "Der Wert ist weder DENY noch SAMEORIGIN, daher ist der Clickjacking-Schutz schwach.",
+    haXfoOk: "Das Einbetten der Seite in Frames ist eingeschränkt.",
+    haXfoRec: "Setze X-Frame-Options: DENY oder SAMEORIGIN.",
+    haRpName: "Referrer-Policy",
+    haRpMissing: "Referrer-Policy ist nicht gesetzt, daher kann die URL an externe Anfragen gelangen.",
+    haRpUnsafe: "unsafe-url sendet die vollständige URL im Referer und kann sensible Daten offenlegen.",
+    haRpOk: "Die Referer-Richtlinie begrenzt die Weitergabe sensibler URLs.",
+    haRpRec: "Setze Referrer-Policy: strict-origin-when-cross-origin.",
+    haPpName: "Permissions-Policy",
+    haPpMissing: "Permissions-Policy ist nicht gesetzt, daher sind Browser-Funktionen uneingeschränkt.",
+    haPpUnsafe: "Die Richtlinie erlaubt alle Ursprünge (Wildcard), was die Kontrolle schwächt.",
+    haPpOk: "Sensible Browser-APIs sind durch die Berechtigungsrichtlinie eingeschränkt.",
+    haPpRec: "Beschränke Funktionen, zum Beispiel: camera=(), microphone=(), geolocation=().",
+    haServerName: "Server",
+    haServerLeak: "Der Server-Header legt Serversoftware und Version offen.",
+    haServerOk: "Der Server-Header wird nicht offengelegt.",
+    haServerRec: "Verberge die Serverversion oder entferne den Server-Header.",
+    haPoweredName: "X-Powered-By",
+    haPoweredLeak: "Der X-Powered-By-Header legt den Technologie-Stack offen.",
+    haPoweredOk: "Der X-Powered-By-Header wird nicht offengelegt.",
+    haPoweredRec: "Deaktiviere X-Powered-By auf dem Server oder Reverse Proxy."
   }
 };
 
@@ -1433,6 +1592,247 @@ function initJwtDecoder() {
     error.textContent = "";
   });
   copy?.addEventListener("click", () => copyText(result.textContent, copy));
+}
+
+let headerAnalyzerInput = null;
+
+const headerAnalyzerSample = [
+  "HTTP/2 200 OK",
+  "server: nginx/1.25.3",
+  "content-type: text/html; charset=utf-8",
+  "strict-transport-security: max-age=31536000; includeSubDomains",
+  "content-security-policy: default-src 'self'; script-src 'self'",
+  "x-content-type-options: nosniff",
+  "x-frame-options: SAMEORIGIN",
+  "referrer-policy: strict-origin-when-cross-origin",
+  "permissions-policy: camera=(), microphone=(), geolocation=()",
+  "x-powered-by: PHP/8.2.12"
+].join("\n");
+
+function parseHttpHeaders(raw) {
+  const headers = new Map();
+  let skipped = 0;
+
+  raw.split(/\r?\n/).forEach(line => {
+    const trimmed = line.trim();
+
+    if (!trimmed || /^HTTP\/\d/i.test(trimmed)) {
+      return;
+    }
+
+    const separator = trimmed.indexOf(":");
+
+    if (separator <= 0) {
+      skipped++;
+      return;
+    }
+
+    const name = trimmed.slice(0, separator).trim().toLowerCase();
+    const value = trimmed.slice(separator + 1).trim();
+
+    if (!/^[a-z0-9-]+$/.test(name)) {
+      skipped++;
+      return;
+    }
+
+    headers.set(name, headers.has(name) ? `${headers.get(name)}, ${value}` : value);
+  });
+
+  return { headers, skipped };
+}
+
+function analyzeHeaderSecurity(headers) {
+  const get = name => headers.get(name) || "";
+  const security = [];
+  const leaks = [];
+
+  const hsts = get("strict-transport-security");
+  if (!hsts) {
+    security.push({ nameKey: "haHstsName", status: "fail", value: null, detailKey: "haHstsMissing", recKey: "haHstsRec" });
+  } else {
+    const maxAge = hsts.match(/max-age\s*=\s*(\d+)/i);
+    const valid = Boolean(maxAge) && Number(maxAge[1]) > 0;
+    security.push({ nameKey: "haHstsName", status: valid ? "ok" : "warn", value: hsts, detailKey: valid ? "haHstsOk" : "haHstsWeak", recKey: "haHstsRec" });
+  }
+
+  const csp = get("content-security-policy");
+  if (!csp) {
+    security.push({ nameKey: "haCspName", status: "fail", value: null, detailKey: "haCspMissing", recKey: "haCspRec" });
+  } else {
+    const unsafe = /unsafe-inline|unsafe-eval/i.test(csp);
+    security.push({ nameKey: "haCspName", status: unsafe ? "warn" : "ok", value: csp, detailKey: unsafe ? "haCspUnsafe" : "haCspOk", recKey: "haCspRec" });
+  }
+
+  const xcto = get("x-content-type-options");
+  if (!xcto) {
+    security.push({ nameKey: "haXctoName", status: "fail", value: null, detailKey: "haXctoMissing", recKey: "haXctoRec" });
+  } else {
+    const nosniff = /nosniff/i.test(xcto);
+    security.push({ nameKey: "haXctoName", status: nosniff ? "ok" : "warn", value: xcto, detailKey: nosniff ? "haXctoOk" : "haXctoWeak", recKey: "haXctoRec" });
+  }
+
+  const xfo = get("x-frame-options");
+  if (!xfo) {
+    security.push({ nameKey: "haXfoName", status: "fail", value: null, detailKey: "haXfoMissing", recKey: "haXfoRec" });
+  } else {
+    const safe = /^(deny|sameorigin)$/i.test(xfo.trim());
+    security.push({ nameKey: "haXfoName", status: safe ? "ok" : "warn", value: xfo, detailKey: safe ? "haXfoOk" : "haXfoWeak", recKey: "haXfoRec" });
+  }
+
+  const referrer = get("referrer-policy");
+  if (!referrer) {
+    security.push({ nameKey: "haRpName", status: "fail", value: null, detailKey: "haRpMissing", recKey: "haRpRec" });
+  } else {
+    const unsafe = /unsafe-url/i.test(referrer);
+    security.push({ nameKey: "haRpName", status: unsafe ? "warn" : "ok", value: referrer, detailKey: unsafe ? "haRpUnsafe" : "haRpOk", recKey: "haRpRec" });
+  }
+
+  const permissions = get("permissions-policy");
+  if (!permissions) {
+    security.push({ nameKey: "haPpName", status: "fail", value: null, detailKey: "haPpMissing", recKey: "haPpRec" });
+  } else {
+    const wildcard = permissions.trim() === "*" || /(^|[=,])\s*\*/.test(permissions);
+    security.push({ nameKey: "haPpName", status: wildcard ? "warn" : "ok", value: permissions, detailKey: wildcard ? "haPpUnsafe" : "haPpOk", recKey: "haPpRec" });
+  }
+
+  const server = get("server");
+  leaks.push({ nameKey: "haServerName", status: server ? "warn" : "ok", value: server || null, detailKey: server ? "haServerLeak" : "haServerOk", recKey: server ? "haServerRec" : null });
+
+  const poweredBy = get("x-powered-by");
+  leaks.push({ nameKey: "haPoweredName", status: poweredBy ? "warn" : "ok", value: poweredBy || null, detailKey: poweredBy ? "haPoweredLeak" : "haPoweredOk", recKey: poweredBy ? "haPoweredRec" : null });
+
+  return { security, leaks };
+}
+
+function createHeaderResult(check) {
+  const item = document.createElement("article");
+  item.className = "header-result";
+
+  const top = document.createElement("div");
+  top.className = "header-result-top";
+
+  const name = document.createElement("strong");
+  name.className = "header-result-name";
+  name.textContent = tTool(check.nameKey);
+  top.appendChild(name);
+
+  const badgeClass = check.status === "ok" ? "done" : check.status === "warn" ? "review" : "alert";
+  const badge = document.createElement("span");
+  badge.className = `status-badge ${badgeClass}`;
+  badge.textContent = tTool(check.status === "ok" ? "haStatusOk" : check.status === "warn" ? "haStatusWarn" : "haStatusFail");
+  top.appendChild(badge);
+
+  item.appendChild(top);
+
+  const value = document.createElement("code");
+  value.className = "header-result-value";
+  value.textContent = check.value === null ? tTool("haAbsent") : check.value;
+  item.appendChild(value);
+
+  const detail = document.createElement("p");
+  detail.textContent = tTool(check.detailKey);
+  item.appendChild(detail);
+
+  if (check.recKey) {
+    const recommendation = document.createElement("p");
+    recommendation.className = "tool-note";
+    recommendation.textContent = `${tTool("haRecommendation")} ${tTool(check.recKey)}`;
+    item.appendChild(recommendation);
+  }
+
+  return item;
+}
+
+function renderHeaderAnalysis() {
+  const container = document.getElementById("headerResults");
+
+  if (!container) {
+    return;
+  }
+
+  container.textContent = "";
+
+  const raw = headerAnalyzerInput ? headerAnalyzerInput.value : "";
+
+  if (!raw.trim()) {
+    const hint = document.createElement("p");
+    hint.className = "tool-note";
+    hint.textContent = tTool("haEmptyHint");
+    container.appendChild(hint);
+    return;
+  }
+
+  const { headers, skipped } = parseHttpHeaders(raw);
+  const { security, leaks } = analyzeHeaderSecurity(headers);
+  const passed = security.filter(check => check.status === "ok").length;
+
+  const meta = document.createElement("p");
+  meta.className = "tool-note";
+  meta.textContent = tTool("haParsed").replace("{count}", String(headers.size));
+  if (skipped) {
+    meta.textContent += ` ${tTool("haSkipped").replace("{count}", String(skipped))}`;
+  }
+  container.appendChild(meta);
+
+  const summary = document.createElement("div");
+  summary.className = "header-summary";
+
+  const score = document.createElement("strong");
+  score.className = "header-score";
+  score.textContent = `${tTool("haScoreLabel")}: ${passed}/${security.length}`;
+  summary.appendChild(score);
+
+  const verdict = document.createElement("span");
+  verdict.textContent = tTool(
+    passed === security.length ? "haSummaryExcellent"
+      : passed >= 4 ? "haSummaryGood"
+        : passed >= 2 ? "haSummaryNeeds"
+          : "haSummaryWeak"
+  );
+  summary.appendChild(verdict);
+
+  container.appendChild(summary);
+
+  security.forEach(check => container.appendChild(createHeaderResult(check)));
+
+  const leaksTitle = document.createElement("h3");
+  leaksTitle.textContent = tTool("haLeaksTitle");
+  container.appendChild(leaksTitle);
+
+  if (!leaks.some(check => check.status === "warn")) {
+    const noLeaks = document.createElement("p");
+    noLeaks.className = "tool-note";
+    noLeaks.textContent = tTool("haNoLeaks");
+    container.appendChild(noLeaks);
+  }
+
+  leaks.forEach(check => container.appendChild(createHeaderResult(check)));
+}
+
+function initHeaderAnalyzer() {
+  headerAnalyzerInput = document.getElementById("headerInput");
+  const sample = document.getElementById("headerSampleBtn");
+  const clear = document.getElementById("headerClearBtn");
+
+  if (!headerAnalyzerInput || !sample || !clear) {
+    return;
+  }
+
+  headerAnalyzerInput.addEventListener("input", renderHeaderAnalysis);
+
+  sample.addEventListener("click", () => {
+    headerAnalyzerInput.value = headerAnalyzerSample;
+    renderHeaderAnalysis();
+    headerAnalyzerInput.focus();
+  });
+
+  clear.addEventListener("click", () => {
+    headerAnalyzerInput.value = "";
+    renderHeaderAnalysis();
+    headerAnalyzerInput.focus();
+  });
+
+  renderHeaderAnalysis();
 }
 
 const quizQuestions = [
@@ -1823,6 +2223,7 @@ function refreshToolLanguage() {
   }
   if (document.getElementById("ctfList")) renderCtf();
   if (quizState && document.getElementById("quizQuestion") && quizState.index < 10) renderQuiz();
+  if (document.getElementById("headerResults")) renderHeaderAnalysis();
   document.querySelectorAll(".copy-btn").forEach(button => {
     if (!button.id || button.id !== "copyDecoderResult") button.textContent = tTool("copy");
   });
@@ -2008,6 +2409,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHashGenerator();
 });
 initJwtDecoder();
+initHeaderAnalyzer();
 initSecurityQuiz();
 initCveFeed();
 initCvssCalculator();

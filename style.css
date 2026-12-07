@@ -2611,3 +2611,95 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* HTTP Header Analyzer */
+.header-analyzer-panel .tool-input {
+  min-height: 300px;
+  resize: vertical;
+}
+
+.header-results {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.header-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgba(57, 255, 74, 0.22);
+  background: rgba(0, 0, 0, 0.42);
+  padding: 14px;
+}
+
+.header-summary strong {
+  color: var(--green);
+}
+
+.header-score {
+  font-size: 20px;
+}
+
+.header-result {
+  border: 1px solid rgba(57, 255, 74, 0.16);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 14px;
+}
+
+.header-result-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.header-result-top .status-badge {
+  margin-bottom: 0;
+}
+
+.header-result-name {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.header-result-value {
+  display: block;
+  margin: 10px 0;
+  border-left: 2px solid var(--green-border);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 8px 10px;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.header-result p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.header-result .tool-note {
+  color: var(--green);
+}
+
+.header-results h3 {
+  margin: 10px 0 0;
+  color: var(--green);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .header-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
