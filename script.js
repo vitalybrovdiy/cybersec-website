@@ -396,6 +396,7 @@ const translations = {
     hide: "Сховати",
     levels: ["Дуже слабкий", "Слабкий", "Середній", "Сильний", "Дуже сильний"],
     crackTimes: ["миттєво", "кілька хвилин", "кілька годин", "кілька років", "мільйони років"],
+    entropyUnit: "біт",
     recommendations: {
       start: "Введіть пароль, щоб почати аналіз.",
       length: "Збільште довжину до 12+ символів.",
@@ -414,6 +415,7 @@ const translations = {
     hide: "Hide",
     levels: ["Very Weak", "Weak", "Medium", "Strong", "Very Strong"],
     crackTimes: ["instantly", "few minutes", "several hours", "several years", "millions of years"],
+    entropyUnit: "bits",
     recommendations: {
       start: "Enter a password to begin analysis.",
       length: "Increase length to 12+ characters.",
@@ -432,6 +434,7 @@ const translations = {
     hide: "Verbergen",
     levels: ["Sehr schwach", "Schwach", "Mittel", "Stark", "Sehr stark"],
     crackTimes: ["sofort", "wenige Minuten", "mehrere Stunden", "mehrere Jahre", "Millionen Jahre"],
+    entropyUnit: "Bit",
     recommendations: {
       start: "Gib ein Passwort ein, um die Analyse zu starten.",
       length: "Erhöhe die Länge auf 12+ Zeichen.",
@@ -929,11 +932,14 @@ function updatePasswordAnalysis() {
   const levelColors = ["var(--red)", "var(--orange)", "var(--yellow)", "var(--green)", "var(--green)"];
   const language = translations[activeLanguage] || translations.uk;
 
+  const meterValue = password ? Math.max(4, (strengthIndex + 1) * 20) : 0;
+
   strengthLabel.textContent = language.levels[strengthIndex];
   strengthLabel.className = `result-chip ${levelClasses[strengthIndex]}`;
-  strengthBar.style.width = `${Math.max(4, (strengthIndex + 1) * 20)}%`;
+  strengthBar.style.width = `${meterValue}%`;
   strengthBar.style.background = levelColors[strengthIndex];
-  entropyValue.textContent = `${entropy} bits`;
+  strengthBar.setAttribute("aria-valuenow", String(meterValue));
+  entropyValue.textContent = `${entropy} ${language.entropyUnit}`;
   crackTime.textContent = language.crackTimes[getCrackTimeIndex(entropy)];
 
   setCriterion("length", checks.length);
