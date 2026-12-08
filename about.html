@@ -3,46 +3,171 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CYBERSEC — навчальний проєкт з кібербезпеки з браузерними інструментами та гідами для новачків." data-uk-content="CYBERSEC — навчальний проєкт з кібербезпеки з браузерними інструментами та гідами для новачків." data-en-content="CYBERSEC educational cybersecurity project with browser tools and beginner guides." data-de-content="CYBERSEC Lernprojekt zur Cybersicherheit mit Browser-Tools und Einsteiger-Guides.">
-  <title data-uk="CYBERSEC | Про нас" data-en="CYBERSEC | About" data-de="CYBERSEC | Über uns">CYBERSEC | Про нас</title>
-
+  <meta name="description" content="Про Віталія Бровдія — студента ЛДУ БЖД зі спеціальності «Кібербезпека та захист інформації». Освіта, технічні інтереси, навчання та кар'єрні цілі." data-uk-content="Про Віталія Бровдія — студента ЛДУ БЖД зі спеціальності «Кібербезпека та захист інформації». Освіта, технічні інтереси, навчання та кар'єрні цілі." data-en-content="About Vitalii Brovdii, a cybersecurity and information protection student at Lviv State University of Life Safety. Education, interests, learning and career goals." data-de-content="Über Vitalii Brovdii, Student für Cybersecurity und Informationsschutz an der Staatlichen Universität für Lebenssicherheit in Lwiw. Ausbildung, Interessen, Lernen und Karriereziele.">
+  <title data-uk="CYBERSEC | Про мене" data-en="CYBERSEC | About Me" data-de="CYBERSEC | Über mich">CYBERSEC | Про мене</title>
+  <link rel="canonical" href="https://vitalybrovdiy.github.io/cybersec-website/about.html">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="CYBERSEC">
+  <meta property="og:title" content="CYBERSEC | About Vitalii Brovdii">
+  <meta property="og:description" content="Cybersecurity student at Lviv State University of Life Safety: education, technical interests, current learning and career goals.">
+  <meta property="og:url" content="https://vitalybrovdiy.github.io/cybersec-website/about.html">
+  <meta property="og:image" content="https://vitalybrovdiy.github.io/cybersec-website/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070B09">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="about">
+  <a class="skip-link" href="#main-content" data-uk="Перейти до вмісту" data-en="Skip to content" data-de="Zum Inhalt springen">Перейти до вмісту</a>
   <canvas id="matrix" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav">
-      <a href="index.html" class="logo" aria-labelledby="logo-title logo-subtitle"><div class="logo-icon" aria-hidden="true" data-uk="&#128274;" data-en="&#128274;" data-de="&#128274;">&#128274;</div><div><div class="logo-title" id="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div> <div class="logo-subtitle" id="logo-subtitle" data-uk="STAY SECURE" data-en="STAY SECURE" data-de="STAY SECURE">STAY SECURE</div></div></a>
-      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" aria-current="page" data-uk="Про нас" data-en="About" data-de="Über uns">Про нас</a><a href="services.html" data-page-link="services" data-uk="Послуги" data-en="Services" data-de="Services">Послуги</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="tools.html" data-page-link="tools" data-uk="Інструменти" data-en="Tools" data-de="Tools">Інструменти</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contacts" data-de="Kontakt">Контакти</a></nav>
-      <div class="language-switcher" aria-label="Перемикач мови" data-uk-aria-label="Перемикач мови" data-en-aria-label="Language switcher" data-de-aria-label="Sprachumschalter"><button type="button" data-lang="uk" lang="uk" aria-label="UA — Українська" data-uk-title="Українська" data-en-title="Ukrainian" data-de-title="Ukrainisch">UA</button><button type="button" data-lang="en" lang="en" aria-label="EN — English" data-uk-title="Англійська" data-en-title="English" data-de-title="Englisch">EN</button><button type="button" data-lang="de" lang="de" aria-label="DE — Deutsch" data-uk-title="Німецька" data-en-title="German" data-de-title="Deutsch">DE</button></div>
-      <a href="contacts.html" class="login" data-uk="🔒 Зв&#x27;язатись" data-en="&#128274; Contact" data-de="&#128274; Kontakt">🔒 Зв&#x27;язатись</a>
+      <a href="index.html" class="logo" aria-label="CYBERSEC — головна" data-uk-aria-label="CYBERSEC — головна" data-en-aria-label="CYBERSEC home" data-de-aria-label="CYBERSEC — Startseite">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <div>
+          <div class="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div>
+          <div class="logo-subtitle" data-uk="ПОРТФОЛІО ТА БЕЗПЕКА" data-en="PORTFOLIO &amp; SECURITY" data-de="PORTFOLIO &amp; SICHERHEIT">ПОРТФОЛІО ТА БЕЗПЕКА</div>
+        </div>
+      </a>
+      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a><a href="skills.html" data-page-link="skills" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a><a href="projects.html" data-page-link="projects" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a><a href="tools.html" data-page-link="tools" data-uk="Security Lab" data-en="Security Lab" data-de="Security Lab">Security Lab</a><a href="learning.html" data-page-link="learning" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a></nav>
+      <div class="language-switcher" role="group" aria-label="Перемикач мови" data-uk-aria-label="Перемикач мови" data-en-aria-label="Language switcher" data-de-aria-label="Sprachumschalter">
+        <button type="button" data-lang="uk" lang="uk" aria-label="Українська" data-uk-title="Українська" data-en-title="Ukrainian" data-de-title="Ukrainisch" aria-pressed="false">UA</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" data-uk-title="Англійська" data-en-title="English" data-de-title="Englisch" aria-pressed="false">EN</button>
+        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" data-uk-title="Німецька" data-en-title="German" data-de-title="Deutsch" aria-pressed="false">DE</button>
+      </div>
+      <a href="https://github.com/vitalybrovdiy" class="login" target="_blank" rel="noopener noreferrer" aria-label="Профіль GitHub" data-uk-aria-label="Профіль GitHub" data-en-aria-label="GitHub profile" data-de-aria-label="GitHub-Profil" data-uk="GITHUB ↗" data-en="GITHUB ↗" data-de="GITHUB ↗">GITHUB ↗</a>
       <button class="nav-toggle" type="button" aria-label="Відкрити навігацію" data-uk-aria-label="Відкрити навігацію" data-en-aria-label="Open navigation" data-de-aria-label="Navigation öffnen" aria-expanded="false" data-uk="&#9776;" data-en="&#9776;" data-de="&#9776;">&#9776;</button>
     </div>
   </header>
 
-  <main class="container page">
-    <section class="page-hero reveal"><div class="eyebrow" data-uk="// ПРО НАС" data-en="// ABOUT" data-de="// ÜBER UNS">// ПРО НАС</div><h1 data-uk="Навчальний проєкт з кібербезпеки" data-en="Educational cybersecurity project" data-de="Lernprojekt über Cybersicherheit">Навчальний проєкт з кібербезпеки</h1><p class="lead" data-uk="CYBERSEC — це статичний навчальний портал з інструментами для практики, матеріалами для новачків, прикладами перевірок і довідковими гідами." data-en="CYBERSEC is a static learning portal with practice tools, beginner materials, check examples and reference guides." data-de="CYBERSEC ist ein statisches Lernportal mit Praxis-Tools, Einsteiger-Materialien, Beispielen und Guides.">CYBERSEC — це статичний навчальний портал з інструментами для практики, матеріалами для новачків, прикладами перевірок і довідковими гідами.</p><div class="buttons"><a class="btn btn-primary" href="tools.html" aria-label="Відкрити інструменти — практичні інструменти CYBERSEC" data-uk-aria-label="Відкрити інструменти — практичні інструменти CYBERSEC" data-en-aria-label="Open tools — CYBERSEC practice tools" data-de-aria-label="Tools öffnen — Praxis-Tools von CYBERSEC" data-uk="Відкрити інструменти" data-en="Open tools" data-de="Tools öffnen">Відкрити інструменти</a><a class="btn" href="resources.html" aria-label="Переглянути ресурси — практичні матеріали CYBERSEC" data-uk-aria-label="Переглянути ресурси — практичні матеріали CYBERSEC" data-en-aria-label="Browse resources — CYBERSEC practical resources" data-de-aria-label="Ressourcen ansehen — praktische Ressourcen von CYBERSEC" data-uk="Переглянути ресурси" data-en="Browse resources" data-de="Ressourcen ansehen">Переглянути ресурси</a></div></section>
-    <section class="split-section"><article class="panel reveal"><h2 class="panel-title" data-uk="// МЕТА" data-en="// GOAL" data-de="// ZIEL">// МЕТА</h2><p data-uk="Мета проєкту — пояснювати кібербезпеку простою мовою і давати безпечні браузерні інструменти для навчання без бекенду, баз даних і платних API." data-en="The goal is to explain cybersecurity clearly and provide safe browser tools for learning without backend, databases or paid APIs." data-de="Ziel ist es, Cybersicherheit verständlich zu erklären und sichere Browser-Tools ohne Backend, Datenbanken oder bezahlte APIs bereitzustellen.">Мета проєкту — пояснювати кібербезпеку простою мовою і давати безпечні браузерні інструменти для навчання без бекенду, баз даних і платних API.</p></article><article class="panel reveal"><h2 class="panel-title" data-uk="// ФОРМАТ" data-en="// FORMAT" data-de="// FORMAT">// ФОРМАТ</h2><p data-uk="На сайті є практичні інструменти, статті, приклади перевірок, довідкові гіди й демонстраційні сценарії. Це навчальний ресурс, а не заява про корпоративні SOC-послуги." data-en="The site includes practical tools, articles, check examples, guides and demo scenarios. It is a learning resource, not a claim of corporate SOC services." data-de="Die Seite enthält Tools, Artikel, Beispiele, Guides und Demo-Szenarien. Sie ist eine Lernressource, kein Angebot für SOC-Services.">На сайті є практичні інструменти, статті, приклади перевірок, довідкові гіди й демонстраційні сценарії. Це навчальний ресурс, а не заява про корпоративні SOC-послуги.</p></article></section>
-    <section class="metric-grid"><div class="stat reveal"><strong>100%</strong><span data-uk="локальні обчислення" data-en="local processing" data-de="lokale Verarbeitung">локальні обчислення</span></div><div class="stat reveal"><strong>0</strong><span data-uk="збору персональних даних" data-en="personal data collected" data-de="erhobene personenbezogene Daten">збору персональних даних</span></div><div class="stat reveal"><strong>3</strong><span data-uk="мови інтерфейсу" data-en="interface languages" data-de="Sprachen der Oberfläche">мови інтерфейсу</span></div><div class="stat reveal"><strong>6+</strong><span data-uk="практичних інструментів" data-en="practical tools" data-de="Praxistools">практичних інструментів</span></div></section>
-    <section class="about-content reveal" aria-labelledby="about-how">
-      <h2 id="about-how" data-uk="// Як працює портал" data-en="// How the portal works" data-de="// So funktioniert das Portal">// Як працює портал</h2>
-      <p data-uk="Портал створений для практики: інструменти обробляють введені дані локально у браузері, без бекенду, реєстрації та передавання на сервер. Матеріали допомагають зрозуміти базові поняття й перевірити власні налаштування." data-en="The portal is built for practice: tools process input locally in the browser, with no backend, sign-up or server transfer. The materials explain core concepts and help you review your own settings." data-de="Das Portal ist für die Praxis gedacht: Tools verarbeiten Eingaben lokal im Browser – ohne Backend, Registrierung oder Übertragung an einen Server. Die Materialien erklären Grundlagen und helfen, eigene Einstellungen zu prüfen.">Портал створений для практики: інструменти обробляють введені дані локально у браузері, без бекенду, реєстрації та передавання на сервер. Матеріали допомагають зрозуміти базові поняття й перевірити власні налаштування.</p>
-      <ul class="about-list">
-        <li data-uk="Інструменти для практики: хешування, декодування JWT, розрахунок CVSS, аналіз URL та HTTP-заголовків." data-en="Practice tools: hashing, JWT decoding, CVSS scoring, URL and HTTP header analysis." data-de="Praxis-Tools: Hashing, JWT-Decoding, CVSS-Berechnung, URL- und HTTP-Header-Analyse.">Інструменти для практики: хешування, декодування JWT, розрахунок CVSS, аналіз URL та HTTP-заголовків.</li>
-        <li data-uk="Статті та розбори: фішинг, паролі, CVE, OSINT, HTTP headers і базова кібергігієна." data-en="Articles and walkthroughs: phishing, passwords, CVE, OSINT, HTTP headers and basic cyber hygiene." data-de="Artikel und Walkthroughs: Phishing, Passwörter, CVE, OSINT, HTTP-Header und Basis-Hygiene.">Статті та розбори: фішинг, паролі, CVE, OSINT, HTTP headers і базова кібергігієна.</li>
-        <li data-uk="Чеклісти й шаблони: аудит безпеки, реагування на інциденти, хмарні сервіси та перевірка персоналу." data-en="Checklists and templates: security audit, incident response, cloud services and staff checks." data-de="Checklisten und Vorlagen: Sicherheitsaudit, Incident Response, Cloud-Dienste und Mitarbeiterprüfung.">Чеклісти й шаблони: аудит безпеки, реагування на інциденти, хмарні сервіси та перевірка персоналу.</li>
-        <li data-uk="Тримовний інтерфейс: українська, англійська та німецька без окремих версій сторінок." data-en="Trilingual interface: Ukrainian, English and German without separate page versions." data-de="Dreisprachige Oberfläche: Ukrainisch, Englisch und Deutsch ohne separate Seitenversionen.">Тримовний інтерфейс: українська, англійська та німецька без окремих версій сторінок.</li>
-        <li data-uk="Без реєстрації та збору даних: введені значення не залишають браузер." data-en="No sign-up or data collection: values you enter never leave the browser." data-de="Keine Registrierung, keine Datenerhebung: Eingaben verlassen den Browser nicht.">Без реєстрації та збору даних: введені значення не залишають браузер.</li>
-      </ul>
+  <main id="main-content" class="container page">
+    <section class="page-hero reveal">
+      <div class="eyebrow" data-uk="// ПРО МЕНЕ" data-en="// ABOUT ME" data-de="// ÜBER MICH">// ПРО МЕНЕ</div>
+      <h1 data-uk="Віталій Бровдій" data-en="Vitalii Brovdii" data-de="Vitalii Brovdii">Віталій Бровдій</h1>
+      <p class="lead" data-uk="Студент з кібербезпеки та захисту інформації. Цікавлюся SOC, мережевою безпекою, Wi-Fi, реагуванням на інциденти та threat intelligence. Будую портфоліо навколо практики, а не гучних заяв." data-en="A cybersecurity and information protection student interested in SOC, network security, Wi-Fi, incident response and threat intelligence. I build my portfolio around practice, not loud claims." data-de="Student für Cybersecurity und Informationsschutz mit Interesse an SOC, Netzwerksicherheit, Wi-Fi, Incident Response und Threat Intelligence. Mein Portfolio basiert auf Praxis, nicht auf großen Versprechen.">Студент з кібербезпеки та захисту інформації. Цікавлюся SOC, мережевою безпекою, Wi-Fi, реагуванням на інциденти та threat intelligence. Будую портфоліо навколо практики, а не гучних заяв.</p>
+      <div class="buttons">
+        <a href="projects.html" class="btn btn-primary" data-uk="Мої проєкти →" data-en="My projects →" data-de="Meine Projekte →">Мої проєкти →</a>
+        <a href="contacts.html" class="btn" data-uk="Зв'язатися →" data-en="Contact →" data-de="Kontakt →">Зв'язатися →</a>
+      </div>
     </section>
-    <section><div class="section-heading reveal"><div class="eyebrow" data-uk="// ЩО Є НА САЙТІ" data-en="// WHAT IS INSIDE" data-de="// INHALT">// ЩО Є НА САЙТІ</div><h2 data-uk="Практика без зайвих обіцянок" data-en="Practice without inflated claims" data-de="Praxis ohne übertriebene Versprechen">Практика без зайвих обіцянок</h2></div><div class="team-grid"><a class="card profile-card reveal" href="tools.html" aria-label="Відкрити розділ практичних інструментів CYBERSEC" data-uk-aria-label="Відкрити розділ практичних інструментів CYBERSEC" data-en-aria-label="Open the CYBERSEC practice tools section" data-de-aria-label="Praxis-Tools von CYBERSEC öffnen"><div class="avatar" data-uk="ІНСТР" data-en="TOOL" data-de="TOOL">ІНСТР</div><h3 data-uk="Інструменти" data-en="Tools" data-de="Tools">Інструменти</h3><p data-uk="Hash Generator, JWT Decoder, CVSS Calculator, URL Scanner та інші безпечні демо." data-en="Hash Generator, JWT Decoder, CVSS Calculator, URL Scanner and other safe demos." data-de="Hash Generator, JWT Decoder, CVSS Calculator, URL Scanner und weitere sichere Demos.">Hash Generator, JWT Decoder, CVSS Calculator, URL Scanner та інші безпечні демо.</p><span class="more" data-uk="Відкрити інструменти →" data-en="Open tools →" data-de="Tools öffnen →">Відкрити інструменти →</span></a><a class="card profile-card reveal" href="blog.html" aria-label="Перейти до статей і розборів CYBERSEC" data-uk-aria-label="Перейти до статей і розборів CYBERSEC" data-en-aria-label="Go to CYBERSEC articles and walkthroughs" data-de-aria-label="Zu Artikeln und Walkthroughs von CYBERSEC"><div class="avatar" data-uk="БЛОГ" data-en="BLOG" data-de="BLOG">БЛОГ</div><h3 data-uk="Статті" data-en="Articles" data-de="Artikel">Статті</h3><p data-uk="Короткі пояснення про фішинг, паролі, CVE, OSINT, HTTP headers, JWT і базову кібергігієну." data-en="Short explanations about phishing, passwords, CVE, OSINT, HTTP headers, JWT and basic cyber hygiene." data-de="Kurze Erklärungen zu Phishing, Passwörtern, CVE, OSINT, HTTP Headers, JWT und Cyber-Hygiene.">Короткі пояснення про фішинг, паролі, CVE, OSINT, HTTP headers, JWT і базову кібергігієну.</p><span class="more" data-uk="Читати статті →" data-en="Read articles →" data-de="Artikel lesen →">Читати статті →</span></a><a class="card profile-card reveal" href="resources.html" aria-label="Відкрити довідкові матеріали та ресурси CYBERSEC" data-uk-aria-label="Відкрити довідкові матеріали та ресурси CYBERSEC" data-en-aria-label="Open CYBERSEC reference materials and resources" data-de-aria-label="Referenzmaterialien und Ressourcen von CYBERSEC öffnen"><div class="avatar" data-uk="ДОВІД" data-en="REF" data-de="REF">ДОВІД</div><h3 data-uk="Довідка" data-en="Reference" data-de="Referenz">Довідка</h3><p data-uk="Матеріали можна використовувати як стартову точку для навчання і самоперевірки." data-en="Materials can be used as a starting point for learning and self-checks." data-de="Materialien können als Startpunkt für Lernen und Selbstchecks genutzt werden.">Матеріали можна використовувати як стартову точку для навчання і самоперевірки.</p><span class="more" data-uk="Переглянути довідку →" data-en="Browse reference →" data-de="Referenz ansehen →">Переглянути довідку →</span></a></div></section>
+
+    <section class="split-section">
+      <article class="panel reveal">
+        <div class="panel-title" data-uk="// КОРОТКО" data-en="// AT A GLANCE" data-de="// AUF EINEN BLICK">// КОРОТКО</div>
+        <ul class="hero-list">
+          <li><span data-uk="Ім'я" data-en="Name" data-de="Name">Ім'я</span><span data-uk="Віталій Бровдій" data-en="Vitalii Brovdii" data-de="Vitalii Brovdii">Віталій Бровдій</span></li>
+          <li><span data-uk="Університет" data-en="University" data-de="Universität">Університет</span><span data-uk="ЛДУ БЖД" data-en="LSULS" data-de="LSULS">ЛДУ БЖД</span></li>
+          <li><span data-uk="Спеціальність" data-en="Major" data-de="Studiengang">Спеціальність</span><span data-uk="КІБЕРБЕЗПЕКА" data-en="CYBERSECURITY" data-de="CYBERSECURITY">КІБЕРБЕЗПЕКА</span></li>
+          <li><span data-uk="Локація" data-en="Location" data-de="Standort">Локація</span><span data-uk="ЛЬВІВ, УКРАЇНА" data-en="LVIV, UKRAINE" data-de="LWIW, UKRAINE">ЛЬВІВ, УКРАЇНА</span></li>
+          <li><span data-uk="Статус" data-en="Status" data-de="Status">Статус</span><span data-uk="ВІДКРИТИЙ ДО СТАЖУВАННЯ" data-en="OPEN TO INTERNSHIPS" data-de="OFFEN FÜR PRAKTIKA">ВІДКРИТИЙ ДО СТАЖУВАННЯ</span></li>
+        </ul>
+      </article>
+      <article class="panel reveal">
+        <div class="panel-title" data-uk="// ПРИНЦИПИ" data-en="// PRINCIPLES" data-de="// PRINZIPIEN">// ПРИНЦИПИ</div>
+        <ul class="about-list">
+          <li data-uk="Спочатку зрозуміти систему, потім шукати слабкі місця." data-en="Understand the system first, then look for weaknesses." data-de="Erst das System verstehen, dann Schwachstellen suchen.">Спочатку зрозуміти систему, потім шукати слабкі місця.</li>
+          <li data-uk="Перевіряти гіпотези в контрольованій лабораторії." data-en="Test hypotheses in a controlled lab." data-de="Hypothesen in einem kontrollierten Labor testen.">Перевіряти гіпотези в контрольованій лабораторії.</li>
+          <li data-uk="Документувати кроки так, щоб їх могла повторити інша людина." data-en="Document steps so another person can repeat them." data-de="Schritte so dokumentieren, dass sie wiederholbar sind.">Документувати кроки так, щоб їх могла повторити інша людина.</li>
+          <li data-uk="Не вигадувати результати та не приписувати собі зайвих навичок." data-en="Never invent results or overstate skills." data-de="Ergebnisse nie erfinden oder Fähigkeiten übertreiben.">Не вигадувати результати та не приписувати собі зайвих навичок.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section-header reveal">
+      <div class="section-heading">
+        <div class="eyebrow" data-uk="// ОСВІТА" data-en="// EDUCATION" data-de="// AUSBILDUNG">// ОСВІТА</div>
+        <h2 data-uk="Академічна база" data-en="Academic background" data-de="Akademischer Hintergrund">Академічна база</h2>
+      </div>
+    </section>
+    <section class="timeline reveal">
+      <article class="timeline-item">
+        <span data-uk="ЗАРАЗ" data-en="CURRENT" data-de="AKTUELL">ЗАРАЗ</span>
+        <div>
+          <h3 data-uk="Львівський державний університет безпеки життєдіяльності" data-en="Lviv State University of Life Safety" data-de="Staatliche Universität für Lebenssicherheit in Lwiw">Львівський державний університет безпеки життєдіяльності</h3>
+          <p data-uk="Спеціальність «Кібербезпека та захист інформації». Освітня програма поєднує мережі, операційні системи, криптографію, безпеку вебзастосунків і реагування на інциденти." data-en="Major: Cybersecurity and Information Protection. The programme combines networking, operating systems, cryptography, web application security and incident response." data-de="Studiengang: Cybersecurity und Informationsschutz. Das Programm verbindet Netzwerke, Betriebssysteme, Kryptografie, Webanwendungssicherheit und Incident Response.">Спеціальність «Кібербезпека та захист інформації». Освітня програма поєднує мережі, операційні системи, криптографію, безпеку вебзастосунків і реагування на інциденти.</p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <span data-uk="САМОСТІЙНО" data-en="SELF-STUDY" data-de="SELBSTSTUDIUM">САМОСТІЙНО</span>
+        <div>
+          <h3 data-uk="Практичні курси та лабораторії" data-en="Practical courses and labs" data-de="Praxiskurse und Labore">Практичні курси та лабораторії</h3>
+          <p data-uk="Linux, TCP/IP, Wireshark, Nmap, Python і веббезпека. Сертифікати не додаю, доки не маю підтверджених документів." data-en="Linux, TCP/IP, Wireshark, Nmap, Python and web security. I do not list certificates until I have verifiable documents." data-de="Linux, TCP/IP, Wireshark, Nmap, Python und Websicherheit. Zertifikate liste ich erst, wenn überprüfbare Nachweise vorliegen.">Linux, TCP/IP, Wireshark, Nmap, Python і веббезпека. Сертифікати не додаю, доки не маю підтверджених документів.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-header reveal">
+      <div class="section-heading">
+        <div class="eyebrow" data-uk="// ТЕХНІЧНІ ІНТЕРЕСИ" data-en="// TECHNICAL INTERESTS" data-de="// TECHNISCHE INTERESSEN">// ТЕХНІЧНІ ІНТЕРЕСИ</div>
+        <h2 data-uk="Напрямки, які хочу поглиблювати" data-en="Areas I want to deepen" data-de="Bereiche, die ich vertiefen möchte">Напрямки, які хочу поглиблювати</h2>
+      </div>
+    </section>
+    <section class="skills-grid">
+      <article class="skill-card reveal"><span class="skill-tag">SOC</span><h3 data-uk="Моніторинг і тріаж" data-en="Monitoring and triage" data-de="Monitoring und Triage">Моніторинг і тріаж</h3><p data-uk="Розуміння алертів, пріоритезації та базових playbook-ів." data-en="Understanding alerts, prioritisation and basic playbooks." data-de="Alarme, Priorisierung und grundlegende Playbooks verstehen.">Розуміння алертів, пріоритезації та базових playbook-ів.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="МЕРЕЖІ" data-en="NETWORK" data-de="NETZWERK">МЕРЕЖІ</span><h3 data-uk="Мережева безпека" data-en="Network security" data-de="Netzwerksicherheit">Мережева безпека</h3><p data-uk="Сегментація, аналіз трафіку, ARP/DNS-аномалії та захист периметра." data-en="Segmentation, traffic analysis, ARP/DNS anomalies and perimeter defense." data-de="Segmentierung, Traffic-Analyse, ARP/DNS-Anomalien und Perimeter-Schutz.">Сегментація, аналіз трафіку, ARP/DNS-аномалії та захист периметра.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag">WI-FI</span><h3 data-uk="Безпека Wi-Fi" data-en="Wi-Fi security" data-de="Wi-Fi-Sicherheit">Безпека Wi-Fi</h3><p data-uk="WPA2/WPA3, rogue AP, політики доступу та безпечний аудит." data-en="WPA2/WPA3, rogue APs, access policy and safe auditing." data-de="WPA2/WPA3, Rogue APs, Zugriffsrichtlinien und sichere Audits.">WPA2/WPA3, rogue AP, політики доступу та безпечний аудит.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag">IR</span><h3 data-uk="Реагування на інциденти" data-en="Incident response" data-de="Incident Response">Реагування на інциденти</h3><p data-uk="Фази IR, збір доказів, комунікація та розбір після інциденту." data-en="IR phases, evidence collection, communication and post-incident review." data-de="IR-Phasen, Beweissicherung, Kommunikation und Post-Incident-Review.">Фази IR, збір доказів, комунікація та розбір після інциденту.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag">CTI</span><h3 data-uk="Threat intelligence" data-en="Threat intelligence" data-de="Threat Intelligence">Threat intelligence</h3><p data-uk="IOC, джерела даних, контекст загроз і практична пріоритезація." data-en="IOCs, data sources, threat context and practical prioritisation." data-de="IOCs, Datenquellen, Bedrohungskontext und praktische Priorisierung.">IOC, джерела даних, контекст загроз і практична пріоритезація.</p></article>
+    </section>
+
+    <section class="section-header reveal">
+      <div class="section-heading">
+        <div class="eyebrow" data-uk="// ЗАРАЗ НАВЧАЮСЬ" data-en="// CURRENT LEARNING" data-de="// AKTUELLES LERNEN">// ЗАРАЗ НАВЧАЮСЬ</div>
+        <h2 data-uk="Поточний фокус" data-en="Current focus" data-de="Aktueller Fokus">Поточний фокус</h2>
+      </div>
+      <a href="learning.html" data-uk="Навчальний план →" data-en="Learning path →" data-de="Lernpfad →">Навчальний план →</a>
+    </section>
+    <section class="split-section">
+      <article class="panel reveal">
+        <ul class="hero-list">
+          <li><span data-uk="Мережі та TCP/IP" data-en="Networking and TCP/IP" data-de="Netzwerke und TCP/IP">Мережі та TCP/IP</span><span data-uk="ПРАКТИКА" data-en="PRACTICE" data-de="PRAXIS">ПРАКТИКА</span></li>
+          <li><span data-uk="Linux-адміністрування" data-en="Linux administration" data-de="Linux-Administration">Linux-адміністрування</span><span data-uk="ЛАБИ" data-en="LABS" data-de="LABORE">ЛАБИ</span></li>
+          <li><span data-uk="Аналіз трафіку" data-en="Traffic analysis" data-de="Traffic-Analyse">Аналіз трафіку</span><span data-uk="WIRESHARK" data-en="WIRESHARK" data-de="WIRESHARK">WIRESHARK</span></li>
+          <li><span data-uk="Python-автоматизація" data-en="Python automation" data-de="Python-Automatisierung">Python-автоматизація</span><span data-uk="ПРАКТИКА" data-en="PRACTICE" data-de="PRAXIS">ПРАКТИКА</span></li>
+          <li><span data-uk="Веббезпека" data-en="Web security" data-de="Websicherheit">Веббезпека</span><span data-uk="КУРС" data-en="COURSE" data-de="KURS">КУРС</span></li>
+        </ul>
+      </article>
+      <article class="panel reveal">
+        <div class="panel-title" data-uk="// КАР'ЄРНІ ЦІЛІ" data-en="// CAREER GOALS" data-de="// KARRIEREZIELE">// КАР'ЄРНІ ЦІЛІ</div>
+        <p data-uk="Хочу почати з ролі Junior SOC Analyst, Junior Cybersecurity Specialist або IT Support Specialist, де можна поєднати підтримку користувачів, мережі та безпеку." data-en="I want to start as a Junior SOC Analyst, Junior Cybersecurity Specialist or IT Support Specialist, where user support, networking and security connect." data-de="Ich möchte als Junior SOC Analyst, Junior Cybersecurity Specialist oder IT Support Specialist starten, wo Anwendersupport, Netzwerke und Sicherheit zusammenkommen.">Хочу почати з ролі Junior SOC Analyst, Junior Cybersecurity Specialist або IT Support Specialist, де можна поєднати підтримку користувачів, мережі та безпеку.</p>
+        <p data-uk="Наступні кроки: глибше вивчити SIEM, побудувати домашню лабораторію для детекції та документувати кожен проєкт у публічному репозиторії." data-en="Next steps: go deeper into SIEM, build a home lab for detection and document every project in a public repository." data-de="Nächste Schritte: tiefer in SIEM einsteigen, ein Home-Lab für Detection aufbauen und jedes Projekt in einem öffentlichen Repository dokumentieren.">Наступні кроки: глибше вивчити SIEM, побудувати домашню лабораторію для детекції та документувати кожен проєкт у публічному репозиторії.</p>
+      </article>
+    </section>
   </main>
 
-  <footer><div class="container footer-inner"><div data-uk="© 2026 CYBERSEC. Навчальний проєкт про кібербезпеку." data-en="&copy; 2026 CYBERSEC. Educational cybersecurity project." data-de="&copy; 2026 CYBERSEC. Lernprojekt über Cybersicherheit.">© 2026 CYBERSEC. Навчальний проєкт про кібербезпеку.</div><div class="footer-links"><a href="resources.html#privacy" data-uk="Політика конфіденційності" data-en="Privacy Policy" data-de="Datenschutz" aria-label="Політика конфіденційності" data-uk-aria-label="Політика конфіденційності" data-en-aria-label="Privacy Policy" data-de-aria-label="Datenschutz" title="Політика конфіденційності" data-uk-title="Політика конфіденційності" data-en-title="Privacy Policy" data-de-title="Datenschutz">Політика конфіденційності</a><a href="resources.html#terms" data-uk="Умови використання" data-en="Terms of Use" data-de="Nutzungsbedingungen" aria-label="Умови використання" data-uk-aria-label="Умови використання" data-en-aria-label="Terms of Use" data-de-aria-label="Nutzungsbedingungen" title="Умови використання" data-uk-title="Умови використання" data-en-title="Terms of Use" data-de-title="Nutzungsbedingungen">Умови використання</a><a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a><a href="https://github.com/vitalybrovdiy/cybersec-website" target="_blank" rel="noopener noreferrer" data-uk="GitHub" data-en="GitHub" data-de="GitHub" aria-label="Репозиторій CYBERSEC на GitHub (нова вкладка)" data-uk-aria-label="Репозиторій CYBERSEC на GitHub (нова вкладка)" data-en-aria-label="CYBERSEC repository on GitHub (new tab)" data-de-aria-label="CYBERSEC-Repository auf GitHub (neuer Tab)" title="Репозиторій CYBERSEC на GitHub" data-uk-title="Репозиторій CYBERSEC на GitHub" data-en-title="CYBERSEC repository on GitHub" data-de-title="CYBERSEC-Repository auf GitHub">GitHub</a></div></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html">CYBERSEC</a>
+        <p data-uk="Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти." data-en="A cybersecurity portfolio and learning platform. Local tools, practical materials and open projects." data-de="Ein Cybersecurity-Portfolio und eine Lernplattform. Lokale Tools, praktische Materialien und offene Projekte.">Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти.</p>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Навігація" data-en="Navigate" data-de="Navigation">Навігація</h3>
+        <a href="about.html" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a>
+        <a href="skills.html" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a>
+        <a href="projects.html" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a>
+        <a href="learning.html" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Платформа" data-en="Platform" data-de="Plattform">Платформа</h3>
+        <a href="tools.html">Security Lab</a>
+        <a href="blog.html" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a>
+        <a href="resources.html" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a>
+        <a href="ctf-challenges.html" data-uk="CTF-завдання" data-en="CTF Challenges" data-de="CTF-Aufgaben">CTF-завдання</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://github.com/vitalybrovdiy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a>
+        <a href="resources.html#privacy" data-uk="Конфіденційність" data-en="Privacy" data-de="Datenschutz">Конфіденційність</a>
+        <a href="resources.html#terms" data-uk="Умови" data-en="Terms" data-de="Nutzungsbedingungen">Умови</a>
+        <p>© 2026 CYBERSEC</p>
+      </div>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

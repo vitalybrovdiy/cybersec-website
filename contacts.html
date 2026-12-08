@@ -3,97 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Зв'яжіться з CYBERSEC щодо аудитів кібербезпеки, консалтингу та SOC-моніторингу." data-uk-content="Зв'яжіться з CYBERSEC щодо аудитів кібербезпеки, консалтингу та SOC-моніторингу." data-en-content="Contact CYBERSEC for cybersecurity audits, consulting and SOC monitoring." data-de-content="Kontaktieren Sie CYBERSEC für Cybersecurity-Audits, Beratung und SOC-Monitoring.">
-  <title data-uk="CYBERSEC | Контакти" data-en="CYBERSEC | Contacts" data-de="CYBERSEC | Kontakt">CYBERSEC | Контакти</title>
+  <meta name="description" content="Контакт Віталія Бровдія: GitHub, контактна форма через публічний issue та інформація для стажування й навчальних колаборацій." data-uk-content="Контакт Віталія Бровдія: GitHub, контактна форма через публічний issue та інформація для стажування й навчальних колаборацій." data-en-content="Contact Vitalii Brovdii via GitHub, a public-issue contact form, and information for internships and learning collaborations." data-de-content="Kontakt zu Vitalii Brovdii über GitHub, ein Kontaktformular als öffentliches Issue und Informationen zu Praktika und Lernkooperationen.">
+  <title data-uk="CYBERSEC | Контакти" data-en="CYBERSEC | Contact" data-de="CYBERSEC | Kontakt">CYBERSEC | Контакти</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#070B09">
+  <link rel="canonical" href="https://vitalybrovdiy.github.io/cybersec-website/contacts.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CYBERSEC">
+  <meta property="og:title" content="CYBERSEC | Contact">
+  <meta property="og:description" content="Contact via GitHub or a public GitHub issue. No email, phone or address is published.">
+  <meta property="og:url" content="https://vitalybrovdiy.github.io/cybersec-website/contacts.html">
+  <meta property="og:image" content="https://vitalybrovdiy.github.io/cybersec-website/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CYBERSEC | Contact">
+  <meta name="twitter:description" content="Contact via GitHub. No email, phone or address is published.">
+  <meta name="twitter:image" content="https://vitalybrovdiy.github.io/cybersec-website/assets/og-cover.png">
 </head>
 <body data-page="contacts">
-  <canvas id="matrix"></canvas>
+  <a class="skip-link" href="#main-content" data-uk="Перейти до вмісту" data-en="Skip to content" data-de="Zum Inhalt springen">Перейти до вмісту</a>
+  <canvas id="matrix" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav">
-      <a href="index.html" class="logo" aria-label="CYBERSEC — головна" data-uk-aria-label="CYBERSEC — головна" data-en-aria-label="CYBERSEC home" data-de-aria-label="CYBERSEC — Startseite"><div class="logo-icon" data-uk="&#128274;" data-en="&#128274;" data-de="&#128274;">&#128274;</div><div><div class="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div><div class="logo-subtitle" data-uk="STAY SECURE" data-en="STAY SECURE" data-de="STAY SECURE">STAY SECURE</div></div></a>
-      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" data-uk="Про нас" data-en="About" data-de="Über uns">Про нас</a><a href="services.html" data-page-link="services" data-uk="Послуги" data-en="Services" data-de="Services">Послуги</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="tools.html" data-page-link="tools" data-uk="Інструменти" data-en="Tools" data-de="Tools">Інструменти</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contacts" data-de="Kontakt">Контакти</a></nav>
+      <a href="index.html" class="logo" aria-label="CYBERSEC — головна" data-uk-aria-label="CYBERSEC — головна" data-en-aria-label="CYBERSEC home" data-de-aria-label="CYBERSEC — Startseite">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <div>
+          <div class="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div>
+          <div class="logo-subtitle" data-uk="ПОРТФОЛІО ТА БЕЗПЕКА" data-en="PORTFOLIO &amp; SECURITY" data-de="PORTFOLIO &amp; SICHERHEIT">ПОРТФОЛІО ТА БЕЗПЕКА</div>
+        </div>
+      </a>
+      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a><a href="skills.html" data-page-link="skills" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a><a href="projects.html" data-page-link="projects" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a><a href="tools.html" data-page-link="tools" data-uk="Security Lab" data-en="Security Lab" data-de="Security Lab">Security Lab</a><a href="learning.html" data-page-link="learning" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a></nav>
       <div class="language-switcher" aria-label="Перемикач мови" data-uk-aria-label="Перемикач мови" data-en-aria-label="Language switcher" data-de-aria-label="Sprachumschalter"><button type="button" data-lang="uk" lang="uk" aria-label="Українська" data-uk-title="Українська" data-en-title="Ukrainian" data-de-title="Ukrainisch">UA</button><button type="button" data-lang="en" lang="en" aria-label="English" data-uk-title="Англійська" data-en-title="English" data-de-title="Englisch">EN</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch" data-uk-title="Німецька" data-en-title="German" data-de-title="Deutsch">DE</button></div>
-      <a href="contacts.html" class="login" data-uk="🔒 Зв&#x27;язатись" data-en="&#128274; Contact" data-de="&#128274; Kontakt">🔒 Зв&#x27;язатись</a>
+      <a href="https://github.com/vitalybrovdiy" class="login" target="_blank" rel="noopener noreferrer" aria-label="Профіль GitHub" data-uk-aria-label="Профіль GitHub" data-en-aria-label="GitHub profile" data-de-aria-label="GitHub-Profil" data-uk="GITHUB ↗" data-en="GITHUB ↗" data-de="GITHUB ↗">GITHUB ↗</a>
       <button class="nav-toggle" type="button" aria-label="Відкрити навігацію" data-uk-aria-label="Відкрити навігацію" data-en-aria-label="Open navigation" data-de-aria-label="Navigation öffnen" aria-expanded="false" data-uk="&#9776;" data-en="&#9776;" data-de="&#9776;">&#9776;</button>
     </div>
   </header>
 
-  <main class="container page">
+  <main id="main-content" class="container page">
     <section class="page-hero reveal">
-      <div class="eyebrow" data-uk="// КОНТАКТИ" data-en="// CONTACTS" data-de="// KONTAKT">// КОНТАКТИ</div>
-      <h1 data-uk="Розкажи, що потрібно захистити" data-en="Tell us what needs protection" data-de="Sagen Sie uns, was geschützt werden muss">Розкажи, що потрібно захистити</h1>
-      <p class="lead" data-uk="Опиши задачу, а ми повернемось з коротким планом assessment, ризиками й наступними кроками." data-en="Describe the task and we will return with an assessment plan, risks and next steps." data-de="Beschreiben Sie die Aufgabe und wir melden uns mit Assessment-Plan, Risiken und nächsten Schritten.">Опиши задачу, а ми повернемось з коротким планом assessment, ризиками й наступними кроками.</p>
+      <div class="eyebrow" data-uk="// КОНТАКТ" data-en="// CONTACT" data-de="// KONTAKT">// КОНТАКТ</div>
+      <h1 data-uk="Зв'язатися зі мною" data-en="Get in touch" data-de="Kontakt aufnehmen">Зв'язатися зі мною</h1>
+      <p class="lead" data-uk="Відкритий до стажування, навчальних колаборацій і запитань щодо проєктів. Єдиний підтверджений публічний канал — GitHub. Email, телефон і адресу я не публікую." data-en="Open to internships, learning collaborations and questions about projects. The only confirmed public channel is GitHub. I do not publish an email, phone number or address." data-de="Offen für Praktika, Lernkooperationen und Fragen zu Projekten. Der einzige bestätigte öffentliche Kanal ist GitHub. E-Mail, Telefon und Adresse veröffentliche ich nicht.">Відкритий до стажування, навчальних колаборацій і запитань щодо проєктів. Єдиний підтверджений публічний канал — GitHub. Email, телефон і адресу я не публікую.</p>
     </section>
 
     <section class="contact-layout">
-      <form class="panel contact-form reveal">
-        <div class="panel-title" data-uk="// Захищена контактна форма" data-en="// Secure Contact Form" data-de="// Sicheres Kontaktformular">// Захищена контактна форма</div>
+      <form class="panel contact-form reveal" id="contactForm" novalidate>
+        <div class="panel-title" data-uk="// ФОРМА ЗВЕРНЕННЯ" data-en="// CONTACT FORM" data-de="// KONTAKTFORMULAR">// ФОРМА ЗВЕРНЕННЯ</div>
+        <p class="form-note" data-uk="Форма не має бекенду. Вона відкриває GitHub із підготовленим публічним issue — ти переглядаєш текст і надсилаєш його самостійно. Не додавай приватні дані, паролі чи дані інших людей." data-en="This form has no backend. It opens GitHub with a prepared public issue — you review the text and submit it yourself. Do not include private data, passwords or other people's data." data-de="Dieses Formular hat kein Backend. Es öffnet GitHub mit einem vorbereiteten öffentlichen Issue – du prüfst den Text und sendest ihn selbst. Keine privaten Daten, Passwörter oder Daten anderer Personen angeben.">Форма не має бекенду. Вона відкриває GitHub із підготовленим публічним issue — ти переглядаєш текст і надсилаєш його самостійно. Не додавай приватні дані, паролі чи дані інших людей.</p>
         <label>
           <span data-uk="Ім'я" data-en="Name" data-de="Name">Ім'я</span>
-          <input type="text" name="name" placeholder="Ваше ім'я" data-uk-placeholder="Ваше ім'я" data-en-placeholder="Your name" data-de-placeholder="Ihr Name" required>
+          <input type="text" name="name" autocomplete="name" placeholder="Ваше ім'я" data-uk-placeholder="Ваше ім'я" data-en-placeholder="Your name" data-de-placeholder="Dein Name" required>
         </label>
         <label>
-          <span data-uk="Email" data-en="Email" data-de="E-Mail">Email</span>
-          <input type="email" name="email" placeholder="security@company.com" data-uk-placeholder="security@company.com" data-en-placeholder="security@company.com" data-de-placeholder="security@company.com" required>
-        </label>
-        <label>
-          <span data-uk="Запит" data-en="Request" data-de="Anfrage">Запит</span>
-          <select name="service" required>
-            <option value="" data-uk="Оберіть напрям" data-en="Choose service" data-de="Service auswählen">Оберіть напрям</option>
-            <option data-uk="Тестування на проникнення" data-en="Penetration Testing" data-de="Penetration Testing">Тестування на проникнення</option>
-            <option data-uk="Захист мережі" data-en="Network Protection" data-de="Netzwerkschutz">Захист мережі</option>
-            <option data-uk="Хмарна безпека" data-en="Cloud Security" data-de="Cloud Security">Хмарна безпека</option>
-            <option data-uk="SOC-моніторинг" data-en="SOC Monitoring" data-de="SOC-Monitoring">SOC-моніторинг</option>
-            <option data-uk="Консалтинг з безпеки" data-en="Security Consulting" data-de="Sicherheitsberatung">Консалтинг з безпеки</option>
+          <span data-uk="Тема" data-en="Topic" data-de="Thema">Тема</span>
+          <select name="topic">
+            <option value="" data-uk="Оберіть тему" data-en="Choose a topic" data-de="Thema wählen">Оберіть тему</option>
+            <option value="Internship" data-uk="Стажування" data-en="Internship" data-de="Praktikum">Стажування</option>
+            <option value="Learning collaboration" data-uk="Навчальна колаборація" data-en="Learning collaboration" data-de="Lernkooperation">Навчальна колаборація</option>
+            <option value="Project question" data-uk="Питання щодо проєкту" data-en="Project question" data-de="Projektfrage">Питання щодо проєкту</option>
+            <option value="Site issue" data-uk="Помилка на сайті" data-en="Site issue" data-de="Website-Problem">Помилка на сайті</option>
+            <option value="Other" data-uk="Інше" data-en="Other" data-de="Sonstiges">Інше</option>
           </select>
         </label>
         <label>
           <span data-uk="Повідомлення" data-en="Message" data-de="Nachricht">Повідомлення</span>
-          <textarea name="message" rows="6" placeholder="Коротко опишіть інфраструктуру, дедлайн і очікування" data-uk-placeholder="Коротко опишіть інфраструктуру, дедлайн і очікування" data-en-placeholder="Briefly describe infrastructure, deadline and expectations" data-de-placeholder="Beschreiben Sie kurz Infrastruktur, Frist und Erwartungen"></textarea>
+          <textarea name="message" rows="7" placeholder="Коротко опиши суть звернення" data-uk-placeholder="Коротко опиши суть звернення" data-en-placeholder="Briefly describe your message" data-de-placeholder="Beschreibe kurz dein Anliegen" required></textarea>
         </label>
-        <button type="submit" class="btn btn-primary" data-uk="Надіслати" data-en="Send" data-de="Senden">Надіслати</button>
-        <p class="form-status" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary" data-uk="Відкрити GitHub Issue →" data-en="Open GitHub Issue →" data-de="GitHub-Issue öffnen →">Відкрити GitHub Issue →</button>
+        <p class="form-status" id="contactStatus" aria-live="polite" aria-atomic="true"></p>
       </form>
 
       <aside class="contact-stack">
         <div class="panel reveal">
-          <div class="panel-title" data-uk="// Прямі канали" data-en="// Direct Channels" data-de="// Direkte Kanäle">// Прямі канали</div>
-          <div class="contact-line"><span data-uk="Email" data-en="Email" data-de="E-Mail">Email</span><a href="mailto:security@cybersec.example">security@cybersec.example</a></div>
-          <div class="contact-line"><span data-uk="Телефон" data-en="Phone" data-de="Telefon">Телефон</span><a href="tel:+380441234567">+380 44 123 45 67</a></div>
-          <div class="contact-line"><span data-uk="Адреса" data-en="Address" data-de="Adresse">Адреса</span><p data-uk="Київ, Україна · команда безпеки з remote-first підходом" data-en="Kyiv, Ukraine · Remote-first security team" data-de="Kyjiw, Ukraine · Remote-first-Sicherheitsteam">Київ, Україна · команда безпеки з remote-first підходом</p></div>
+          <div class="panel-title" data-uk="// ПУБЛІЧНІ КАНАЛИ" data-en="// PUBLIC CHANNELS" data-de="// ÖFFENTLICHE KANÄLE">// ПУБЛІЧНІ КАНАЛИ</div>
+          <div class="contact-channel">
+            <span>GitHub</span>
+            <a href="https://github.com/vitalybrovdiy" target="_blank" rel="noopener noreferrer">github.com/vitalybrovdiy ↗</a>
+          </div>
+          <div class="contact-channel">
+            <span data-uk="Репозиторій сайту" data-en="Site repository" data-de="Website-Repository">Репозиторій сайту</span>
+            <a href="https://github.com/vitalybrovdiy/cybersec-website" target="_blank" rel="noopener noreferrer">vitalybrovdiy/cybersec-website ↗</a>
+          </div>
+          <div class="contact-channel">
+            <span data-uk="Локація" data-en="Location" data-de="Standort">Локація</span>
+            <p data-uk="Львів, Україна" data-en="Lviv, Ukraine" data-de="Lwiw, Ukraine">Львів, Україна</p>
+          </div>
+          <div class="contact-channel">
+            <span data-uk="Email / телефон" data-en="Email / phone" data-de="E-Mail / Telefon">Email / телефон</span>
+            <p data-uk="Не публікую. Використовуй GitHub." data-en="Not published. Use GitHub." data-de="Nicht veröffentlicht. Nutze GitHub.">Не публікую. Використовуй GitHub.</p>
+          </div>
         </div>
 
         <div class="panel reveal">
-          <div class="panel-title" data-uk="// Соціальні мережі" data-en="// Social Links" data-de="// Social Links">// Соціальні мережі</div>
-          <div class="resource-links">
-            <a href="#">GitHub</a>
-            <a href="#">LinkedIn</a>
-            <a href="#">X / Twitter</a>
-          </div>
+          <div class="panel-title" data-uk="// ПЕРЕД НАДСИЛАННЯМ" data-en="// BEFORE YOU SEND" data-de="// VOR DEM SENDEN">// ПЕРЕД НАДСИЛАННЯМ</div>
+          <ul class="about-list">
+            <li data-uk="Пиши конкретно: мета, контекст, очікуваний результат." data-en="Be specific: goal, context and expected outcome." data-de="Sei konkret: Ziel, Kontext und erwartetes Ergebnis.">Пиши конкретно: мета, контекст, очікуваний результат.</li>
+            <li data-uk="Не додавай паролі, токени, персональні дані або внутрішні адреси." data-en="Do not include passwords, tokens, personal data or internal addresses." data-de="Keine Passwörter, Tokens, personenbezogenen Daten oder internen Adressen angeben.">Не додавай паролі, токени, персональні дані або внутрішні адреси.</li>
+            <li data-uk="Пам'ятай, що GitHub issue є публічним." data-en="Remember that a GitHub issue is public." data-de="Denke daran, dass ein GitHub-Issue öffentlich ist.">Пам'ятай, що GitHub issue є публічним.</li>
+            <li data-uk="Для питань щодо коду використовуй Issues у відповідному репозиторії." data-en="For code questions, use Issues in the relevant repository." data-de="Für Code-Fragen nutze Issues im jeweiligen Repository.">Для питань щодо коду використовуй Issues у відповідному репозиторії.</li>
+          </ul>
         </div>
       </aside>
     </section>
-
-    <section class="map-section reveal">
-      <div class="panel-title" data-uk="// Google Карта" data-en="// Google Map" data-de="// Google Karte">// Google Карта</div>
-      <iframe
-        title="CYBERSEC Kyiv map"
-        data-uk-title="Мапа CYBERSEC у Києві"
-        data-en-title="CYBERSEC Kyiv map"
-        data-de-title="CYBERSEC-Karte Kyjiw"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Kyiv%2C%20Ukraine&output=embed"></iframe>
-    </section>
   </main>
 
-  <footer><div class="container footer-inner"><div data-uk="© 2026 CYBERSEC. Навчальний проєкт про кібербезпеку." data-en="&copy; 2026 CYBERSEC. Educational cybersecurity project." data-de="&copy; 2026 CYBERSEC. Lernprojekt über Cybersicherheit.">© 2026 CYBERSEC. Навчальний проєкт про кібербезпеку.</div><div class="footer-links"><a href="resources.html" data-uk="Політика конфіденційності" data-en="Privacy Policy" data-de="Privacy Policy">Privacy Policy</a><a href="resources.html" data-uk="Умови використання" data-en="Terms of Use" data-de="Terms of Use">Terms of Use</a><a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Contact</a><a href="contacts.html">GitHub</a></div></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html">CYBERSEC</a>
+        <p data-uk="Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти." data-en="A cybersecurity portfolio and learning platform. Local tools, practical materials and open projects." data-de="Ein Cybersecurity-Portfolio und eine Lernplattform. Lokale Tools, praktische Materialien und offene Projekte.">Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти.</p>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Навігація" data-en="Navigate" data-de="Navigation">Навігація</h3>
+        <a href="about.html" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a>
+        <a href="skills.html" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a>
+        <a href="projects.html" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a>
+        <a href="learning.html" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Платформа" data-en="Platform" data-de="Plattform">Платформа</h3>
+        <a href="tools.html">Security Lab</a>
+        <a href="blog.html" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a>
+        <a href="resources.html" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a>
+        <a href="ctf-challenges.html" data-uk="CTF-завдання" data-en="CTF Challenges" data-de="CTF-Aufgaben">CTF-завдання</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://github.com/vitalybrovdiy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a>
+        <a href="resources.html#privacy" data-uk="Конфіденційність" data-en="Privacy" data-de="Datenschutz">Конфіденційність</a>
+        <a href="resources.html#terms" data-uk="Умови" data-en="Terms" data-de="Nutzungsbedingungen">Умови</a>
+        <p>© 2026 CYBERSEC</p>
+      </div>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

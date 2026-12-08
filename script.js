@@ -1,6 +1,11 @@
 const matrix = document.getElementById("matrix");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (matrix) {
+if (matrix && prefersReducedMotion) {
+  matrix.remove();
+}
+
+if (matrix && !prefersReducedMotion) {
   const ctx = matrix.getContext("2d");
   const alphabet = "0101011010010110CYBERSECURITY";
   const fontSize = 16;
@@ -15,10 +20,14 @@ if (matrix) {
   }
 
   function drawMatrix() {
-    ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+    if (document.hidden) {
+      return;
+    }
+
+    ctx.fillStyle = "rgba(7, 11, 9, 0.12)";
     ctx.fillRect(0, 0, matrix.width, matrix.height);
 
-    ctx.fillStyle = "#19ff35";
+    ctx.fillStyle = "#78F0A0";
     ctx.font = `${fontSize}px JetBrains Mono`;
 
     for (let i = 0; i < drops.length; i++) {
@@ -39,7 +48,7 @@ if (matrix) {
 }
 
 function createParticles() {
-  if (document.querySelector(".particle-field")) {
+  if (prefersReducedMotion || document.querySelector(".particle-field")) {
     return;
   }
 
@@ -47,7 +56,7 @@ function createParticles() {
   field.className = "particle-field";
   document.body.appendChild(field);
 
-  for (let i = 0; i < 38; i++) {
+  for (let i = 0; i < 14; i++) {
     const particle = document.createElement("span");
     particle.className = "particle";
     particle.style.left = `${Math.random() * 100}%`;
@@ -66,6 +75,7 @@ const navLinks = document.querySelectorAll("[data-page-link]");
 navLinks.forEach(link => {
   if (link.dataset.pageLink === currentPage) {
     link.classList.add("active");
+    link.setAttribute("aria-current", "page");
   }
 });
 
@@ -73,15 +83,44 @@ const navToggle = document.querySelector(".nav-toggle");
 const menu = document.querySelector(".menu");
 
 if (navToggle && menu) {
+  const closeMenu = () => {
+    menu.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-open");
+  };
+
   navToggle.addEventListener("click", () => {
     const isOpen = menu.classList.toggle("is-open");
     navToggle.setAttribute("aria-expanded", String(isOpen));
+    document.body.classList.toggle("nav-open", isOpen);
   });
 
   menu.addEventListener("click", event => {
     if (event.target.closest("a")) {
-      menu.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.classList.contains("is-open")) {
+      closeMenu();
+      navToggle.focus();
+    }
+  });
+
+  document.addEventListener("click", event => {
+    if (!menu.classList.contains("is-open")) {
+      return;
+    }
+
+    if (!menu.contains(event.target) && !navToggle.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1320) {
+      closeMenu();
     }
   });
 }
@@ -278,20 +317,6 @@ if (chartCanvas && window.Chart) {
 
 const terminal = document.getElementById("terminalLines");
 let terminalTimer;
-
-document.querySelectorAll(".contact-form").forEach(form => {
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const status = form.querySelector(".form-status");
-
-    if (status) {
-      status.textContent = (runtimeText[activeLanguage] || runtimeText.uk).formSent;
-    }
-
-    form.reset();
-  });
-});
 
 const scanTargets = [
   { url: "secure-client.app", status: "safe", level: "low", tone: "safe" },
@@ -616,16 +641,15 @@ const runtimeText = {
 
 const staticTranslations = [
   ["[data-page-link='home']", "ГОЛОВНА", "HOME", "START"],
-  ["[data-page-link='about']", "ПРО НАС", "ABOUT", "ÜBER UNS"],
-  ["[data-page-link='services']", "ПОСЛУГИ", "SERVICES", "SERVICES"],
+  ["[data-page-link='about']", "ПРО МЕНЕ", "ABOUT ME", "ÜBER MICH"],
+  ["[data-page-link='skills']", "НАВИЧКИ", "SKILLS", "KENNTNISSE"],
+  ["[data-page-link='projects']", "ПРОЄКТИ", "PROJECTS", "PROJEKTE"],
+  ["[data-page-link='tools']", "SECURITY LAB", "SECURITY LAB", "SECURITY LAB"],
+  ["[data-page-link='learning']", "НАВЧАННЯ", "LEARNING", "LERNEN"],
   ["[data-page-link='blog']", "БЛОГ", "BLOG", "BLOG"],
   ["[data-page-link='resources']", "РЕСУРСИ", "RESOURCES", "RESSOURCEN"],
-  ["[data-page-link='tools']", "ІНСТРУМЕНТИ", "TOOLS", "TOOLS"],
-  ["[data-page-link='contacts']", "КОНТАКТИ", "CONTACTS", "KONTAKT"],
-  [".login", "🔒 ЗВ'ЯЗАТИСЬ", "🔒 CONTACT", "🔒 KONTAKT"],
-  [".footer-inner > div:first-child", "© 2026 CYBERSEC. Усі права захищені.", "© 2026 CYBERSEC. All rights reserved.", "© 2026 CYBERSEC. Alle Rechte vorbehalten."],
-  [".footer-links a:nth-child(1)", "Політика конфіденційності", "Privacy Policy", "Datenschutz"],
-  [".footer-links a:nth-child(2)", "Умови використання", "Terms of Use", "Nutzungsbedingungen"],
+  ["[data-page-link='contacts']", "КОНТАКТИ", "CONTACT", "KONTAKT"],
+  [".login", "GITHUB ↗", "GITHUB ↗", "GITHUB ↗"],
   // Shared fallbacks for scanner.html. On index.html these elements carry inline
   // data-uk/data-en/data-de, so the fill-missing logic keeps the inline text.
   [".scanner-main .panel-title", "// AI сканер загроз", "// AI Threat Scanner", "// KI-Bedrohungsscanner"],
@@ -843,6 +867,7 @@ function applyLanguage(lang) {
     const isActive = button.dataset.lang === activeLanguage;
     button.classList.toggle("active", isActive);
     button.classList.toggle("active-lang", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
   });
 
   if (togglePassword && passwordInput) {
@@ -858,6 +883,7 @@ function applyLanguage(lang) {
   }
 
   setTimeout(() => document.body.classList.remove("language-changing"), 220);
+  document.dispatchEvent(new CustomEvent("cybersec:language", { detail: activeLanguage }));
 }
 
 function setLanguage(lang) {
@@ -1092,6 +1118,7 @@ const toolCopy = {
     issuedAt: "Issued at",
     expires: "Expiration",
     loading: "Завантаження CVE з NVD...",
+    live: "Дані отримано з NVD API (live).",
     fallback: "NVD API недоступний. Показано демодані, щоб інтерфейс працював.",
     openNvd: "Відкрити в NVD",
     score: "Рахунок",
@@ -1189,6 +1216,7 @@ const toolCopy = {
     issuedAt: "Issued at",
     expires: "Expiration",
     loading: "Loading CVEs from NVD...",
+    live: "Data loaded from the NVD API (live).",
     fallback: "NVD API is unavailable. Showing mock data so the page still works.",
     openNvd: "Open on NVD",
     score: "Score",
@@ -1286,6 +1314,7 @@ const toolCopy = {
     issuedAt: "Ausgestellt",
     expires: "Ablauf",
     loading: "CVEs werden aus NVD geladen...",
+    live: "Daten von der NVD-API geladen (live).",
     fallback: "NVD API ist nicht erreichbar. Es werden Demodaten angezeigt.",
     openNvd: "In NVD öffnen",
     score: "Punktzahl",
@@ -1595,10 +1624,29 @@ function initJwtDecoder() {
 
   if (!input || !result || !decode) return;
 
-  modeButtons.forEach(button => button.addEventListener("click", () => {
-    mode = button.dataset.decodeMode;
-    modeButtons.forEach(item => item.classList.toggle("active", item === button));
-  }));
+  function setMode(next) {
+    mode = next;
+    modeButtons.forEach(item => {
+      const active = item.dataset.decodeMode === next;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function looksLikeJwt(value) {
+    const parts = value.split(".");
+    if (parts.length !== 3) return false;
+    try {
+      const header = JSON.parse(decodeBase64Url(parts[0]));
+      const payload = JSON.parse(decodeBase64Url(parts[1]));
+      return header && typeof header === "object" && payload && typeof payload === "object";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  modeButtons.forEach(button => button.addEventListener("click", () => setMode(button.dataset.decodeMode)));
+  setMode("base64");
 
   decode.addEventListener("click", () => {
     error.textContent = "";
@@ -1607,6 +1655,10 @@ function initJwtDecoder() {
     if (!value) {
       error.textContent = tTool("decodeEmpty");
       return;
+    }
+
+    if (mode === "base64" && looksLikeJwt(value)) {
+      setMode("jwt");
     }
 
     try {
@@ -2072,7 +2124,7 @@ async function loadCves() {
         link: `https://nvd.nist.gov/vuln/detail/${cve.id}`
       };
     });
-    setCveStatus(null);
+    setCveStatus("live");
   } catch (error) {
     cveItems = mockCves.map(item => ({ ...item, link: `https://nvd.nist.gov/vuln/detail/${item.id}` }));
     setCveStatus("fallback");
@@ -3077,6 +3129,8 @@ function initBlogSearch() {
   const cards = [...document.querySelectorAll(".blog-card")];
   const buttons = [...document.querySelectorAll("[data-blog-category]")];
   const status = document.getElementById("blogSearchStatus");
+  const clear = document.getElementById("blogSearchClear");
+  const noResults = document.getElementById("blogNoResults");
 
   if (!search || !cards.length) {
     return;
@@ -3089,12 +3143,20 @@ function initBlogSearch() {
     de: count => `Angezeigte Artikel: ${count}`
   };
 
+  function syncButtons() {
+    buttons.forEach(item => {
+      const isActive = item.dataset.blogCategory === category;
+      item.classList.toggle("active", isActive);
+      item.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
   function filterBlog() {
     const query = search.value.trim().toLowerCase();
     let visible = 0;
 
     cards.forEach(card => {
-      const text = `${card.dataset.title || ""} ${card.dataset.category || ""} ${card.dataset.keywords || ""}`.toLowerCase();
+      const text = `${card.textContent || ""} ${card.dataset.title || ""} ${card.dataset.category || ""} ${card.dataset.keywords || ""}`.toLowerCase();
       const matchesQuery = !query || text.includes(query);
       const matchesCategory = category === "All" || card.dataset.category === category;
       const show = matchesQuery && matchesCategory;
@@ -3105,21 +3167,38 @@ function initBlogSearch() {
     if (status) {
       status.textContent = (statusCopy[activeLanguage] || statusCopy.uk)(visible);
     }
+
+    if (noResults) {
+      noResults.hidden = visible !== 0;
+    }
+
+    if (clear) {
+      clear.hidden = !query && category === "All";
+    }
+
+    syncButtons();
   }
 
   buttons.forEach(button => {
+    button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", () => {
-      category = button.dataset.blogCategory;
-      buttons.forEach(item => item.classList.toggle("active", item === button));
+      const next = button.dataset.blogCategory;
+      category = category === next && next !== "All" ? "All" : next;
       filterBlog();
     });
   });
 
-  if (buttons[0]) {
-    buttons[0].classList.add("active");
+  if (clear) {
+    clear.addEventListener("click", () => {
+      search.value = "";
+      category = "All";
+      filterBlog();
+      search.focus();
+    });
   }
 
   search.addEventListener("input", filterBlog);
+  document.addEventListener("cybersec:language", filterBlog);
   filterBlog();
 }
 
@@ -3246,8 +3325,76 @@ function initBlogImages() {
   updateImageAltText();
 }
 
+function initContactForm() {
+  const form = document.getElementById("contactForm");
+
+  if (!form) {
+    return;
+  }
+
+  const status = document.getElementById("contactStatus");
+  const messages = {
+    required: {
+      uk: "Додай ім'я та коротке повідомлення, перш ніж продовжити.",
+      en: "Add your name and a short message before continuing.",
+      de: "Bitte Namen und eine kurze Nachricht eingeben."
+    },
+    opened: {
+      uk: "GitHub відкрито в новій вкладці. Переглянь issue і натисни Submit там — автоматично нічого не надсилається.",
+      en: "GitHub opened in a new tab. Review the issue and press Submit there — nothing is sent automatically.",
+      de: "GitHub wurde in einem neuen Tab geöffnet. Prüfe das Issue und klicke dort auf Submit — es wird nichts automatisch gesendet."
+    },
+    blocked: {
+      uk: "Браузер заблокував нову вкладку. Дозволь pop-up для цього сайту і спробуй ще раз.",
+      en: "The browser blocked the new tab. Allow pop-ups for this site and try again.",
+      de: "Der Browser hat den neuen Tab blockiert. Erlaube Pop-ups für diese Seite und versuche es erneut."
+    }
+  };
+
+  function setStatus(key) {
+    if (!status) {
+      return;
+    }
+
+    const text = messages[key];
+    status.dataset.uk = text.uk;
+    status.dataset.en = text.en;
+    status.dataset.de = text.de;
+    status.textContent = text[activeLanguage] || text.uk;
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = form.elements.name ? form.elements.name.value.trim() : "";
+    const topic = form.elements.topic ? form.elements.topic.value.trim() : "";
+    const message = form.elements.message ? form.elements.message.value.trim() : "";
+
+    if (!name || !message) {
+      setStatus("required");
+      return;
+    }
+
+    const title = `[Portfolio contact] ${topic || "General question"}`;
+    const body = [
+      `Name: ${name}`,
+      topic ? `Topic: ${topic}` : "",
+      "",
+      message,
+      "",
+      "---",
+      "Sent from the CYBERSEC portfolio contact form."
+    ].filter(Boolean).join("\n");
+
+    const issueUrl = `https://github.com/vitalybrovdiy/cybersec-website/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+    const opened = window.open(issueUrl, "_blank", "noopener,noreferrer");
+    setStatus(opened ? "opened" : "blocked");
+  });
+}
+
 window.__cybersecToolsReady = true;
 initPasswordChecker();
+initContactForm();
 document.addEventListener("DOMContentLoaded", () => {
   initHashGenerator();
 });

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Технічні навички Віталія Бровдія: Linux, Windows, мережі, Python, Wireshark, Nmap, Cisco Packet Tracer, SQL, Wi-Fi Security та основи інформаційної безпеки." data-uk-content="Технічні навички Віталія Бровдія: Linux, Windows, мережі, Python, Wireshark, Nmap, Cisco Packet Tracer, SQL, Wi-Fi Security та основи інформаційної безпеки." data-en-content="Technical skills of Vitalii Brovdii: Linux, Windows, networking, Python, Wireshark, Nmap, Cisco Packet Tracer, SQL, Wi-Fi security and information security fundamentals." data-de-content="Technische Kenntnisse von Vitalii Brovdii: Linux, Windows, Netzwerke, Python, Wireshark, Nmap, Cisco Packet Tracer, SQL, Wi-Fi-Sicherheit und Grundlagen der Informationssicherheit.">
+  <title data-uk="CYBERSEC | Навички" data-en="CYBERSEC | Skills" data-de="CYBERSEC | Kenntnisse">CYBERSEC | Навички</title>
+  <link rel="canonical" href="https://vitalybrovdiy.github.io/cybersec-website/skills.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CYBERSEC">
+  <meta property="og:title" content="CYBERSEC | Technical Skills">
+  <meta property="og:description" content="Learning and practical skills across Linux, networking, Python, Wireshark, Nmap, SQL and security fundamentals.">
+  <meta property="og:url" content="https://vitalybrovdiy.github.io/cybersec-website/skills.html">
+  <meta property="og:image" content="https://vitalybrovdiy.github.io/cybersec-website/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070B09">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="skills">
+  <a class="skip-link" href="#main-content" data-uk="Перейти до вмісту" data-en="Skip to content" data-de="Zum Inhalt springen">Перейти до вмісту</a>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="CYBERSEC — головна" data-uk-aria-label="CYBERSEC — головна" data-en-aria-label="CYBERSEC home" data-de-aria-label="CYBERSEC — Startseite">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <div>
+          <div class="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div>
+          <div class="logo-subtitle" data-uk="ПОРТФОЛІО ТА БЕЗПЕКА" data-en="PORTFOLIO &amp; SECURITY" data-de="PORTFOLIO &amp; SICHERHEIT">ПОРТФОЛІО ТА БЕЗПЕКА</div>
+        </div>
+      </a>
+      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a><a href="skills.html" data-page-link="skills" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a><a href="projects.html" data-page-link="projects" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a><a href="tools.html" data-page-link="tools" data-uk="Security Lab" data-en="Security Lab" data-de="Security Lab">Security Lab</a><a href="learning.html" data-page-link="learning" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a></nav>
+      <div class="language-switcher" role="group" aria-label="Перемикач мови" data-uk-aria-label="Перемикач мови" data-en-aria-label="Language switcher" data-de-aria-label="Sprachumschalter">
+        <button type="button" data-lang="uk" lang="uk" aria-label="Українська" data-uk-title="Українська" data-en-title="Ukrainian" data-de-title="Ukrainisch" aria-pressed="false">UA</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" data-uk-title="Англійська" data-en-title="English" data-de-title="Englisch" aria-pressed="false">EN</button>
+        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" data-uk-title="Німецька" data-en-title="German" data-de-title="Deutsch" aria-pressed="false">DE</button>
+      </div>
+      <a href="https://github.com/vitalybrovdiy" class="login" target="_blank" rel="noopener noreferrer" aria-label="Профіль GitHub" data-uk-aria-label="Профіль GitHub" data-en-aria-label="GitHub profile" data-de-aria-label="GitHub-Profil" data-uk="GITHUB ↗" data-en="GITHUB ↗" data-de="GITHUB ↗">GITHUB ↗</a>
+      <button class="nav-toggle" type="button" aria-label="Відкрити навігацію" data-uk-aria-label="Відкрити навігацію" data-en-aria-label="Open navigation" data-de-aria-label="Navigation öffnen" aria-expanded="false" data-uk="&#9776;" data-en="&#9776;" data-de="&#9776;">&#9776;</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page">
+    <section class="page-hero reveal">
+      <div class="eyebrow" data-uk="// НАВИЧКИ" data-en="// SKILLS" data-de="// KENNTNISSE">// НАВИЧКИ</div>
+      <h1 data-uk="Технічні навички" data-en="Technical skills" data-de="Technische Kenntnisse">Технічні навички</h1>
+      <p class="lead" data-uk="Це не рейтинг володіння, а карта технологій, з якими я працюю в університеті, лабораторіях і проєктах. Кожен блок має приклад застосування." data-en="This is not a proficiency rating. It is a map of the technologies I work with at university, in labs and in projects. Every block has a practical example." data-de="Das ist keine Kompetenzbewertung, sondern eine Karte der Technologien, mit denen ich an der Universität, in Laboren und Projekten arbeite. Jeder Block enthält ein Praxisbeispiel.">Це не рейтинг володіння, а карта технологій, з якими я працюю в університеті, лабораторіях і проєктах. Кожен блок має приклад застосування.</p>
+    </section>
+
+    <section class="metric-grid reveal" aria-label="Skill profile facts" data-uk-aria-label="Факти про навички" data-en-aria-label="Skill profile facts" data-de-aria-label="Fakten zum Kompetenzprofil">
+      <div class="stat"><strong>10</strong><span data-uk="Технологій у фокусі" data-en="Focus technologies" data-de="Fokus-Technologien">Технологій у фокусі</span></div>
+      <div class="stat"><strong>4</strong><span data-uk="Напрямки практики" data-en="Practice areas" data-de="Praxisbereiche">Напрямки практики</span></div>
+      <div class="stat"><strong>3</strong><span data-uk="Мови інтерфейсу" data-en="Interface languages" data-de="Oberflächensprachen">Мови інтерфейсу</span></div>
+      <div class="stat"><strong>0</strong><span data-uk="Вигаданих сертифікатів" data-en="Invented certificates" data-de="Erfundene Zertifikate">Вигаданих сертифікатів</span></div>
+    </section>
+
+    <section class="section-header reveal">
+      <div class="section-heading">
+        <div class="eyebrow" data-uk="// ОСНОВНИЙ СТЕК" data-en="// CORE STACK" data-de="// CORE-STACK">// ОСНОВНИЙ СТЕК</div>
+        <h2 data-uk="Інструменти та технології" data-en="Tools and technologies" data-de="Tools und Technologien">Інструменти та технології</h2>
+      </div>
+    </section>
+    <section class="skills-grid">
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="СИСТЕМИ" data-en="SYSTEMS" data-de="SYSTEME">СИСТЕМИ</span><h3>Linux</h3><p data-uk="CLI, права доступу, процеси, сервіси, логи та базове посилення." data-en="CLI, permissions, processes, services, logs and baseline hardening." data-de="CLI, Berechtigungen, Prozesse, Dienste, Logs und Basis-Härtung.">CLI, права доступу, процеси, сервіси, логи та базове посилення.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="СИСТЕМИ" data-en="SYSTEMS" data-de="SYSTEME">СИСТЕМИ</span><h3>Windows</h3><p data-uk="Базове адміністрування, Event Viewer, локальні політики та облікові записи." data-en="Basic administration, Event Viewer, local policy and user accounts." data-de="Grundlegende Administration, Ereignisanzeige, lokale Richtlinien und Benutzerkonten.">Базове адміністрування, Event Viewer, локальні політики та облікові записи.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="МЕРЕЖІ" data-en="NETWORK" data-de="NETZWERK">МЕРЕЖІ</span><h3>TCP/IP</h3><p data-uk="Модель OSI/TCP-IP, адресація, підмережі, DNS, DHCP і маршрутизація." data-en="OSI/TCP-IP model, addressing, subnets, DNS, DHCP and routing." data-de="OSI/TCP-IP-Modell, Adressierung, Subnetze, DNS, DHCP und Routing.">Модель OSI/TCP-IP, адресація, підмережі, DNS, DHCP і маршрутизація.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="МЕРЕЖІ" data-en="NETWORK" data-de="NETZWERK">МЕРЕЖІ</span><h3>Wireshark</h3><p data-uk="Захоплення й фільтрація пакетів, розбір DNS/HTTP/TLS та пошук аномалій." data-en="Packet capture and filtering, DNS/HTTP/TLS inspection and anomaly hunting." data-de="Paketaufzeichnung und -filterung, DNS/HTTP/TLS-Analyse und Anomalie-Suche.">Захоплення й фільтрація пакетів, розбір DNS/HTTP/TLS та пошук аномалій.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="МЕРЕЖІ" data-en="NETWORK" data-de="NETZWERK">МЕРЕЖІ</span><h3>Nmap</h3><p data-uk="Host discovery, service detection і читання результатів у навчальних лабах." data-en="Host discovery, service detection and reading results in training labs." data-de="Host Discovery, Service Detection und Ergebnisanalyse in Lernlaboren.">Host discovery, service detection і читання результатів у навчальних лабах.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="МЕРЕЖІ" data-en="NETWORK" data-de="NETZWERK">МЕРЕЖІ</span><h3>Cisco Packet Tracer</h3><p data-uk="Побудова топологій, VLAN, статична маршрутизація та перевірка зв'язності." data-en="Topology building, VLANs, static routing and connectivity checks." data-de="Topologieaufbau, VLANs, statisches Routing und Konnektivitätsprüfungen.">Побудова топологій, VLAN, статична маршрутизація та перевірка зв'язності.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="КОД" data-en="CODE" data-de="CODE">КОД</span><h3>Python</h3><p data-uk="Скрипти, робота з файлами, HTTP-запити та невеликі мережеві утиліти." data-en="Scripts, file handling, HTTP requests and small network utilities." data-de="Skripte, Dateiverarbeitung, HTTP-Anfragen und kleine Netzwerk-Tools.">Скрипти, робота з файлами, HTTP-запити та невеликі мережеві утиліти.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="ДАНІ" data-en="DATA" data-de="DATEN">ДАНІ</span><h3>SQL</h3><p data-uk="SELECT, JOIN, фільтрація та базовий аналіз таблиць." data-en="SELECT, JOIN, filtering and basic table analysis." data-de="SELECT, JOIN, Filtern und grundlegende Tabellenanalyse.">SELECT, JOIN, фільтрація та базовий аналіз таблиць.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="БЕЗПЕКА" data-en="SECURITY" data-de="SICHERHEIT">БЕЗПЕКА</span><h3>Wi-Fi Security</h3><p data-uk="WPA2/WPA3, rogue AP, політики доступу та безпечний аудит." data-en="WPA2/WPA3, rogue APs, access policy and safe auditing." data-de="WPA2/WPA3, Rogue APs, Zugriffsrichtlinien und sichere Audits.">WPA2/WPA3, rogue AP, політики доступу та безпечний аудит.</p></article>
+      <article class="skill-card reveal"><span class="skill-tag" data-uk="БЕЗПЕКА" data-en="SECURITY" data-de="SICHERHEIT">БЕЗПЕКА</span><h3>Information Security</h3><p data-uk="CIA-тріада, ризики, політики, кібергігієна та основи IR." data-en="CIA triad, risk, policy, cyber hygiene and IR basics." data-de="CIA-Triade, Risiko, Richtlinien, Cyber-Hygiene und IR-Grundlagen.">CIA-тріада, ризики, політики, кібергігієна та основи IR.</p></article>
+    </section>
+
+    <section class="section-header reveal">
+      <div class="section-heading">
+        <div class="eyebrow" data-uk="// ЯК Я ПРАКТИКУЮ" data-en="// HOW I PRACTICE" data-de="// WIE ICH ÜBE">// ЯК Я ПРАКТИКУЮ</div>
+        <h2 data-uk="Навчання через лабораторії" data-en="Learning through labs" data-de="Lernen durch Labore">Навчання через лабораторії</h2>
+      </div>
+    </section>
+    <section class="lab-grid">
+      <article class="lab-card reveal"><span class="tool-badge ready" data-uk="ПРАКТИКА" data-en="PRACTICE" data-de="PRAXIS">ПРАКТИКА</span><h3 data-uk="Ізольована лабораторія" data-en="Isolated lab" data-de="Isoliertes Labor">Ізольована лабораторія</h3><p data-uk="Віртуальні машини та власні пристрої для експериментів без впливу на чужі системи." data-en="Virtual machines and my own devices for experiments without affecting other systems." data-de="Virtuelle Maschinen und eigene Geräte für Experimente ohne Auswirkungen auf fremde Systeme.">Віртуальні машини та власні пристрої для експериментів без впливу на чужі системи.</p></article>
+      <article class="lab-card reveal"><span class="tool-badge ready" data-uk="ДОКУМЕНТАЦІЯ" data-en="DOCUMENTATION" data-de="DOKUMENTATION">ДОКУМЕНТАЦІЯ</span><h3 data-uk="Repeatable notes" data-en="Repeatable notes" data-de="Wiederholbare Notizen">Repeatable notes</h3><p data-uk="Кожен крок фіксую так, щоб його можна було повторити й перевірити." data-en="I record every step so it can be repeated and verified." data-de="Ich dokumentiere jeden Schritt, damit er wiederholbar und prüfbar ist.">Кожен крок фіксую так, щоб його можна було повторити й перевірити.</p></article>
+      <article class="lab-card reveal"><span class="tool-badge ready" data-uk="ЕТИКА" data-en="ETHICS" data-de="ETHIK">ЕТИКА</span><h3 data-uk="Дозвіл і межі" data-en="Consent and scope" data-de="Zustimmung und Umfang">Дозвіл і межі</h3><p data-uk="Тестую лише власні системи або середовища з явним дозволом. Жодних сканувань чужих мереж." data-en="I test only my own systems or environments with explicit permission. No scanning of third-party networks." data-de="Ich teste nur eigene Systeme oder Umgebungen mit ausdrücklicher Genehmigung. Keine Scans fremder Netzwerke.">Тестую лише власні системи або середовища з явним дозволом. Жодних сканувань чужих мереж.</p></article>
+    </section>
+
+    <section class="section-header reveal">
+      <div class="section-heading">
+        <div class="eyebrow" data-uk="// ДОКАЗИ" data-en="// EVIDENCE" data-de="// NACHWEISE">// ДОКАЗИ</div>
+        <h2 data-uk="Де подивитися застосування" data-en="Where to see the practice" data-de="Wo die Praxis sichtbar ist">Де подивитися застосування</h2>
+      </div>
+    </section>
+    <section class="panel reveal">
+      <ul class="hero-list">
+        <li><span data-uk="Мережі та підмережі" data-en="Networking and subnets" data-de="Netzwerke und Subnetze">Мережі та підмережі</span><a href="subnet-port-calculator.html" data-uk="Subnet Calculator →" data-en="Subnet Calculator →" data-de="Subnet-Rechner →">Subnet Calculator →</a></li>
+        <li><span data-uk="HTTP-заголовки" data-en="HTTP headers" data-de="HTTP-Header">HTTP-заголовки</span><a href="header-analyzer.html" data-uk="Header Analyzer →" data-en="Header Analyzer →" data-de="Header Analyzer →">Header Analyzer →</a></li>
+        <li><span data-uk="Хешування та цілісність" data-en="Hashing and integrity" data-de="Hashing und Integrität">Хешування та цілісність</span><a href="hash-generator.html" data-uk="Hash Generator →" data-en="Hash Generator →" data-de="Hash Generator →">Hash Generator →</a></li>
+        <li><span data-uk="Linux-практика" data-en="Linux practice" data-de="Linux-Praxis">Linux-практика</span><a href="blog-linux-users-sudo-services-logs.html" data-uk="Linux guide →" data-en="Linux guide →" data-de="Linux-Guide →">Linux guide →</a></li>
+        <li><span data-uk="Аналіз трафіку" data-en="Traffic analysis" data-de="Traffic-Analyse">Аналіз трафіку</span><a href="projects.html#traffic-analysis" data-uk="Project details →" data-en="Project details →" data-de="Projektdetails →">Project details →</a></li>
+        <li><span data-uk="Перевірка знань" data-en="Knowledge check" data-de="Wissenscheck">Перевірка знань</span><a href="security-quiz.html" data-uk="Security quiz →" data-en="Security quiz →" data-de="Security-Quiz →">Security quiz →</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html">CYBERSEC</a>
+        <p data-uk="Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти." data-en="A cybersecurity portfolio and learning platform. Local tools, practical materials and open projects." data-de="Ein Cybersecurity-Portfolio und eine Lernplattform. Lokale Tools, praktische Materialien und offene Projekte.">Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти.</p>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Навігація" data-en="Navigate" data-de="Navigation">Навігація</h3>
+        <a href="about.html" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a>
+        <a href="skills.html" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a>
+        <a href="projects.html" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a>
+        <a href="learning.html" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Платформа" data-en="Platform" data-de="Plattform">Платформа</h3>
+        <a href="tools.html">Security Lab</a>
+        <a href="blog.html" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a>
+        <a href="resources.html" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a>
+        <a href="ctf-challenges.html" data-uk="CTF-завдання" data-en="CTF Challenges" data-de="CTF-Aufgaben">CTF-завдання</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://github.com/vitalybrovdiy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a>
+        <a href="resources.html#privacy" data-uk="Конфіденційність" data-en="Privacy" data-de="Datenschutz">Конфіденційність</a>
+        <a href="resources.html#terms" data-uk="Умови" data-en="Terms" data-de="Nutzungsbedingungen">Умови</a>
+        <p>© 2026 CYBERSEC</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Проєкти Віталія Бровдія: ARP Sentinel, дослідження Wi-Fi-безпеки, аналіз мережевого трафіку, AWS Cloud Security Labs, Telegram Survey Bot і це портфоліо." data-uk-content="Проєкти Віталія Бровдія: ARP Sentinel, дослідження Wi-Fi-безпеки, аналіз мережевого трафіку, AWS Cloud Security Labs, Telegram Survey Bot і це портфоліо." data-en-content="Projects by Vitalii Brovdii: ARP Sentinel, Wi-Fi security research, network traffic analysis, AWS Cloud Security Labs, a Telegram survey bot and this portfolio." data-de-content="Projekte von Vitalii Brovdii: ARP Sentinel, Wi-Fi-Sicherheitsforschung, Netzwerk-Traffic-Analyse, AWS Cloud Security Labs, ein Telegram-Umfrage-Bot und dieses Portfolio.">
+  <title data-uk="CYBERSEC | Проєкти" data-en="CYBERSEC | Projects" data-de="CYBERSEC | Projekte">CYBERSEC | Проєкти</title>
+  <link rel="canonical" href="https://vitalybrovdiy.github.io/cybersec-website/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CYBERSEC">
+  <meta property="og:title" content="CYBERSEC | Projects">
+  <meta property="og:description" content="Network security, Wi-Fi research, traffic analysis, cloud security labs and a Telegram survey bot.">
+  <meta property="og:url" content="https://vitalybrovdiy.github.io/cybersec-website/projects.html">
+  <meta property="og:image" content="https://vitalybrovdiy.github.io/cybersec-website/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070B09">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="projects">
+  <a class="skip-link" href="#main-content" data-uk="Перейти до вмісту" data-en="Skip to content" data-de="Zum Inhalt springen">Перейти до вмісту</a>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="CYBERSEC — головна" data-uk-aria-label="CYBERSEC — головна" data-en-aria-label="CYBERSEC home" data-de-aria-label="CYBERSEC — Startseite">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <div>
+          <div class="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div>
+          <div class="logo-subtitle" data-uk="ПОРТФОЛІО ТА БЕЗПЕКА" data-en="PORTFOLIO &amp; SECURITY" data-de="PORTFOLIO &amp; SICHERHEIT">ПОРТФОЛІО ТА БЕЗПЕКА</div>
+        </div>
+      </a>
+      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a><a href="skills.html" data-page-link="skills" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a><a href="projects.html" data-page-link="projects" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a><a href="tools.html" data-page-link="tools" data-uk="Security Lab" data-en="Security Lab" data-de="Security Lab">Security Lab</a><a href="learning.html" data-page-link="learning" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a></nav>
+      <div class="language-switcher" role="group" aria-label="Перемикач мови" data-uk-aria-label="Перемикач мови" data-en-aria-label="Language switcher" data-de-aria-label="Sprachumschalter">
+        <button type="button" data-lang="uk" lang="uk" aria-label="Українська" data-uk-title="Українська" data-en-title="Ukrainian" data-de-title="Ukrainisch" aria-pressed="false">UA</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" data-uk-title="Англійська" data-en-title="English" data-de-title="Englisch" aria-pressed="false">EN</button>
+        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" data-uk-title="Німецька" data-en-title="German" data-de-title="Deutsch" aria-pressed="false">DE</button>
+      </div>
+      <a href="https://github.com/vitalybrovdiy" class="login" target="_blank" rel="noopener noreferrer" aria-label="Профіль GitHub" data-uk-aria-label="Профіль GitHub" data-en-aria-label="GitHub profile" data-de-aria-label="GitHub-Profil" data-uk="GITHUB ↗" data-en="GITHUB ↗" data-de="GITHUB ↗">GITHUB ↗</a>
+      <button class="nav-toggle" type="button" aria-label="Відкрити навігацію" data-uk-aria-label="Відкрити навігацію" data-en-aria-label="Open navigation" data-de-aria-label="Navigation öffnen" aria-expanded="false" data-uk="&#9776;" data-en="&#9776;" data-de="&#9776;">&#9776;</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page">
+    <section class="page-hero reveal">
+      <div class="eyebrow" data-uk="// ПРОЄКТИ" data-en="// PROJECTS" data-de="// PROJEKTE">// ПРОЄКТИ</div>
+      <h1 data-uk="Практичні проєкти та лабораторії" data-en="Practical projects and labs" data-de="Praktische Projekte und Labore">Практичні проєкти та лабораторії</h1>
+      <p class="lead" data-uk="Кожен проєкт описаний за однаковою структурою. Поля, які ще не підтверджені, позначені TODO — я не вигадую результати, статистику чи посилання." data-en="Every project follows the same structure. Fields that are not confirmed yet are marked TODO — I do not invent results, statistics or links." data-de="Jedes Projekt folgt derselben Struktur. Noch nicht bestätigte Felder sind mit TODO markiert — ich erfinde keine Ergebnisse, Statistiken oder Links.">Кожен проєкт описаний за однаковою структурою. Поля, які ще не підтверджені, позначені TODO — я не вигадую результати, статистику чи посилання.</p>
+      <div class="buttons">
+        <a href="https://github.com/vitalybrovdiy" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-uk="GitHub профіль ↗" data-en="GitHub profile ↗" data-de="GitHub-Profil ↗">GitHub профіль ↗</a>
+        <a href="contacts.html" class="btn" data-uk="Обговорити проєкт →" data-en="Discuss a project →" data-de="Projekt besprechen →">Обговорити проєкт →</a>
+      </div>
+    </section>
+
+    <section class="panel reveal" aria-labelledby="status-legend-title">
+      <div class="panel-title" id="status-legend-title" data-uk="// ПОЗНАЧЕННЯ СТАТУСІВ" data-en="// STATUS LEGEND" data-de="// STATUSLEGENDE">// ПОЗНАЧЕННЯ СТАТУСІВ</div>
+      <ul class="hero-list">
+        <li><span data-uk="Онлайн / Live" data-en="Live" data-de="Live">Онлайн / Live</span><span data-uk="ПРОЄКТ ДОСТУПНИЙ" data-en="PROJECT IS AVAILABLE" data-de="PROJEKT VERFÜGBAR">ПРОЄКТ ДОСТУПНИЙ</span></li>
+        <li><span data-uk="Навчальні лаби" data-en="Learning labs" data-de="Lernlabore">Навчальні лаби</span><span data-uk="ПРАКТИКА В ПРОЦЕСІ" data-en="PRACTICE IN PROGRESS" data-de="PRAXIS LÄUFT">ПРАКТИКА В ПРОЦЕСІ</span></li>
+        <li><span data-uk="Дослідження" data-en="Research" data-de="Forschung">Дослідження</span><span data-uk="НОТАТКИ ТА ЕКСПЕРИМЕНТИ" data-en="NOTES AND EXPERIMENTS" data-de="NOTIZEN UND EXPERIMENTE">НОТАТКИ ТА ЕКСПЕРИМЕНТИ</span></li>
+        <li><span data-uk="TODO" data-en="TODO" data-de="TODO">TODO</span><span data-uk="ПОТРЕБУЄ ПІДТВЕРДЖЕННЯ" data-en="NEEDS CONFIRMATION" data-de="BESTÄTIGUNG NÖTIG">ПОТРЕБУЄ ПІДТВЕРДЖЕННЯ</span></li>
+      </ul>
+    </section>
+
+    <section class="projects-grid" aria-label="Project list" data-uk-aria-label="Список проєктів" data-en-aria-label="Project list" data-de-aria-label="Projektliste">
+      <article class="panel project-card reveal" id="arp-sentinel">
+        <div class="project-head"><h2>ARP Sentinel</h2><span class="project-status" data-uk="TODO: СТАТУС" data-en="TODO: STATUS" data-de="TODO: STATUS">TODO: СТАТУС</span></div>
+        <dl>
+          <div class="project-field"><dt data-uk="Огляд" data-en="Overview" data-de="Überblick">Огляд</dt><dd data-uk="Навчальний проєкт з мережевої безпеки: інструмент для виявлення ARP-спуфінгу в локальній лабораторії та пояснення захисної реакції." data-en="An educational network-security project: a tool for detecting ARP spoofing in a local lab and explaining the defensive response." data-de="Ein Lernprojekt zur Netzwerksicherheit: ein Tool zur Erkennung von ARP-Spoofing im lokalen Labor und zur Erklärung der Abwehrmaßnahmen.">Навчальний проєкт з мережевої безпеки: інструмент для виявлення ARP-спуфінгу в локальній лабораторії та пояснення захисної реакції.</dd></div>
+          <div class="project-field"><dt data-uk="Проблема" data-en="Problem" data-de="Problem">Проблема</dt><dd data-uk="ARP не має вбудованої автентифікації, тому підміна MAC-адрес може призвести до MITM. Ручне виявлення таких аномалій повільне." data-en="ARP has no built-in authentication, so MAC spoofing can enable man-in-the-middle attacks. Manual detection of these anomalies is slow." data-de="ARP hat keine integrierte Authentifizierung, daher kann MAC-Spoofing Man-in-the-Middle-Angriffe ermöglichen. Die manuelle Erkennung ist langsam.">ARP не має вбудованої автентифікації, тому підміна MAC-адрес може призвести до MITM. Ручне виявлення таких аномалій повільне.</dd></div>
+          <div class="project-field"><dt data-uk="Технології" data-en="Technologies" data-de="Technologien">Технології</dt><dd><div class="project-tech"><span>Python</span><span>Scapy</span><span>Wireshark</span></div></dd></div>
+          <div class="project-field"><dt data-uk="Реалізація" data-en="Implementation" data-de="Umsetzung">Реалізація</dt><dd data-uk="TODO: додати посилання на репозиторій, описати логіку захоплення пакетів, правила детекції та формат алертів." data-en="TODO: add the repository link and describe packet capture, detection rules and alert format." data-de="TODO: Repository-Link ergänzen und Paketaufzeichnung, Erkennungsregeln und Alarmformat beschreiben.">TODO: додати посилання на репозиторій, описати логіку захоплення пакетів, правила детекції та формат алертів.</dd></div>
+          <div class="project-field"><dt data-uk="Результати" data-en="Results" data-de="Ergebnisse">Результати</dt><dd data-uk="TODO: опублікованих вимірювань немає. Не додаю вигадану статистику виявлення." data-en="TODO: no measured results are published. I do not add invented detection statistics." data-de="TODO: Es sind keine Messergebnisse veröffentlicht. Ich füge keine erfundenen Erkennungsstatistiken hinzu.">TODO: опублікованих вимірювань немає. Не додаю вигадану статистику виявлення.</dd></div>
+          <div class="project-field"><dt data-uk="GitHub" data-en="GitHub repository" data-de="GitHub-Repository">GitHub</dt><dd><span class="todo-tag" data-uk="TODO: репозиторій не опубліковано" data-en="TODO: repository not published" data-de="TODO: Repository nicht veröffentlicht">TODO: репозиторій не опубліковано</span></dd></div>
+        </dl>
+      </article>
+
+      <article class="panel project-card reveal" id="wifi-research">
+        <div class="project-head"><h2>Wi-Fi Security Research</h2><span class="project-status" data-uk="ДОСЛІДЖЕННЯ" data-en="RESEARCH" data-de="FORSCHUNG">ДОСЛІДЖЕННЯ</span></div>
+        <dl>
+          <div class="project-field"><dt data-uk="Огляд" data-en="Overview" data-de="Überblick">Огляд</dt><dd data-uk="Лабораторні нотатки про WPA2/WPA3, rogue access points, політики доступу та безпечний аудит без втручання в чужі мережі." data-en="Lab notes on WPA2/WPA3, rogue access points, access policy and safe auditing without interfering with other networks." data-de="Labornotizen zu WPA2/WPA3, Rogue Access Points, Zugriffsrichtlinien und sicheren Audits ohne Eingriffe in fremde Netze.">Лабораторні нотатки про WPA2/WPA3, rogue access points, політики доступу та безпечний аудит без втручання в чужі мережі.</dd></div>
+          <div class="project-field"><dt data-uk="Проблема" data-en="Problem" data-de="Problem">Проблема</dt><dd data-uk="Слабкі паролі, застарілі протоколи та rogue AP створюють ризик перехоплення або підміни точки доступу." data-en="Weak passwords, legacy protocols and rogue APs create a risk of interception or access-point impersonation." data-de="Schwache Passwörter, veraltete Protokolle und Rogue APs bergen das Risiko der Abhörung oder Nachahmung eines Access Points.">Слабкі паролі, застарілі протоколи та rogue AP створюють ризик перехоплення або підміни точки доступу.</dd></div>
+          <div class="project-field"><dt data-uk="Технології" data-en="Technologies" data-de="Technologien">Технології</dt><dd><div class="project-tech"><span>Wi-Fi</span><span>WPA2/WPA3</span><span>802.11</span><span>Wireshark</span></div></dd></div>
+          <div class="project-field"><dt data-uk="Реалізація" data-en="Implementation" data-de="Umsetzung">Реалізація</dt><dd data-uk="TODO: описати сценарії лабораторії, обладнання та правила безпечного тестування лише власних точок доступу." data-en="TODO: describe lab scenarios, hardware and the rules for safely testing only my own access points." data-de="TODO: Laborszenarien, Hardware und Regeln für das sichere Testen ausschließlich eigener Access Points beschreiben.">TODO: описати сценарії лабораторії, обладнання та правила безпечного тестування лише власних точок доступу.</dd></div>
+          <div class="project-field"><dt data-uk="Результати" data-en="Results" data-de="Ergebnisse">Результати</dt><dd data-uk="TODO: нотатки ще не опубліковані. Не додаю вигадані висновки." data-en="TODO: the notes are not published yet. I do not add invented conclusions." data-de="TODO: Die Notizen sind noch nicht veröffentlicht. Ich füge keine erfundenen Schlussfolgerungen hinzu.">TODO: нотатки ще не опубліковані. Не додаю вигадані висновки.</dd></div>
+          <div class="project-field"><dt data-uk="GitHub" data-en="GitHub repository" data-de="GitHub-Repository">GitHub</dt><dd><span class="todo-tag" data-uk="TODO: репозиторій не опубліковано" data-en="TODO: repository not published" data-de="TODO: Repository nicht veröffentlicht">TODO: репозиторій не опубліковано</span></dd></div>
+        </dl>
+      </article>
+
+      <article class="panel project-card reveal" id="traffic-analysis">
+        <div class="project-head"><h2>Network Traffic Analysis</h2><span class="project-status" data-uk="НАВЧАЛЬНІ ЛАБИ" data-en="LEARNING LABS" data-de="LERNLABORE">НАВЧАЛЬНІ ЛАБИ</span></div>
+        <dl>
+          <div class="project-field"><dt data-uk="Огляд" data-en="Overview" data-de="Überblick">Огляд</dt><dd data-uk="Практика з Wireshark: захоплення трафіку у власній лабораторії, читання DNS, HTTP і TLS та пошук підозрілих патернів." data-en="Wireshark practice: capturing traffic in my own lab, reading DNS, HTTP and TLS, and looking for suspicious patterns." data-de="Wireshark-Praxis: Traffic im eigenen Labor aufzeichnen, DNS, HTTP und TLS lesen und verdächtige Muster erkennen.">Практика з Wireshark: захоплення трафіку у власній лабораторії, читання DNS, HTTP і TLS та пошук підозрілих патернів.</dd></div>
+          <div class="project-field"><dt data-uk="Проблема" data-en="Problem" data-de="Problem">Проблема</dt><dd data-uk="Без розуміння нормального трафіку складно відрізнити шум від реальної аномалії." data-en="Without understanding normal traffic, it is hard to distinguish noise from a real anomaly." data-de="Ohne Verständnis des normalen Traffics ist es schwer, Rauschen von einer echten Anomalie zu unterscheiden.">Без розуміння нормального трафіку складно відрізнити шум від реальної аномалії.</dd></div>
+          <div class="project-field"><dt data-uk="Технології" data-en="Technologies" data-de="Technologien">Технології</dt><dd><div class="project-tech"><span>Wireshark</span><span>DNS</span><span>HTTP</span><span>TLS</span></div></dd></div>
+          <div class="project-field"><dt data-uk="Реалізація" data-en="Implementation" data-de="Umsetzung">Реалізація</dt><dd data-uk="Фільтри захоплення, аналіз DNS-запитів, HTTP-заголовків і TLS handshake, документування кожного спостереження." data-en="Capture filters, analysis of DNS queries, HTTP headers and TLS handshakes, and documentation of each observation." data-de="Capture-Filter, Analyse von DNS-Abfragen, HTTP-Headern und TLS-Handshakes sowie Dokumentation jeder Beobachtung.">Фільтри захоплення, аналіз DNS-запитів, HTTP-заголовків і TLS handshake, документування кожного спостереження.</dd></div>
+          <div class="project-field"><dt data-uk="Результати" data-en="Results" data-de="Ergebnisse">Результати</dt><dd data-uk="TODO: лабораторні write-up-и в процесі; вимірюваних результатів поки не публікую." data-en="TODO: lab write-ups are in progress; no measured results are published yet." data-de="TODO: Lab-Write-ups sind in Arbeit; Messergebnisse sind noch nicht veröffentlicht.">TODO: лабораторні write-up-и в процесі; вимірюваних результатів поки не публікую.</dd></div>
+          <div class="project-field"><dt data-uk="GitHub" data-en="GitHub repository" data-de="GitHub-Repository">GitHub</dt><dd><span class="todo-tag" data-uk="TODO: репозиторій не опубліковано" data-en="TODO: repository not published" data-de="TODO: Repository nicht veröffentlicht">TODO: репозиторій не опубліковано</span></dd></div>
+        </dl>
+      </article>
+
+      <article class="panel project-card reveal" id="aws-labs">
+        <div class="project-head"><h2>AWS Cloud Security Labs</h2><span class="project-status" data-uk="НАВЧАЛЬНІ ЛАБИ" data-en="LEARNING LABS" data-de="LERNLABORE">НАВЧАЛЬНІ ЛАБИ</span></div>
+        <dl>
+          <div class="project-field"><dt data-uk="Огляд" data-en="Overview" data-de="Überblick">Огляд</dt><dd data-uk="Навчальний трек із хмарної безпеки: ідентичність, зберігання даних, журналювання та принцип найменших привілеїв." data-en="A cloud-security learning track covering identity, data storage, logging and least privilege." data-de="Ein Lernpfad zur Cloud-Sicherheit: Identität, Datenspeicherung, Logging und Least Privilege.">Навчальний трек із хмарної безпеки: ідентичність, зберігання даних, журналювання та принцип найменших привілеїв.</dd></div>
+          <div class="project-field"><dt data-uk="Проблема" data-en="Problem" data-de="Problem">Проблема</dt><dd data-uk="Надмірні IAM-права та публічні S3-бакети — типові причини хмарних інцидентів." data-en="Excessive IAM permissions and public S3 buckets are common causes of cloud incidents." data-de="Übermäßige IAM-Rechte und öffentliche S3-Buckets sind häufige Ursachen für Cloud-Vorfälle.">Надмірні IAM-права та публічні S3-бакети — типові причини хмарних інцидентів.</dd></div>
+          <div class="project-field"><dt data-uk="Технології" data-en="Technologies" data-de="Technologien">Технології</dt><dd><div class="project-tech"><span>AWS</span><span>IAM</span><span>S3</span><span>CloudTrail</span></div></dd></div>
+          <div class="project-field"><dt data-uk="Реалізація" data-en="Implementation" data-de="Umsetzung">Реалізація</dt><dd data-uk="TODO: описати сценарії лабораторії, політики IAM, перевірки публічного доступу та аналіз журналів CloudTrail." data-en="TODO: describe lab scenarios, IAM policies, public-access checks and CloudTrail log analysis." data-de="TODO: Laborszenarien, IAM-Richtlinien, Prüfungen auf öffentlichen Zugriff und CloudTrail-Loganalyse beschreiben.">TODO: описати сценарії лабораторії, політики IAM, перевірки публічного доступу та аналіз журналів CloudTrail.</dd></div>
+          <div class="project-field"><dt data-uk="Результати" data-en="Results" data-de="Ergebnisse">Результати</dt><dd data-uk="TODO: результати не опубліковані. Не додаю вигадані метрики." data-en="TODO: results are not published. I do not add invented metrics." data-de="TODO: Ergebnisse sind nicht veröffentlicht. Ich füge keine erfundenen Metriken hinzu.">TODO: результати не опубліковані. Не додаю вигадані метрики.</dd></div>
+          <div class="project-field"><dt data-uk="GitHub" data-en="GitHub repository" data-de="GitHub-Repository">GitHub</dt><dd><span class="todo-tag" data-uk="TODO: репозиторій не опубліковано" data-en="TODO: repository not published" data-de="TODO: Repository nicht veröffentlicht">TODO: репозиторій не опубліковано</span></dd></div>
+        </dl>
+      </article>
+
+      <article class="panel project-card reveal" id="telegram-bot">
+        <div class="project-head"><h2>Telegram Survey Bot</h2><span class="project-status" data-uk="TODO: СТАТУС" data-en="TODO: STATUS" data-de="TODO: STATUS">TODO: СТАТУС</span></div>
+        <dl>
+          <div class="project-field"><dt data-uk="Огляд" data-en="Overview" data-de="Überblick">Огляд</dt><dd data-uk="Python-бот для збору відповідей на опитування в Telegram." data-en="A Python bot for collecting survey responses in Telegram." data-de="Ein Python-Bot zum Sammeln von Umfrageantworten in Telegram.">Python-бот для збору відповідей на опитування в Telegram.</dd></div>
+          <div class="project-field"><dt data-uk="Проблема" data-en="Problem" data-de="Problem">Проблема</dt><dd data-uk="Ручний збір відповідей у чаті погано масштабується і його важко структурувати." data-en="Manually collecting answers in a chat does not scale well and is hard to structure." data-de="Das manuelle Sammeln von Antworten im Chat skaliert schlecht und ist schwer zu strukturieren.">Ручний збір відповідей у чаті погано масштабується і його важко структурувати.</dd></div>
+          <div class="project-field"><dt data-uk="Технології" data-en="Technologies" data-de="Technologien">Технології</dt><dd><div class="project-tech"><span>Python</span><span>Telegram Bot API</span></div></dd></div>
+          <div class="project-field"><dt data-uk="Реалізація" data-en="Implementation" data-de="Umsetzung">Реалізація</dt><dd data-uk="TODO: описати сценарій опитування, зберігання відповідей і спосіб запуску." data-en="TODO: describe the survey flow, answer storage and deployment method." data-de="TODO: Umfrageablauf, Speicherung der Antworten und Deployment beschreiben.">TODO: описати сценарій опитування, зберігання відповідей і спосіб запуску.</dd></div>
+          <div class="project-field"><dt data-uk="Результати" data-en="Results" data-de="Ergebnisse">Результати</dt><dd data-uk="TODO: статус і результати потребують підтвердження." data-en="TODO: status and results need confirmation." data-de="TODO: Status und Ergebnisse müssen bestätigt werden.">TODO: статус і результати потребують підтвердження.</dd></div>
+          <div class="project-field"><dt data-uk="GitHub" data-en="GitHub repository" data-de="GitHub-Repository">GitHub</dt><dd><span class="todo-tag" data-uk="TODO: репозиторій не опубліковано" data-en="TODO: repository not published" data-de="TODO: Repository nicht veröffentlicht">TODO: репозиторій не опубліковано</span></dd></div>
+        </dl>
+      </article>
+
+      <article class="panel project-card reveal" id="portfolio">
+        <div class="project-head"><h2>Cybersecurity Portfolio</h2><span class="project-status" data-uk="ОНЛАЙН" data-en="LIVE" data-de="LIVE">ОНЛАЙН</span></div>
+        <dl>
+          <div class="project-field"><dt data-uk="Огляд" data-en="Overview" data-de="Überblick">Огляд</dt><dd data-uk="Цей статичний тримовний сайт: портфоліо, Security Lab і навчальні матеріали для GitHub Pages." data-en="This static, trilingual site: portfolio, Security Lab and learning materials for GitHub Pages." data-de="Diese statische, dreisprachige Seite: Portfolio, Security Lab und Lernmaterialien für GitHub Pages.">Цей статичний тримовний сайт: портфоліо, Security Lab і навчальні матеріали для GitHub Pages.</dd></div>
+          <div class="project-field"><dt data-uk="Проблема" data-en="Problem" data-de="Problem">Проблема</dt><dd data-uk="Потрібно було показати навчальні проєкти й інструменти без бекенду, вигаданих метрик і зайвих залежностей." data-en="The goal was to present learning projects and tools without a backend, invented metrics or unnecessary dependencies." data-de="Ziel war es, Lernprojekte und Tools ohne Backend, erfundene Metriken oder unnötige Abhängigkeiten zu präsentieren.">Потрібно було показати навчальні проєкти й інструменти без бекенду, вигаданих метрик і зайвих залежностей.</dd></div>
+          <div class="project-field"><dt data-uk="Технології" data-en="Technologies" data-de="Technologien">Технології</dt><dd><div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div></dd></div>
+          <div class="project-field"><dt data-uk="Реалізація" data-en="Implementation" data-de="Umsetzung">Реалізація</dt><dd data-uk="Семантичний HTML, адаптивний CSS, клієнтські інструменти, тримовний інтерфейс, SEO-метадані та локальне збереження вибору мови." data-en="Semantic HTML, responsive CSS, client-side tools, a trilingual interface, SEO metadata and local language persistence." data-de="Semantisches HTML, responsives CSS, clientseitige Tools, dreisprachige Oberfläche, SEO-Metadaten und lokale Speicherung der Sprachwahl.">Семантичний HTML, адаптивний CSS, клієнтські інструменти, тримовний інтерфейс, SEO-метадані та локальне збереження вибору мови.</dd></div>
+          <div class="project-field"><dt data-uk="Результати" data-en="Results" data-de="Ergebnisse">Результати</dt><dd data-uk="Сайт опубліковано через GitHub Pages. Аналітики відвідувань немає, тому не наводжу цифри." data-en="The site is deployed via GitHub Pages. There is no visit analytics, so I do not quote numbers." data-de="Die Seite ist über GitHub Pages veröffentlicht. Es gibt keine Besuchsanalytik, daher nenne ich keine Zahlen.">Сайт опубліковано через GitHub Pages. Аналітики відвідувань немає, тому не наводжу цифри.</dd></div>
+          <div class="project-field"><dt data-uk="GitHub" data-en="GitHub repository" data-de="GitHub-Repository">GitHub</dt><dd><a href="https://github.com/vitalybrovdiy/cybersec-website" target="_blank" rel="noopener noreferrer" data-uk="vitalybrovdiy/cybersec-website ↗" data-en="vitalybrovdiy/cybersec-website ↗" data-de="vitalybrovdiy/cybersec-website ↗">vitalybrovdiy/cybersec-website ↗</a></dd></div>
+        </dl>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html">CYBERSEC</a>
+        <p data-uk="Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти." data-en="A cybersecurity portfolio and learning platform. Local tools, practical materials and open projects." data-de="Ein Cybersecurity-Portfolio und eine Lernplattform. Lokale Tools, praktische Materialien und offene Projekte.">Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти.</p>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Навігація" data-en="Navigate" data-de="Navigation">Навігація</h3>
+        <a href="about.html" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a>
+        <a href="skills.html" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a>
+        <a href="projects.html" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a>
+        <a href="learning.html" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Платформа" data-en="Platform" data-de="Plattform">Платформа</h3>
+        <a href="tools.html">Security Lab</a>
+        <a href="blog.html" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a>
+        <a href="resources.html" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a>
+        <a href="ctf-challenges.html" data-uk="CTF-завдання" data-en="CTF Challenges" data-de="CTF-Aufgaben">CTF-завдання</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://github.com/vitalybrovdiy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a>
+        <a href="resources.html#privacy" data-uk="Конфіденційність" data-en="Privacy" data-de="Datenschutz">Конфіденційність</a>
+        <a href="resources.html#terms" data-uk="Умови" data-en="Terms" data-de="Nutzungsbedingungen">Умови</a>
+        <p>© 2026 CYBERSEC</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

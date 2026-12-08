@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Навчальні напрямки з кібербезпеки: Linux, мережі, веббезпека, Wi-Fi, SOC, реагування на інциденти, цифрова криміналістика та хмарна безпека." data-uk-content="Навчальні напрямки з кібербезпеки: Linux, мережі, веббезпека, Wi-Fi, SOC, реагування на інциденти, цифрова криміналістика та хмарна безпека." data-en-content="Cybersecurity learning tracks: Linux, networking, web security, Wi-Fi, SOC, incident response, digital forensics and cloud security." data-de-content="Cybersecurity-Lernpfade: Linux, Netzwerke, Websicherheit, Wi-Fi, SOC, Incident Response, digitale Forensik und Cloud-Sicherheit.">
+  <title data-uk="CYBERSEC | Навчання" data-en="CYBERSEC | Learning" data-de="CYBERSEC | Lernen">CYBERSEC | Навчання</title>
+  <link rel="canonical" href="https://vitalybrovdiy.github.io/cybersec-website/learning.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CYBERSEC">
+  <meta property="og:title" content="CYBERSEC | Learning">
+  <meta property="og:description" content="Structured cybersecurity learning tracks with existing articles, labs and CTF challenges.">
+  <meta property="og:url" content="https://vitalybrovdiy.github.io/cybersec-website/learning.html">
+  <meta property="og:image" content="https://vitalybrovdiy.github.io/cybersec-website/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CYBERSEC | Learning">
+  <meta name="twitter:description" content="Linux, networking, web security, Wi-Fi, SOC, incident response, forensics and cloud security learning tracks.">
+  <meta name="twitter:image" content="https://vitalybrovdiy.github.io/cybersec-website/assets/og-cover.png">
+  <meta name="theme-color" content="#070B09">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="learning">
+  <a class="skip-link" href="#main-content" data-uk="Перейти до вмісту" data-en="Skip to content" data-de="Zum Inhalt springen">Перейти до вмісту</a>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="CYBERSEC — головна" data-uk-aria-label="CYBERSEC — головна" data-en-aria-label="CYBERSEC home" data-de-aria-label="CYBERSEC — Startseite">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <div>
+          <div class="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div>
+          <div class="logo-subtitle" data-uk="ПОРТФОЛІО ТА БЕЗПЕКА" data-en="PORTFOLIO &amp; SECURITY" data-de="PORTFOLIO &amp; SICHERHEIT">ПОРТФОЛІО ТА БЕЗПЕКА</div>
+        </div>
+      </a>
+      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a><a href="skills.html" data-page-link="skills" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a><a href="projects.html" data-page-link="projects" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a><a href="tools.html" data-page-link="tools" data-uk="Security Lab" data-en="Security Lab" data-de="Security Lab">Security Lab</a><a href="learning.html" data-page-link="learning" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a></nav>
+      <div class="language-switcher" role="group" aria-label="Перемикач мови" data-uk-aria-label="Перемикач мови" data-en-aria-label="Language switcher" data-de-aria-label="Sprachumschalter">
+        <button type="button" data-lang="uk" lang="uk" aria-label="Українська" data-uk-title="Українська" data-en-title="Ukrainian" data-de-title="Ukrainisch" aria-pressed="false">UA</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" data-uk-title="Англійська" data-en-title="English" data-de-title="Englisch" aria-pressed="false">EN</button>
+        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" data-uk-title="Німецька" data-en-title="German" data-de-title="Deutsch" aria-pressed="false">DE</button>
+      </div>
+      <a href="https://github.com/vitalybrovdiy" class="login" target="_blank" rel="noopener noreferrer" aria-label="Профіль GitHub" data-uk-aria-label="Профіль GitHub" data-en-aria-label="GitHub profile" data-de-aria-label="GitHub-Profil" data-uk="GITHUB ↗" data-en="GITHUB ↗" data-de="GITHUB ↗">GITHUB ↗</a>
+      <button class="nav-toggle" type="button" aria-label="Відкрити навігацію" data-uk-aria-label="Відкрити навігацію" data-en-aria-label="Open navigation" data-de-aria-label="Navigation öffnen" aria-expanded="false" data-uk="&#9776;" data-en="&#9776;" data-de="&#9776;">&#9776;</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page">
+    <section class="page-hero reveal">
+      <div class="eyebrow" data-uk="// НАВЧАННЯ" data-en="// LEARNING" data-de="// LERNEN">// НАВЧАННЯ</div>
+      <h1 data-uk="Навчальні напрямки" data-en="Learning tracks" data-de="Lernpfade">Навчальні напрямки</h1>
+      <p class="lead" data-uk="Вісім напрямків, які я проходжу послідовно. Кожен блок веде до наявних статей, лабораторних інструментів або CTF-завдань — без окремого бекенду та вигаданих курсів." data-en="Eight tracks I work through in order. Each block links to existing articles, lab tools or CTF challenges — no separate backend and no invented courses." data-de="Acht Lernpfade, die ich der Reihe nach durcharbeite. Jeder Block verweist auf vorhandene Artikel, Lab-Tools oder CTF-Aufgaben – ohne separates Backend und ohne erfundene Kurse.">Вісім напрямків, які я проходжу послідовно. Кожен блок веде до наявних статей, лабораторних інструментів або CTF-завдань — без окремого бекенду та вигаданих курсів.</p>
+      <div class="buttons">
+        <a href="blog.html" class="btn btn-primary" data-uk="Усі статті →" data-en="All articles →" data-de="Alle Artikel →">Усі статті →</a>
+        <a href="ctf-challenges.html" class="btn" data-uk="CTF-завдання →" data-en="CTF challenges →" data-de="CTF-Aufgaben →">CTF-завдання →</a>
+      </div>
+    </section>
+
+    <section class="panel reveal" aria-labelledby="how-to-use-title">
+      <div class="panel-title" id="how-to-use-title" data-uk="// ЯК ЦЕ ПРАЦЮЄ" data-en="// HOW TO USE THIS" data-de="// SO FUNKTIONIERT ES">// ЯК ЦЕ ПРАЦЮЄ</div>
+      <ul class="hero-list">
+        <li><span data-uk="1. Прочитай коротку теорію" data-en="1. Read the short theory" data-de="1. Kurze Theorie lesen">1. Прочитай коротку теорію</span><span data-uk="СТАТТЯ" data-en="ARTICLE" data-de="ARTIKEL">СТАТТЯ</span></li>
+        <li><span data-uk="2. Перевір у лабораторії" data-en="2. Verify in the lab" data-de="2. Im Labor prüfen">2. Перевір у лабораторії</span><span data-uk="ІНСТРУМЕНТ" data-en="TOOL" data-de="TOOL">ІНСТРУМЕНТ</span></li>
+        <li><span data-uk="3. Запиши результат і висновок" data-en="3. Record the result and conclusion" data-de="3. Ergebnis und Fazit notieren">3. Запиши результат і висновок</span><span data-uk="НОТАТКИ" data-en="NOTES" data-de="NOTIZEN">НОТАТКИ</span></li>
+        <li><span data-uk="4. Перевір знання" data-en="4. Check your knowledge" data-de="4. Wissen prüfen">4. Перевір знання</span><span data-uk="QUIZ / CTF" data-en="QUIZ / CTF" data-de="QUIZ / CTF">QUIZ / CTF</span></li>
+      </ul>
+    </section>
+
+    <section class="section-header reveal">
+      <div class="section-heading">
+        <div class="eyebrow" data-uk="// НАПРЯМКИ" data-en="// TRACKS" data-de="// PFADE">// НАПРЯМКИ</div>
+        <h2 data-uk="Вісім напрямків" data-en="Eight tracks" data-de="Acht Lernpfade">Вісім напрямків</h2>
+      </div>
+    </section>
+    <section class="learning-grid">
+      <article class="card learning-card reveal">
+        <span class="skill-tag">LINUX</span>
+        <h2 data-uk="Безпека Linux" data-en="Linux Security" data-de="Linux-Sicherheit">Безпека Linux</h2>
+        <p data-uk="Облікові записи, права доступу, sudo, systemd і читання журналів. Практика на власній віртуальній машині." data-en="Accounts, permissions, sudo, systemd and log reading. Practice on your own virtual machine." data-de="Benutzerkonten, Berechtigungen, sudo, systemd und Log-Analyse. Übung auf einer eigenen virtuellen Maschine.">Облікові записи, права доступу, sudo, systemd і читання журналів. Практика на власній віртуальній машині.</p>
+        <div class="learning-links">
+          <a href="blog-linux-permissions-hardening.html" data-uk="Права та hardening →" data-en="Permissions and hardening →" data-de="Rechte und Härtung →">Права та hardening →</a>
+          <a href="blog-linux-users-sudo-services-logs.html" data-uk="Користувачі, sudo, логи →" data-en="Users, sudo, logs →" data-de="Benutzer, sudo, Logs →">Користувачі, sudo, логи →</a>
+        </div>
+      </article>
+
+      <article class="card learning-card reveal">
+        <span class="skill-tag">NETWORKING</span>
+        <h2 data-uk="Мережі" data-en="Networking" data-de="Netzwerke">Мережі</h2>
+        <p data-uk="TCP/IP, підмережі, DNS, HTTPS і читання трафіку. Починай з теорії, потім перевіряй у Packet Tracer або Wireshark." data-en="TCP/IP, subnets, DNS, HTTPS and traffic reading. Start with theory, then verify in Packet Tracer or Wireshark." data-de="TCP/IP, Subnetze, DNS, HTTPS und Traffic-Analyse. Erst Theorie, dann in Packet Tracer oder Wireshark prüfen.">TCP/IP, підмережі, DNS, HTTPS і читання трафіку. Починай з теорії, потім перевіряй у Packet Tracer або Wireshark.</p>
+        <div class="learning-links">
+          <a href="blog-dns-guide.html" data-uk="DNS-безпека →" data-en="DNS security →" data-de="DNS-Sicherheit →">DNS-безпека →</a>
+          <a href="blog-https-guide.html" data-uk="HTTPS →" data-en="HTTPS →" data-de="HTTPS →">HTTPS →</a>
+          <a href="subnet-port-calculator.html" data-uk="Subnet Calculator →" data-en="Subnet Calculator →" data-de="Subnet-Rechner →">Subnet Calculator →</a>
+        </div>
+      </article>
+
+      <article class="card learning-card reveal">
+        <span class="skill-tag">WEB</span>
+        <h2 data-uk="Безпека вебзастосунків" data-en="Web Application Security" data-de="Webanwendungssicherheit">Безпека вебзастосунків</h2>
+        <p data-uk="SQL-ін'єкції, XSS, JWT, безпечні заголовки та базовий чекліст для невеликого сайту." data-en="SQL injection, XSS, JWT, security headers and a baseline checklist for a small site." data-de="SQL-Injection, XSS, JWT, Sicherheitsheader und eine Basis-Checkliste für eine kleine Website.">SQL-ін'єкції, XSS, JWT, безпечні заголовки та базовий чекліст для невеликого сайту.</p>
+        <div class="learning-links">
+          <a href="blog-sql-injection.html" data-uk="SQL Injection →" data-en="SQL Injection →" data-de="SQL Injection →">SQL Injection →</a>
+          <a href="blog-xss-guide.html" data-uk="XSS →" data-en="XSS →" data-de="XSS →">XSS →</a>
+          <a href="blog-jwt-guide.html" data-uk="JWT →" data-en="JWT →" data-de="JWT →">JWT →</a>
+          <a href="header-analyzer.html" data-uk="Header Analyzer →" data-en="Header Analyzer →" data-de="Header Analyzer →">Header Analyzer →</a>
+        </div>
+      </article>
+
+      <article class="card learning-card reveal">
+        <span class="skill-tag">WI-FI</span>
+        <h2 data-uk="Безпека Wi-Fi" data-en="Wi-Fi Security" data-de="Wi-Fi-Sicherheit">Безпека Wi-Fi</h2>
+        <p data-uk="WPA2/WPA3, rogue access points і політики доступу. Тестуй лише власні точки доступу або середовище з дозволом." data-en="WPA2/WPA3, rogue access points and access policy. Test only your own access points or an authorised environment." data-de="WPA2/WPA3, Rogue Access Points und Zugriffsrichtlinien. Nur eigene oder autorisierte Access Points testen.">WPA2/WPA3, rogue access points і політики доступу. Тестуй лише власні точки доступу або середовище з дозволом.</p>
+        <div class="learning-links">
+          <a href="projects.html#wifi-research" data-uk="Дослідницький проєкт →" data-en="Research project →" data-de="Forschungsprojekt →">Дослідницький проєкт →</a>
+          <a href="blog-password-manager.html" data-uk="Паролі та менеджери →" data-en="Passwords and managers →" data-de="Passwörter und Manager →">Паролі та менеджери →</a>
+        </div>
+      </article>
+
+      <article class="card learning-card reveal">
+        <span class="skill-tag">SOC</span>
+        <h2 data-uk="Основи SOC" data-en="SOC Fundamentals" data-de="SOC-Grundlagen">Основи SOC</h2>
+        <p data-uk="Алерти, тріаж, пріоритезація, CVE/CVSS і базові playbook-и. Мета — навчитися пояснювати рішення, а не лише натискати кнопки." data-en="Alerts, triage, prioritisation, CVE/CVSS and basic playbooks. The goal is to explain decisions, not just click buttons." data-de="Alarme, Triage, Priorisierung, CVE/CVSS und grundlegende Playbooks. Ziel ist, Entscheidungen zu erklären, nicht nur Knöpfe zu drücken.">Алерти, тріаж, пріоритезація, CVE/CVSS і базові playbook-и. Мета — навчитися пояснювати рішення, а не лише натискати кнопки.</p>
+        <div class="learning-links">
+          <a href="security-quiz.html" data-uk="Security quiz →" data-en="Security quiz →" data-de="Security-Quiz →">Security quiz →</a>
+          <a href="cve-feed.html" data-uk="CVE Search →" data-en="CVE Search →" data-de="CVE-Suche →">CVE Search →</a>
+          <a href="cvss-calculator.html" data-uk="CVSS Calculator →" data-en="CVSS Calculator →" data-de="CVSS-Rechner →">CVSS Calculator →</a>
+          <a href="blog-cve-guide.html" data-uk="CVE і CVSS →" data-en="CVE and CVSS →" data-de="CVE und CVSS →">CVE і CVSS →</a>
+        </div>
+      </article>
+
+      <article class="card learning-card reveal">
+        <span class="skill-tag">IR</span>
+        <h2 data-uk="Реагування на інциденти" data-en="Incident Response" data-de="Incident Response">Реагування на інциденти</h2>
+        <p data-uk="Фази IR, фішинг, збір доказів і комунікація. Розбирай кейси письмово: що сталося, які докази, що робити далі." data-en="IR phases, phishing, evidence collection and communication. Write up cases: what happened, what evidence exists, what to do next." data-de="IR-Phasen, Phishing, Beweissicherung und Kommunikation. Fälle schriftlich aufarbeiten: Was geschah, welche Beweise, was folgt.">Фази IR, фішинг, збір доказів і комунікація. Розбирай кейси письмово: що сталося, які докази, що робити далі.</p>
+        <div class="learning-links">
+          <a href="blog-email-phishing.html" data-uk="Email-фішинг →" data-en="Email phishing →" data-de="E-Mail-Phishing →">Email-фішинг →</a>
+          <a href="blog-phishing.html" data-uk="Фішингові сайти →" data-en="Phishing sites →" data-de="Phishing-Websites →">Фішингові сайти →</a>
+          <a href="resources.html#checklists" data-uk="Чеклісти →" data-en="Checklists →" data-de="Checklisten →">Чеклісти →</a>
+        </div>
+      </article>
+
+      <article class="card learning-card reveal">
+        <span class="skill-tag">FORENSICS</span>
+        <h2 data-uk="Цифрова криміналістика" data-en="Digital Forensics" data-de="Digitale Forensik">Цифрова криміналістика</h2>
+        <p data-uk="Хешування, цілісність доказів, метадані та порядок збору. Розумій різницю між хешем і шифруванням." data-en="Hashing, evidence integrity, metadata and collection order. Understand the difference between hashing and encryption." data-de="Hashing, Beweisintegrität, Metadaten und Erfassungsreihenfolge. Unterschied zwischen Hashing und Verschlüsselung verstehen.">Хешування, цілісність доказів, метадані та порядок збору. Розумій різницю між хешем і шифруванням.</p>
+        <div class="learning-links">
+          <a href="blog-hashing-guide.html" data-uk="Хешування →" data-en="Hashing →" data-de="Hashing →">Хешування →</a>
+          <a href="blog-sha256-guide.html" data-uk="SHA-256 →" data-en="SHA-256 →" data-de="SHA-256 →">SHA-256 →</a>
+          <a href="hash-generator.html" data-uk="Hash Generator →" data-en="Hash Generator →" data-de="Hash Generator →">Hash Generator →</a>
+        </div>
+      </article>
+
+      <article class="card learning-card reveal">
+        <span class="skill-tag">CLOUD</span>
+        <h2 data-uk="Хмарна безпека" data-en="Cloud Security" data-de="Cloud-Sicherheit">Хмарна безпека</h2>
+        <p data-uk="IAM, S3, CloudTrail і принцип найменших привілеїв. Лабораторії виконуються лише в навчальному акаунті." data-en="IAM, S3, CloudTrail and least privilege. Labs run only in a training account." data-de="IAM, S3, CloudTrail und Least Privilege. Labore laufen nur in einem Trainingskonto.">IAM, S3, CloudTrail і принцип найменших привілеїв. Лабораторії виконуються лише в навчальному акаунті.</p>
+        <div class="learning-links">
+          <a href="projects.html#aws-labs" data-uk="AWS-лаби →" data-en="AWS labs →" data-de="AWS-Labore →">AWS-лаби →</a>
+          <a href="blog-vpn.html" data-uk="VPN і приватність →" data-en="VPN and privacy →" data-de="VPN und Datenschutz →">VPN і приватність →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-header reveal">
+      <div class="section-heading">
+        <div class="eyebrow" data-uk="// ПРАКТИКА" data-en="// PRACTICE" data-de="// PRAXIS">// ПРАКТИКА</div>
+        <h2 data-uk="Практичні завдання" data-en="Practical challenges" data-de="Praktische Aufgaben">Практичні завдання</h2>
+      </div>
+    </section>
+    <section class="split-section">
+      <article class="panel reveal">
+        <div class="panel-title" data-uk="// CTF" data-en="// CTF" data-de="// CTF">// CTF</div>
+        <p data-uk="Набір навчальних CTF-завдань із перевіркою відповіді у браузері. Вони не імітують реальні системи й не містять шкідливого коду." data-en="A set of educational CTF challenges with in-browser answer checking. They do not imitate real systems or contain malicious code." data-de="Eine Reihe von Lern-CTF-Aufgaben mit Antwortprüfung im Browser. Sie imitieren keine realen Systeme und enthalten keinen Schadcode.">Набір навчальних CTF-завдань із перевіркою відповіді у браузері. Вони не імітують реальні системи й не містять шкідливого коду.</p>
+        <a class="more" href="ctf-challenges.html" data-uk="Відкрити CTF →" data-en="Open CTF →" data-de="CTF öffnen →">Відкрити CTF →</a>
+      </article>
+      <article class="panel reveal">
+        <div class="panel-title" data-uk="// САМОПЕРЕВІРКА" data-en="// SELF-CHECK" data-de="// SELBSTCHECK">// САМОПЕРЕВІРКА</div>
+        <p data-uk="Короткий quiz з основами безпеки. Після кожної відповіді є пояснення — це важливіше за сам бал." data-en="A short security fundamentals quiz. Every answer includes an explanation, which matters more than the score." data-de="Ein kurzes Quiz zu Sicherheitsgrundlagen. Jede Antwort enthält eine Erklärung – wichtiger als die Punktzahl.">Короткий quiz з основами безпеки. Після кожної відповіді є пояснення — це важливіше за сам бал.</p>
+        <a class="more" href="security-quiz.html" data-uk="Пройти quiz →" data-en="Take the quiz →" data-de="Quiz starten →">Пройти quiz →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html">CYBERSEC</a>
+        <p data-uk="Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти." data-en="A cybersecurity portfolio and learning platform. Local tools, practical materials and open projects." data-de="Ein Cybersecurity-Portfolio und eine Lernplattform. Lokale Tools, praktische Materialien und offene Projekte.">Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти.</p>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Навігація" data-en="Navigate" data-de="Navigation">Навігація</h3>
+        <a href="about.html" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a>
+        <a href="skills.html" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a>
+        <a href="projects.html" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a>
+        <a href="learning.html" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Платформа" data-en="Platform" data-de="Plattform">Платформа</h3>
+        <a href="tools.html">Security Lab</a>
+        <a href="blog.html" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a>
+        <a href="resources.html" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a>
+        <a href="ctf-challenges.html" data-uk="CTF-завдання" data-en="CTF Challenges" data-de="CTF-Aufgaben">CTF-завдання</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://github.com/vitalybrovdiy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a>
+        <a href="resources.html#privacy" data-uk="Конфіденційність" data-en="Privacy" data-de="Datenschutz">Конфіденційність</a>
+        <a href="resources.html#terms" data-uk="Умови" data-en="Terms" data-de="Nutzungsbedingungen">Умови</a>
+        <p>© 2026 CYBERSEC</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

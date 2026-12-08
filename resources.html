@@ -8,23 +8,43 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#070B09">
+  <link rel="canonical" href="https://vitalybrovdiy.github.io/cybersec-website/resources.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CYBERSEC">
+  <meta property="og:title" content="CYBERSEC | Ресурси">
+  <meta property="og:description" content="Практичні ресурси CYBERSEC: аудит безпеки, реагування на інциденти, хмарні та staff-чеклісти, шаблон звіту, добірка посилань, Privacy Policy і Terms of Use.">
+  <meta property="og:url" content="https://vitalybrovdiy.github.io/cybersec-website/resources.html">
+  <meta property="og:image" content="https://vitalybrovdiy.github.io/cybersec-website/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CYBERSEC | Ресурси">
+  <meta name="twitter:description" content="Практичні ресурси CYBERSEC: аудит безпеки, реагування на інциденти, хмарні та staff-чеклісти, шаблон звіту, добірка посилань, Privacy Policy і Terms of Use.">
+  <meta name="twitter:image" content="https://vitalybrovdiy.github.io/cybersec-website/assets/og-cover.png">
 </head>
 <body data-page="resources">
-  <canvas id="matrix"></canvas>
+  <a class="skip-link" href="#main-content" data-uk="Перейти до вмісту" data-en="Skip to content" data-de="Zum Inhalt springen">Перейти до вмісту</a>
+  <canvas id="matrix" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav">
-      <a href="index.html" class="logo" aria-label="CYBERSEC — головна" data-uk-aria-label="CYBERSEC — головна" data-en-aria-label="CYBERSEC home" data-de-aria-label="CYBERSEC — Startseite"><div class="logo-icon" data-uk="&#128274;" data-en="&#128274;" data-de="&#128274;">&#128274;</div><div><div class="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div><div class="logo-subtitle" data-uk="STAY SECURE" data-en="STAY SECURE" data-de="STAY SECURE">STAY SECURE</div></div></a>
-      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" data-uk="Про нас" data-en="About" data-de="Über uns">Про нас</a><a href="services.html" data-page-link="services" data-uk="Послуги" data-en="Services" data-de="Services">Послуги</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="tools.html" data-page-link="tools" data-uk="Інструменти" data-en="Tools" data-de="Tools">Інструменти</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contacts" data-de="Kontakt">Контакти</a></nav>
+      <a href="index.html" class="logo" aria-label="CYBERSEC — головна" data-uk-aria-label="CYBERSEC — головна" data-en-aria-label="CYBERSEC home" data-de-aria-label="CYBERSEC — Startseite">
+        <div class="logo-icon" aria-hidden="true">C</div>
+        <div>
+          <div class="logo-title" data-uk="CYBERSEC" data-en="CYBERSEC" data-de="CYBERSEC">CYBERSEC</div>
+          <div class="logo-subtitle" data-uk="ПОРТФОЛІО ТА БЕЗПЕКА" data-en="PORTFOLIO &amp; SECURITY" data-de="PORTFOLIO &amp; SICHERHEIT">ПОРТФОЛІО ТА БЕЗПЕКА</div>
+        </div>
+      </a>
+      <nav class="menu" aria-label="Основна навігація" data-uk-aria-label="Основна навігація" data-en-aria-label="Primary navigation" data-de-aria-label="Hauptnavigation"><a href="index.html" data-page-link="home" data-uk="Головна" data-en="Home" data-de="Start">Головна</a><a href="about.html" data-page-link="about" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a><a href="skills.html" data-page-link="skills" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a><a href="projects.html" data-page-link="projects" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a><a href="tools.html" data-page-link="tools" data-uk="Security Lab" data-en="Security Lab" data-de="Security Lab">Security Lab</a><a href="learning.html" data-page-link="learning" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a><a href="blog.html" data-page-link="blog" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a><a href="resources.html" data-page-link="resources" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a><a href="contacts.html" data-page-link="contacts" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a></nav>
       <div class="language-switcher" aria-label="Перемикач мови" data-uk-aria-label="Перемикач мови" data-en-aria-label="Language switcher" data-de-aria-label="Sprachumschalter"><button type="button" data-lang="uk" lang="uk" aria-label="Українська" data-uk-title="Українська" data-en-title="Ukrainian" data-de-title="Ukrainisch">UA</button><button type="button" data-lang="en" lang="en" aria-label="English" data-uk-title="Англійська" data-en-title="English" data-de-title="Englisch">EN</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch" data-uk-title="Німецька" data-en-title="German" data-de-title="Deutsch">DE</button></div>
-      <a href="contacts.html" class="login" data-uk="🔒 Зв&#x27;язатись" data-en="&#128274; Contact" data-de="&#128274; Kontakt">🔒 Зв&#x27;язатись</a>
+      <a href="https://github.com/vitalybrovdiy" class="login" target="_blank" rel="noopener noreferrer" aria-label="Профіль GitHub" data-uk-aria-label="Профіль GitHub" data-en-aria-label="GitHub profile" data-de-aria-label="GitHub-Profil" data-uk="GITHUB ↗" data-en="GITHUB ↗" data-de="GITHUB ↗">GITHUB ↗</a>
       <button class="nav-toggle" type="button" aria-label="Відкрити навігацію" data-uk-aria-label="Відкрити навігацію" data-en-aria-label="Open navigation" data-de-aria-label="Navigation öffnen" aria-expanded="false" data-uk="&#9776;" data-en="&#9776;" data-de="&#9776;">&#9776;</button>
     </div>
   </header>
 
-  <main class="container page">
+  <main id="main-content" class="container page">
     <section class="page-hero reveal">
       <div class="eyebrow" data-uk="// РЕСУРСИ" data-en="// RESOURCES" data-de="// RESSOURCEN">// РЕСУРСИ</div>
       <h1 data-uk="Інструменти, гіди та чеклісти для практичного захисту" data-en="Tools, guides and checklists for practical defense" data-de="Tools, Guides und Checklisten für praktischen Schutz">Інструменти, гіди та чеклісти для практичного захисту</h1>
@@ -354,7 +374,7 @@
             <tr>
               <td data-uk="Рішення" data-en="Decision" data-de="Entscheidung">Рішення</td>
               <td data-uk="Прийняти, знизити або передати ризик; дата наступного огляду" data-en="Accept, mitigate or transfer; next review date" data-de="Akzeptieren, mindern oder übertragen; nächster Review-Termin">Прийняти, знизити або передати ризик; дата наступного огляду</td>
-              <td data-uk="Знижуємо; повторний огляд 15.12.2026." data-en="Mitigate; next review 15 Dec 2026." data-de="Mindern; nächster Review 15.12.2026.">Знижуємо; повторний огляд 15.12.2026.</td>
+              <td data-uk="Знижую; повторний огляд 15.12.2026." data-en="Mitigate; next review 15 Dec 2026." data-de="Mindern; nächster Review 15.12.2026.">Знижую; повторний огляд 15.12.2026.</td>
             </tr>
           </tbody>
         </table>
@@ -379,8 +399,8 @@
       <h2 id="privacy-title" data-uk="Політика конфіденційності" data-en="Privacy Policy" data-de="Datenschutzerklärung">Політика конфіденційності</h2>
       <p class="resource-updated" data-uk="Останнє оновлення: 7 грудня 2026." data-en="Last updated: 7 December 2026." data-de="Zuletzt aktualisiert: 7. Dezember 2026.">Останнє оновлення: 7 грудня 2026.</p>
 
-      <h3 data-uk="Які дані ми збираємо" data-en="What data we collect" data-de="Welche Daten wir erheben">Які дані ми збираємо</h3>
-      <p data-uk="CYBERSEC — навчальний проєкт. Ми не створюємо акаунти, не збираємо імена, email чи платіжні дані та не надсилаємо введені вами дані на сервер." data-en="CYBERSEC is an educational project. We do not create accounts, collect names, email addresses or payment data, and we do not send the data you enter to a server." data-de="CYBERSEC ist ein Lernprojekt. Wir erstellen keine Konten, erheben keine Namen, E-Mail-Adressen oder Zahlungsdaten und senden Ihre Eingaben nicht an einen Server.">CYBERSEC — навчальний проєкт. Ми не створюємо акаунти, не збираємо імена, email чи платіжні дані та не надсилаємо введені вами дані на сервер.</p>
+      <h3 data-uk="Які дані я збираю" data-en="What data I collect" data-de="Welche Daten ich erhebe">Які дані я збираю</h3>
+      <p data-uk="CYBERSEC — навчальний проєкт. Я не створюю акаунти, не збираємо імена, email чи платіжні дані та не надсилаємо введені вами дані на сервер." data-en="CYBERSEC is an educational project. I do not create accounts, collect names, email addresses or payment data, and we do not send the data you enter to a server." data-de="CYBERSEC ist ein Lernprojekt. Ich erstelle keine Konten, erheben keine Namen, E-Mail-Adressen oder Zahlungsdaten und senden Ihre Eingaben nicht an einen Server.">CYBERSEC — навчальний проєкт. Я не створюю акаунти, не збираємо імена, email чи платіжні дані та не надсилаємо введені вами дані на сервер.</p>
 
       <h3 data-uk="Локальна робота інструментів" data-en="Local tool processing" data-de="Lokale Verarbeitung der Tools">Локальна робота інструментів</h3>
       <p data-uk="Усі інструменти (перевірка паролів, генератор хешів, JWT-декодер, аналізатор заголовків, CVSS-калькулятор тощо) виконуються у вашому браузері. Паролі, токени, заголовки й інші введені дані не залишають пристрій." data-en="All tools (password checker, hash generator, JWT decoder, header analyzer, CVSS calculator and others) run in your browser. Passwords, tokens, headers and other input never leave your device." data-de="Alle Tools (Passwortprüfung, Hash-Generator, JWT-Decoder, Header-Analyzer, CVSS-Rechner und weitere) laufen in Ihrem Browser. Passwörter, Tokens, Header und andere Eingaben verlassen Ihr Gerät nicht.">Усі інструменти (перевірка паролів, генератор хешів, JWT-декодер, аналізатор заголовків, CVSS-калькулятор тощо) виконуються у вашому браузері. Паролі, токени, заголовки й інші введені дані не залишають пристрій.</p>
@@ -389,13 +409,13 @@
       <p data-uk="Сайт може зберігати у localStorage вибір мови та стан окремих інструментів (наприклад, історію сканувань). Ці дані залишаються у вашому браузері; їх можна видалити через налаштування браузера." data-en="The site may store your language choice and some tool state (for example, scan history) in localStorage. This data stays in your browser and can be removed through your browser settings." data-de="Die Website kann Ihre Sprachwahl und den Zustand einzelner Tools (zum Beispiel den Scan-Verlauf) im localStorage speichern. Diese Daten bleiben in Ihrem Browser und können über die Browsereinstellungen gelöscht werden.">Сайт може зберігати у localStorage вибір мови та стан окремих інструментів (наприклад, історію сканувань). Ці дані залишаються у вашому браузері; їх можна видалити через налаштування браузера.</p>
 
       <h3 data-uk="Файли cookie та аналітика" data-en="Cookies and analytics" data-de="Cookies und Analyse">Файли cookie та аналітика</h3>
-      <p data-uk="Ми не використовуємо рекламні або аналітичні cookie. Для відображення шрифтів сторінка звертається до Google Fonts; запит може передавати Google вашу IP-адресу відповідно до їхньої політики." data-en="We do not use advertising or analytics cookies. To display fonts, the page requests Google Fonts; that request may share your IP address with Google under their policy." data-de="Wir verwenden keine Werbe- oder Analyse-Cookies. Für die Darstellung der Schriften lädt die Seite Google Fonts; dabei kann Ihre IP-Adresse gemäß der Google-Richtlinie an Google übermittelt werden.">Ми не використовуємо рекламні або аналітичні cookie. Для відображення шрифтів сторінка звертається до Google Fonts; запит може передавати Google вашу IP-адресу відповідно до їхньої політики.</p>
+      <p data-uk="Ми не використовуємо рекламні або аналітичні cookie. Для відображення шрифтів сторінка звертається до Google Fonts; запит може передавати Google вашу IP-адресу відповідно до їхньої політики." data-en="I do not use advertising or analytics cookies. To display fonts, the page requests Google Fonts; that request may share your IP address with Google under their policy." data-de="Ich verwende keine Werbe- oder Analyse-Cookies. Für die Darstellung der Schriften lädt die Seite Google Fonts; dabei kann Ihre IP-Adresse gemäß der Google-Richtlinie an Google übermittelt werden.">Ми не використовуємо рекламні або аналітичні cookie. Для відображення шрифтів сторінка звертається до Google Fonts; запит може передавати Google вашу IP-адресу відповідно до їхньої політики.</p>
 
       <h3 data-uk="Зовнішні посилання" data-en="External links" data-de="Externe Links">Зовнішні посилання</h3>
       <p data-uk="Посилання на OWASP, MITRE, NIST, CISA та інші сайти ведуть на зовнішні ресурси. Їхні правила конфіденційності не контролюються CYBERSEC." data-en="Links to OWASP, MITRE, NIST, CISA and other sites lead to external resources. Their privacy practices are not controlled by CYBERSEC." data-de="Links zu OWASP, MITRE, NIST, CISA und anderen Websites führen zu externen Ressourcen. Deren Datenschutzpraktiken werden von CYBERSEC nicht kontrolliert.">Посилання на OWASP, MITRE, NIST, CISA та інші сайти ведуть на зовнішні ресурси. Їхні правила конфіденційності не контролюються CYBERSEC.</p>
 
       <h3 data-uk="Ваші права та контакти" data-en="Your rights and contact" data-de="Ihre Rechte und Kontakt">Ваші права та контакти</h3>
-      <p data-uk="Оскільки ми не зберігаємо персональні дані на сервері, запити на доступ чи видалення даних стосуються лише локального сховища вашого браузера. З питань пишіть через сторінку контактів." data-en="Because we do not store personal data on a server, access or deletion requests concern only your browser's local storage. For questions, use the contact page." data-de="Da wir keine personenbezogenen Daten auf einem Server speichern, betreffen Auskunfts- oder Löschungsanfragen nur den lokalen Speicher Ihres Browsers. Bei Fragen nutzen Sie die Kontaktseite.">Оскільки ми не зберігаємо персональні дані на сервері, запити на доступ чи видалення даних стосуються лише локального сховища вашого браузера. З питань пишіть через сторінку контактів.</p>
+      <p data-uk="Оскільки я не зберігаю персональні дані на сервері, запити на доступ чи видалення даних стосуються лише локального сховища вашого браузера. З питань пишіть через сторінку контактів." data-en="Because I do not store personal data on a server, access or deletion requests concern only your browser's local storage. For questions, use the contact page." data-de="Da ich keine personenbezogenen Daten auf einem Server speichern, betreffen Auskunfts- oder Löschungsanfragen nur den lokalen Speicher Ihres Browsers. Bei Fragen nutzen Sie die Kontaktseite.">Оскільки я не зберігаю персональні дані на сервері, запити на доступ чи видалення даних стосуються лише локального сховища вашого браузера. З питань пишіть через сторінку контактів.</p>
     </section>
 
     <section id="terms" class="resource-detail resource-legal reveal" aria-labelledby="terms-title">
@@ -412,7 +432,7 @@
       <p data-uk="Заборонено використовувати інструменти для несанкціонованого доступу, атак, збору даних без згоди або порушення закону. Відповідальність за дії з вашими даними та системами лежить на вас." data-en="You may not use the tools for unauthorized access, attacks, data collection without consent or any illegal activity. You are responsible for your data and systems." data-de="Die Tools dürfen nicht für unbefugten Zugriff, Angriffe, Datenerhebung ohne Einwilligung oder illegale Aktivitäten verwendet werden. Sie sind für Ihre Daten und Systeme verantwortlich.">Заборонено використовувати інструменти для несанкціонованого доступу, атак, збору даних без згоди або порушення закону. Відповідальність за дії з вашими даними та системами лежить на вас.</p>
 
       <h3 data-uk="Відсутність гарантій" data-en="No warranty" data-de="Keine Gewährleistung">Відсутність гарантій</h3>
-      <p data-uk="Сайт і інструменти надаються «як є». Ми не гарантуємо повноту, точність або придатність результатів для конкретної мети." data-en="The site and tools are provided “as is”. We do not guarantee completeness, accuracy or fitness for a particular purpose." data-de="Website und Tools werden „wie besehen“ bereitgestellt. Wir garantieren keine Vollständigkeit, Genauigkeit oder Eignung für einen bestimmten Zweck.">Сайт і інструменти надаються «як є». Ми не гарантуємо повноту, точність або придатність результатів для конкретної мети.</p>
+      <p data-uk="Сайт і інструменти надаються «як є». Ми не гарантуємо повноту, точність або придатність результатів для конкретної мети." data-en="The site and tools are provided “as is”. I do not guarantee completeness, accuracy or fitness for a particular purpose." data-de="Website und Tools werden „wie besehen“ bereitgestellt. Ich garantiere keine Vollständigkeit, Genauigkeit oder Eignung für einen bestimmten Zweck.">Сайт і інструменти надаються «як є». Ми не гарантуємо повноту, точність або придатність результатів для конкретної мети.</p>
 
       <h3 data-uk="Обмеження відповідальності" data-en="Limitation of liability" data-de="Haftungsbeschränkung">Обмеження відповідальності</h3>
       <p data-uk="У межах, дозволених законом, CYBERSEC не несе відповідальності за прямі чи непрямі збитки, втрату даних або наслідки використання матеріалів." data-en="To the extent permitted by law, CYBERSEC is not liable for direct or indirect damage, data loss or consequences of using the materials." data-de="Soweit gesetzlich zulässig, haftet CYBERSEC nicht für direkte oder indirekte Schäden, Datenverlust oder Folgen der Nutzung der Materialien.">У межах, дозволених законом, CYBERSEC не несе відповідальності за прямі чи непрямі збитки, втрату даних або наслідки використання матеріалів.</p>
@@ -421,18 +441,36 @@
       <p data-uk="Тексти, дизайн і код проєкту належать авторам CYBERSEC, якщо не зазначено інше. Зовнішні матеріали використовуються з посиланням на джерела." data-en="Texts, design and code belong to the CYBERSEC authors unless stated otherwise. External materials are used with attribution." data-de="Texte, Design und Code gehören den CYBERSEC-Autoren, sofern nicht anders angegeben. Externe Materialien werden mit Quellenangabe verwendet.">Тексти, дизайн і код проєкту належать авторам CYBERSEC, якщо не зазначено інше. Зовнішні матеріали використовуються з посиланням на джерела.</p>
 
       <h3 data-uk="Зміни та контакти" data-en="Changes and contact" data-de="Änderungen und Kontakt">Зміни та контакти</h3>
-      <p data-uk="Ми можемо оновлювати ці умови; актуальна версія завжди на цій сторінці. Питання — через сторінку контактів." data-en="We may update these terms; the current version is always on this page. Questions? Use the contact page." data-de="Wir können diese Bedingungen aktualisieren; die aktuelle Version steht immer auf dieser Seite. Fragen? Nutzen Sie die Kontaktseite.">Ми можемо оновлювати ці умови; актуальна версія завжди на цій сторінці. Питання — через сторінку контактів.</p>
+      <p data-uk="Ми можемо оновлювати ці умови; актуальна версія завжди на цій сторінці. Питання — через сторінку контактів." data-en="These terms may be updated; the current version is always on this page. Questions? Use the contact page." data-de="Diese Bedingungen können aktualisiert werden; die aktuelle Version steht immer auf dieser Seite. Fragen? Nutzen Sie die Kontaktseite.">Ми можемо оновлювати ці умови; актуальна версія завжди на цій сторінці. Питання — через сторінку контактів.</p>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div data-uk="© 2026 CYBERSEC. Навчальний проєкт про кібербезпеку." data-en="&copy; 2026 CYBERSEC. Educational cybersecurity project." data-de="&copy; 2026 CYBERSEC. Lernprojekt über Cybersicherheit.">© 2026 CYBERSEC. Навчальний проєкт про кібербезпеку.</div>
-      <div class="footer-links">
-        <a href="#privacy" data-uk="Політика конфіденційності" data-en="Privacy Policy" data-de="Datenschutz">Privacy Policy</a>
-        <a href="#terms" data-uk="Умови використання" data-en="Terms of Use" data-de="Nutzungsbedingungen">Terms of Use</a>
-        <a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Contact</a>
-        <a href="https://github.com/vitalybrovdiy/cybersec-website" target="_blank" rel="noopener noreferrer" data-uk="GitHub" data-en="GitHub" data-de="GitHub" aria-label="CYBERSEC на GitHub" data-uk-aria-label="CYBERSEC на GitHub" data-en-aria-label="CYBERSEC on GitHub" data-de-aria-label="CYBERSEC auf GitHub" data-uk-title="Репозиторій CYBERSEC на GitHub" data-en-title="CYBERSEC repository on GitHub" data-de-title="CYBERSEC-Repository auf GitHub">GitHub</a>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html">CYBERSEC</a>
+        <p data-uk="Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти." data-en="A cybersecurity portfolio and learning platform. Local tools, practical materials and open projects." data-de="Ein Cybersecurity-Portfolio und eine Lernplattform. Lokale Tools, praktische Materialien und offene Projekte.">Портфоліо та навчальна платформа з кібербезпеки. Локальні інструменти, практичні матеріали та відкриті проєкти.</p>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Навігація" data-en="Navigate" data-de="Navigation">Навігація</h3>
+        <a href="about.html" data-uk="Про мене" data-en="About Me" data-de="Über mich">Про мене</a>
+        <a href="skills.html" data-uk="Навички" data-en="Skills" data-de="Kenntnisse">Навички</a>
+        <a href="projects.html" data-uk="Проєкти" data-en="Projects" data-de="Projekte">Проєкти</a>
+        <a href="learning.html" data-uk="Навчання" data-en="Learning" data-de="Lernen">Навчання</a>
+      </div>
+      <div class="footer-col">
+        <h3 data-uk="Платформа" data-en="Platform" data-de="Plattform">Платформа</h3>
+        <a href="tools.html">Security Lab</a>
+        <a href="blog.html" data-uk="Блог" data-en="Blog" data-de="Blog">Блог</a>
+        <a href="resources.html" data-uk="Ресурси" data-en="Resources" data-de="Ressourcen">Ресурси</a>
+        <a href="ctf-challenges.html" data-uk="CTF-завдання" data-en="CTF Challenges" data-de="CTF-Aufgaben">CTF-завдання</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://github.com/vitalybrovdiy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="contacts.html" data-uk="Контакти" data-en="Contact" data-de="Kontakt">Контакти</a>
+        <a href="resources.html#privacy" data-uk="Конфіденційність" data-en="Privacy" data-de="Datenschutz">Конфіденційність</a>
+        <a href="resources.html#terms" data-uk="Умови" data-en="Terms" data-de="Nutzungsbedingungen">Умови</a>
+        <p>© 2026 CYBERSEC</p>
       </div>
     </div>
   </footer>
