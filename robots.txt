@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vitalybrovdiy.github.io/cybersec-website/sitemap.xml
